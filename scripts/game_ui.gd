@@ -46,7 +46,7 @@ func _on_dice_table_roll_started() -> void:
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
-	roll_button.visible = game_flow.can_roll() or game_flow.is_game_over()
+	roll_button.visible = game_flow.can_roll() or state == GameFlow.State.WON
 	roll_button.text = "Play Again" if game_flow.is_game_over() else "Roll Dice"
 	if state == GameFlow.State.WON:
 		dialogue_label.text = "You collected every offering. Welcome to my little cult!"
@@ -55,6 +55,8 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 
 
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
+	if collected == 0 and rolls_left == game_flow.current_phase().max_rolls:
+		displayResults.visible = false
 	dialogue_label.text = "Phase %d/%d: collect %d %s\nCollected %d/%d - rolls left: %d" % [
 		game_flow.phase_index + 1, game_flow.phases.size(), required,
 		game_flow.current_phase().symbol.capitalize(), collected, required, rolls_left]

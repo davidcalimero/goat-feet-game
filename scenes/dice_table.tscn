@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://data/phases/phase_5_eye.tres" id="13"]
 [ext_resource type="Script" path="res://scripts/phase_config.gd" id="14"]
 [ext_resource type="Texture2D" uid="uid://bwwxqka63mhyw" path="res://assets/tablepact.png" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/loss_attack.tscn" id="16"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -46,6 +47,314 @@ size = Vector3(14, 8, 1)
 
 [sub_resource type="BoxShape3D" id="short_wall"]
 size = Vector3(1, 8, 7)
+
+[sub_resource type="Animation" id="loss_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LossAttack/Screen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LossAttack/Screen/Darkness:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.015, 0.005, 0.012, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LossAttack/Screen/LeftHand:anchor_left")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LossAttack/Screen/LeftHand:anchor_right")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LossAttack/Screen/RightHand:anchor_left")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LossAttack/Screen/RightHand:anchor_right")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LossAttack:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackgroundLayer:offset")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Camera:h_offset")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.0000]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Camera:v_offset")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0000]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GameUI/RollButton:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.00),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Color(1, 1, 1, 1.0)]
+}
+
+[sub_resource type="Animation" id="loss_attack"]
+resource_name = "loss_attack"
+length = 3.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LossAttack/Screen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LossAttack/Screen/Darkness:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(2.5, 1, -2, 1),
+"update": 0,
+"values": [Color(0.015, 0.005, 0.012, 0), Color(0.015, 0.005, 0.012, 0.7), Color(0.015, 0.005, 0.012, 0.7), Color(0.015, 0.005, 0.012, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LossAttack/Screen/LeftHand:anchor_left")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(2.5, 1, -2, 1),
+"update": 0,
+"values": [-1.0, -0.2, -0.2, -1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LossAttack/Screen/LeftHand:anchor_right")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(2.5, 1, -2, 1),
+"update": 0,
+"values": [0.0, 0.8, 0.8, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LossAttack/Screen/RightHand:anchor_left")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(2.5, 1, -2, 1),
+"update": 0,
+"values": [1.0, 0.2, 0.2, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LossAttack/Screen/RightHand:anchor_right")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(2.5, 1, -2, 1),
+"update": 0,
+"values": [2.0, 1.2, 1.2, 2.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LossAttack:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-6.257, -12.4), Vector2(5.289, -14.98), Vector2(1.24, -4.642), Vector2(-15.06, 0.2534), Vector2(-15.54, -2.23), Vector2(-14.25, -13.56), Vector2(-2.464, 10.67), Vector2(-12.1, -8.901), Vector2(4.037, 14.18), Vector2(2.406, -3.224), Vector2(14.63, -13.93), Vector2(10.84, -6.362), Vector2(-10.59, -11.37), Vector2(-5.608, 9.256), Vector2(-9.195, 2.35), Vector2(3.934, -3.614), Vector2(1.329, -12.17), Vector2(-12.05, -8.045), Vector2(4.849, -1.946), Vector2(-4.907, 2.259), Vector2(-1.213, -5.19), Vector2(7.489, 5.062), Vector2(-6.387, 1.858), Vector2(0.6168, 9.183), Vector2(5.507, -5.089), Vector2(11.29, -8.983), Vector2(-1.886, 5.925), Vector2(-7.851, -0.249), Vector2(-10.17, 3.714), Vector2(5.715, 1.577), Vector2(7.93, -3.934), Vector2(4.031, 1.948), Vector2(1.611, -0.8829), Vector2(6.691, 8.751), Vector2(-0.4973, 3.152), Vector2(-8.224, 3.772), Vector2(2.684, 8.994), Vector2(5.717, -3.826), Vector2(-1.974, 2.914), Vector2(-8.021, -0.6435), Vector2(-5.417, -6.249), Vector2(-6.986, 4.249), Vector2(-5.693, -3.877), Vector2(-1.623, 5.527), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackgroundLayer:offset")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-6.257, -12.4), Vector2(5.289, -14.98), Vector2(1.24, -4.642), Vector2(-15.06, 0.2534), Vector2(-15.54, -2.23), Vector2(-14.25, -13.56), Vector2(-2.464, 10.67), Vector2(-12.1, -8.901), Vector2(4.037, 14.18), Vector2(2.406, -3.224), Vector2(14.63, -13.93), Vector2(10.84, -6.362), Vector2(-10.59, -11.37), Vector2(-5.608, 9.256), Vector2(-9.195, 2.35), Vector2(3.934, -3.614), Vector2(1.329, -12.17), Vector2(-12.05, -8.045), Vector2(4.849, -1.946), Vector2(-4.907, 2.259), Vector2(-1.213, -5.19), Vector2(7.489, 5.062), Vector2(-6.387, 1.858), Vector2(0.6168, 9.183), Vector2(5.507, -5.089), Vector2(11.29, -8.983), Vector2(-1.886, 5.925), Vector2(-7.851, -0.249), Vector2(-10.17, 3.714), Vector2(5.715, 1.577), Vector2(7.93, -3.934), Vector2(4.031, 1.948), Vector2(1.611, -0.8829), Vector2(6.691, 8.751), Vector2(-0.4973, 3.152), Vector2(-8.224, 3.772), Vector2(2.684, 8.994), Vector2(5.717, -3.826), Vector2(-1.974, 2.914), Vector2(-8.021, -0.6435), Vector2(-5.417, -6.249), Vector2(-6.986, 4.249), Vector2(-5.693, -3.877), Vector2(-1.623, 5.527), Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Camera:h_offset")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0000, 0.0889, -0.0751, -0.0176, 0.2140, 0.2207, 0.2024, 0.0350, 0.1719, -0.0573, -0.0342, -0.2078, -0.1540, 0.1504, 0.0796, 0.1306, -0.0559, -0.0189, 0.1712, -0.0689, 0.0697, 0.0172, -0.1064, 0.0907, -0.0088, -0.0782, -0.1604, 0.0268, 0.1115, 0.1445, -0.0812, -0.1126, -0.0573, -0.0229, -0.0950, 0.0071, 0.1168, -0.0381, -0.0812, 0.0280, 0.1139, 0.0770, 0.0992, 0.0809, 0.0231, -0.0000]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Camera:v_offset")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0000, -0.1762, -0.2128, -0.0659, 0.0036, -0.0317, -0.1926, 0.1515, -0.1264, 0.2015, -0.0458, -0.1979, -0.0904, -0.1616, 0.1315, 0.0334, -0.0513, -0.1729, -0.1143, -0.0277, 0.0321, -0.0737, 0.0719, 0.0264, 0.1304, -0.0723, -0.1276, 0.0842, -0.0035, 0.0528, 0.0224, -0.0559, 0.0277, -0.0125, 0.1243, 0.0448, 0.0536, 0.1278, -0.0543, 0.0414, -0.0091, -0.0888, 0.0604, -0.0551, 0.0785, 0.0000]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GameFlow")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.65),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_loss_attack"
+}]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GameUI/RollButton:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.00, 3.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
+}
+
+[sub_resource type="Animation" id="button_reveal"]
+resource_name = "button_reveal"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameUI/RollButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 1.0)]
+}
+
+[sub_resource type="AnimationLibrary" id="loss_library"]
+_data = {
+&"RESET": SubResource("loss_reset"),
+&"button_reveal": SubResource("button_reveal"),
+&"loss_attack": SubResource("loss_attack")
+}
 
 [node name="DiceTable" type="Node3D" unique_id=1821666965]
 script = ExtResource("1")
@@ -184,8 +493,17 @@ background_tint = NodePath("../BackgroundLayer/BackgroundTint")
 [node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
 game_flow = NodePath("../GameFlow")
 
+[node name="LossAttack" parent="." instance=ExtResource("16")]
+
+[node name="LossAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("loss_library")
+}
+next/loss_attack = &"button_reveal"
+
 [connection signal="roll_finished" from="." to="GameUI" method="_on_dice_table_roll_finished"]
 [connection signal="roll_started" from="." to="GameUI" method="_on_dice_table_roll_started"]
 [connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
+[connection signal="game_lost" from="GameFlow" to="LossAnimation" method="play" unbinds=1 binds=["loss_attack"]]

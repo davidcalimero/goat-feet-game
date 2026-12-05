@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/attack_hand.png" id="1"]
+
+[node name="LossAttack" type="CanvasLayer"]
+layer = 10
+
+[node name="Screen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Darkness" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchor_left = -0.05
+anchor_top = -0.05
+anchor_right = 1.05
+anchor_bottom = 1.05
+mouse_filter = 2
+color = Color(0.015, 0.005, 0.012, 0)
+
+[node name="LeftHand" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchor_left = -1.0
+anchor_top = -0.35
+anchor_bottom = 1.15
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+
+[node name="RightHand" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = -0.35
+anchor_right = 2.0
+anchor_bottom = 1.15
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+flip_h = true

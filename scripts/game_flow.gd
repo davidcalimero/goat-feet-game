@@ -49,9 +49,14 @@ func is_game_over() -> bool:
 
 
 func start_game() -> void:
-	if state == State.ROLLING:
+	if state == State.ROLLING or state == State.LOST:
 		return
 	_start_phase(0)
+
+
+func finish_loss_attack() -> void:
+	if state == State.LOST:
+		_start_phase(0)
 
 
 ## Rolls the dice for the current phase. Returns false when a roll is not allowed right now.
