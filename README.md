@@ -3,6 +3,3 @@
 
 
 The EYE!!!
-
-Let's go!
-
