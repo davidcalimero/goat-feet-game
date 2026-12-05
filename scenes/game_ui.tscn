@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckonbhe8mmg1l"]
 
-[ext_resource type="Script" uid="uid://bmoyf3x18p7k3" path="res://scenes/roll_button.gd" id="1_yubou"]
+[ext_resource type="Script" uid="uid://bmoyf3x18p7k3" path="res://scripts/roll_button.gd" id="1_yubou"]
 
 [node name="GameUI" type="Control" unique_id=197614706]
 propagate_maximum_size = true
