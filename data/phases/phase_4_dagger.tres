@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PhaseConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/phase_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+symbol = "dagger"
+required_count = 6
+max_rolls = 5
+light_color = Color(1, 0.56, 0.5, 1)
+light_energy = 0.39
+ambient_color = Color(0.68, 0.43, 0.39, 1)
+ambient_energy = 0.5
+background_tint = Color(1, 0.6, 0.6, 1)

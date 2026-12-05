@@ -6,12 +6,21 @@
 [ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://dtni4exlsi1wp" path="res://assets/table.png" id="5"]
 [ext_resource type="PackedScene" uid="uid://ckonbhe8mmg1l" path="res://scenes/game_ui.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/game_flow.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/phase_lighting.gd" id="8"]
+[ext_resource type="Resource" path="res://data/phases/phase_1_sun.tres" id="9"]
+[ext_resource type="Resource" path="res://data/phases/phase_2_moon.tres" id="10"]
+[ext_resource type="Resource" path="res://data/phases/phase_3_chalice.tres" id="11"]
+[ext_resource type="Resource" path="res://data/phases/phase_4_dagger.tres" id="12"]
+[ext_resource type="Resource" path="res://data/phases/phase_5_eye.tres" id="13"]
+[ext_resource type="Script" path="res://scripts/phase_config.gd" id="14"]
+[ext_resource type="Texture2D" uid="uid://bwwxqka63mhyw" path="res://assets/tablepact.png" id="15"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
 background_canvas_max_layer = -1
 ambient_light_source = 2
-ambient_light_color = Color(0.7, 0.55, 0.5, 1)
+ambient_light_color = Color(0.8, 0.68, 0.53, 1)
 ambient_light_energy = 0.5
 
 [sub_resource type="PhysicsMaterial" id="table_physics"]
@@ -51,8 +60,8 @@ fov = 30.0
 
 [node name="KeyLight" type="SpotLight3D" parent="." unique_id=1161850719]
 transform = Transform3D(0.85172695, 0.38008595, -0.3606881, 0, 0.68835455, 0.72537434, 0.5239859, -0.61782086, 0.5862901, -4, 8, 6)
-light_color = Color(1, 0.85, 0.7, 1)
-light_energy = 1.5
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.25
 shadow_enabled = true
 shadow_bias = 0.3
 shadow_normal_bias = 2.0
@@ -64,6 +73,8 @@ spot_angle_attenuation = 8.0
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=318429599]
 layer = -1
+
+[node name="BackgroundTint" type="CanvasModulate" parent="BackgroundLayer"]
 
 [node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=819820348]
 anchors_preset = 15
@@ -83,6 +94,9 @@ texture = ExtResource("3")
 position = Vector2(640, 477.2)
 scale = Vector2(1.719, 1.392)
 texture = ExtResource("5")
+
+[node name="Pentagram" type="Sprite2D" parent="BackgroundLayer/Table"]
+texture = ExtResource("15")
 
 [node name="TableCollision" type="StaticBody3D" parent="." unique_id=1024016805 groups=["dice_table_surface"]]
 physics_material_override = SubResource("table_physics")
@@ -156,9 +170,22 @@ one_shot = true
 wait_time = 0.3
 one_shot = true
 
-[node name="GameUI" parent="." unique_id=793909179 instance=ExtResource("6")]
+[node name="GameFlow" type="Node" parent="." node_paths=PackedStringArray("dice_table")]
+script = ExtResource("7")
+dice_table = NodePath("..")
+phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
+
+[node name="PhaseLighting" type="Node" parent="." node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
+script = ExtResource("8")
+key_light = NodePath("../KeyLight")
+world_environment = NodePath("../Environment")
+background_tint = NodePath("../BackgroundLayer/BackgroundTint")
+
+[node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
+game_flow = NodePath("../GameFlow")
 
 [connection signal="roll_finished" from="." to="GameUI" method="_on_dice_table_roll_finished"]
 [connection signal="roll_started" from="." to="GameUI" method="_on_dice_table_roll_started"]
+[connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
