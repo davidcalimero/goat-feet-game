@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://ckonbhe8mmg1l"]
+
+[ext_resource type="Script" uid="uid://dy55bik775hkr" path="res://scripts/game_ui.gd" id="1_o3bws"]
+[ext_resource type="Script" uid="uid://bmoyf3x18p7k3" path="res://scripts/roll_button.gd" id="1_yubou"]
+[ext_resource type="Texture2D" uid="uid://3dl7ft7lk6e1" path="res://assets/symbols/dice_base.png" id="2_rns2u"]
+[ext_resource type="Texture2D" uid="uid://bmj5vqxnwpc4j" path="res://assets/symbols/chalice.png" id="3_e0pfi"]
+[ext_resource type="Texture2D" uid="uid://b672wha08dma3" path="res://assets/symbols/dagger.png" id="4_o3bws"]
+[ext_resource type="Texture2D" uid="uid://b1re2r5o2byif" path="res://assets/symbols/eye.png" id="5_3huio"]
+[ext_resource type="Texture2D" uid="uid://c04plqsxkyo3w" path="res://assets/symbols/moon.png" id="6_sjwyb"]
+[ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_3huio"]
+[ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="7_5kh4o"]
+
+[node name="GameUI" type="Control" unique_id=197614706 node_paths=PackedStringArray("display_symbols")]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o3bws")
+display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect2"), NodePath("DisplayResults/TextureRect3/TextureRect3"), NodePath("DisplayResults/TextureRect4/TextureRect4"), NodePath("DisplayResults/TextureRect5/TextureRect5")]
+image_symbols = Array[Texture2D]([ExtResource("3_e0pfi"), ExtResource("4_o3bws"), ExtResource("5_3huio"), ExtResource("6_sjwyb"), ExtResource("7_5kh4o"), ExtResource("7_3huio")])
+meaning_symbols = Array[String](["chalice", "dagger", "eye", "moon", "sun", "tree_with_rope"])
+metadata/_edit_lock_ = true
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1410036231]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(6.5776377, 6.5776377, 6.577637, 1)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 17.0
+offset_right = 923.0
+offset_bottom = 162.0
+
+[node name="Label" type="Label" parent="DialogueBox" unique_id=1326912794]
+modulate = Color(0.8848981, 0.8848981, 0.8848981, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -23.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Welcome to my little cult!
+Lets see if you are going to enter or remain here?"
+
+[node name="RollButton" type="Button" parent="." unique_id=824967392]
+layout_mode = 0
+offset_left = 565.0
+offset_top = 617.0
+offset_right = 769.0
+offset_bottom = 689.0
+action_mode = 0
+text = "Roll Dice"
+script = ExtResource("1_yubou")
+
+[node name="DisplayResults" type="Panel" parent="." unique_id=1372435733]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 188.0
+offset_right = 937.0
+offset_bottom = 319.0
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults" unique_id=382406453]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 120.0
+offset_bottom = 122.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/TextureRect" unique_id=46784117]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+texture = ExtResource("3_e0pfi")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="DisplayResults" unique_id=1082518742]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 11.0
+offset_right = 236.0
+offset_bottom = 122.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="DisplayResults/TextureRect2" unique_id=606743564]
+visible = false
+layout_mode = 0
+offset_right = 111.0
+offset_bottom = 111.0
+texture = ExtResource("4_o3bws")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect3" type="TextureRect" parent="DisplayResults" unique_id=451485435]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 11.0
+offset_right = 352.0
+offset_bottom = 122.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect3" type="TextureRect" parent="DisplayResults/TextureRect3" unique_id=1639693457]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_right = 109.0
+offset_bottom = 111.0
+texture = ExtResource("5_3huio")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect4" type="TextureRect" parent="DisplayResults" unique_id=420072528]
+layout_mode = 0
+offset_left = 357.0
+offset_top = 11.0
+offset_right = 468.0
+offset_bottom = 122.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect4" type="TextureRect" parent="DisplayResults/TextureRect4" unique_id=2043467640]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+texture = ExtResource("6_sjwyb")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect5" type="TextureRect" parent="DisplayResults" unique_id=1731161418]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 11.0
+offset_right = 583.0
+offset_bottom = 122.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect5" type="TextureRect" parent="DisplayResults/TextureRect5" unique_id=826089344]
+visible = false
+layout_mode = 0
+offset_right = 111.0
+offset_bottom = 111.0
+texture = ExtResource("7_5kh4o")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true

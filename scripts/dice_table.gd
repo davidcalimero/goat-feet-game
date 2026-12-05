@@ -11,7 +11,7 @@ signal roll_finished(results: PackedStringArray)
 @export var spin_speed: Vector2 = Vector2(12.0, 24.0)
 @export var is_rolling: bool = false
 
-var results: PackedStringArray = []
+@export var results: PackedStringArray = []
 
 @onready var dice: Array[Node] = $Dice.get_children()
 @onready var throw_points: Array[Node] = $ThrowPoints.get_children()

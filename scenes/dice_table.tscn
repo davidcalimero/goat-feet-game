@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://dygdpwai5lg18"]
+[gd_scene format=3 uid="uid://c2fbbjoyh1itd"]
 
 [ext_resource type="Script" uid="uid://cxslx7wpipr64" path="res://scripts/dice_table.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://1lqujgcee6ww" path="res://scenes/physics_die.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/physics_die.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://dxx5blslri1gq" path="res://assets/lady.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://dtni4exlsi1wp" path="res://assets/table.png" id="5"]
@@ -155,5 +155,7 @@ one_shot = true
 
 [node name="GameUI" parent="." unique_id=793909179 instance=ExtResource("6")]
 
+[connection signal="roll_finished" from="." to="GameUI" method="_on_dice_table_roll_finished"]
+[connection signal="roll_started" from="." to="GameUI" method="_on_dice_table_roll_started"]
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
