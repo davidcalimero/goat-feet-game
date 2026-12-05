@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://brkurm6o6l2gt"]
+
+[ext_resource type="Script" uid="uid://cxslx7wpipr64" path="res://scripts/dice_table.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/physics_die.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dxx5blslri1gq" path="res://assets/lady.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dtni4exlsi1wp" path="res://assets/table.png" id="5"]
+[ext_resource type="PackedScene" uid="uid://ckonbhe8mmg1l" path="res://scenes/game_ui.tscn" id="6_hwcdw"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 3
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.55, 0.5, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="PhysicsMaterial" id="table_physics"]
+friction = 0.7
+bounce = 0.25
+
+[sub_resource type="WorldBoundaryShape3D" id="table_shape"]
+
+[sub_resource type="StandardMaterial3D" id="shadow_material"]
+transparency = 1
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+shadow_to_opacity = true
+
+[sub_resource type="PlaneMesh" id="shadow_plane"]
+material = SubResource("shadow_material")
+size = Vector2(14, 7)
+
+[sub_resource type="BoxShape3D" id="long_wall"]
+size = Vector3(14, 8, 1)
+
+[sub_resource type="BoxShape3D" id="short_wall"]
+size = Vector3(1, 8, 7)
+
+[node name="DiceTable" type="Node3D" unique_id=1113166025]
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=810711199]
+environment = SubResource("environment")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=2049979705]
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 14.52, 11.02)
+current = true
+fov = 45.0
+
+[node name="KeyLight" type="SpotLight3D" parent="." unique_id=225918365]
+transform = Transform3D(0.85172695, 0.38008595, -0.3606881, 0, 0.68835455, 0.72537434, 0.5239859, -0.61782086, 0.5862901, -4, 8, 6)
+light_color = Color(1, 0.85, 0.7, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.3
+shadow_normal_bias = 2.0
+spot_range = 40.0
+spot_attenuation = 0.0
+spot_angle = 60.0
+spot_angle_attenuation = 8.0
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=179868240]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=15223152]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Lady" type="Sprite2D" parent="BackgroundLayer" unique_id=1717605712]
+position = Vector2(640, 175)
+texture = ExtResource("3")
+
+[node name="Table" type="Sprite2D" parent="BackgroundLayer" unique_id=815079547]
+position = Vector2(640, 490)
+texture = ExtResource("5")
+
+[node name="TableCollision" type="StaticBody3D" parent="." unique_id=142704695]
+physics_material_override = SubResource("table_physics")
+
+[node name="Floor" type="CollisionShape3D" parent="TableCollision" unique_id=87172643]
+shape = SubResource("table_shape")
+
+[node name="ShadowReceiver" type="MeshInstance3D" parent="TableCollision" unique_id=1623581216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -0.5)
+cast_shadow = 0
+mesh = SubResource("shadow_plane")
+
+[node name="BackWall" type="CollisionShape3D" parent="TableCollision" unique_id=1136234974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3.5)
+shape = SubResource("long_wall")
+
+[node name="FrontWall" type="CollisionShape3D" parent="TableCollision" unique_id=613669775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 2.5)
+shape = SubResource("long_wall")
+
+[node name="LeftWall" type="CollisionShape3D" parent="TableCollision" unique_id=401509681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 4, -0.5)
+shape = SubResource("short_wall")
+
+[node name="RightWall" type="CollisionShape3D" parent="TableCollision" unique_id=1828851007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 4, -0.5)
+shape = SubResource("short_wall")
+
+[node name="Dice" type="Node3D" parent="." unique_id=1118780912]
+
+[node name="Die1" parent="Dice" unique_id=384255051 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -0.5)
+
+[node name="Die2" parent="Dice" unique_id=1427759866 instance=ExtResource("2")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.5, 0.5, -0.4)
+
+[node name="Die3" parent="Dice" unique_id=1128085394 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.5, -0.3)
+
+[node name="Die4" parent="Dice" unique_id=513962904 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1.5, 0.5, -0.4)
+
+[node name="Die5" parent="Dice" unique_id=1380315338 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.5, -0.5)
+
+[node name="ThrowPoints" type="Node3D" parent="." unique_id=220754750]
+
+[node name="Throw1" type="Marker3D" parent="ThrowPoints" unique_id=1182900866]
+transform = Transform3D(0.97, 0, 0.24, 0, 1, 0, -0.24, 0, 0.97, -3, 2, 1.5)
+
+[node name="Throw2" type="Marker3D" parent="ThrowPoints" unique_id=62398898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.2, 1.6)
+
+[node name="Throw3" type="Marker3D" parent="ThrowPoints" unique_id=1356892630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1.5)
+
+[node name="Throw4" type="Marker3D" parent="ThrowPoints" unique_id=168141339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.2, 1.6)
+
+[node name="Throw5" type="Marker3D" parent="ThrowPoints" unique_id=1644300630]
+transform = Transform3D(0.97, 0, -0.24, 0, 1, 0, 0.24, 0, 0.97, 3, 2, 1.5)
+
+[node name="RollTimeout" type="Timer" parent="." unique_id=652308529]
+wait_time = 8.0
+one_shot = true
+
+[node name="SettleGuard" type="Timer" parent="." unique_id=450729931]
+wait_time = 0.3
+one_shot = true
+
+[node name="GameUI" parent="." unique_id=197614706 instance=ExtResource("6_hwcdw")]
+
+[connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
+[connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
