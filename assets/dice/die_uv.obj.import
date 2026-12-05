@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dnkw3dowcxlh8"
+path="res://.godot/imported/die_uv.obj-1fd741b9f13e1f3d01c9960057e2d83d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/die_uv.obj-1fd741b9f13e1f3d01c9960057e2d83d.mesh"]
+
+source_file="res://assets/dice/die_uv.obj"
+dest_files=["res://.godot/imported/die_uv.obj-1fd741b9f13e1f3d01c9960057e2d83d.mesh", "res://.godot/imported/die_uv.obj-1fd741b9f13e1f3d01c9960057e2d83d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

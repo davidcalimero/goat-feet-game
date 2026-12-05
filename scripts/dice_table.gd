@@ -1,0 +1,76 @@
+class_name DiceTable
+extends Node3D
+
+## Rolls the five physics dice. Call roll_dice() from the keyboard action or connect a
+## UI Button: `button.pressed.connect(dice_table.roll_dice)`.
+
+signal roll_started
+signal roll_finished(results: PackedStringArray)
+
+@export var roll_action: StringName = &"roll_dice"
+@export var throw_speed: Vector2 = Vector2(5.0, 8.0)
+@export var throw_lift: Vector2 = Vector2(1.0, 3.0)
+@export var spin_speed: Vector2 = Vector2(12.0, 24.0)
+
+var is_rolling: bool = false
+var results: PackedStringArray = []
+
+@onready var dice: Array[Node] = $Dice.get_children()
+@onready var throw_points: Array[Node] = $ThrowPoints.get_children()
+@onready var roll_timeout: Timer = $RollTimeout
+@onready var settle_guard: Timer = $SettleGuard
+
+
+func _ready() -> void:
+	for die: PhysicsDie in dice:
+		die.sleeping_state_changed.connect(_try_finish_roll)
+	results = _read_results()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(roll_action):
+		roll_dice()
+		get_viewport().set_input_as_handled()
+
+
+## Throws every die from its ThrowPoints marker (along the marker's -Z).
+## Returns false if a roll is already in progress; no roll is queued.
+func roll_dice() -> bool:
+	if is_rolling:
+		return false
+	for index in range(dice.size()):
+		var die: PhysicsDie = dice[index]
+		var marker: Marker3D = throw_points[index]
+		var launch_rotation := Basis.from_euler(Vector3(randf(), randf(), randf()) * TAU)
+		var start := Transform3D(launch_rotation, marker.global_position)
+		var forward_speed := randf_range(throw_speed.x, throw_speed.y)
+		var upward_speed := randf_range(throw_lift.x, throw_lift.y)
+		var velocity := -marker.global_basis.z * forward_speed + Vector3.UP * upward_speed
+		var spin_axis := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized()
+		var spin := spin_axis * randf_range(spin_speed.x, spin_speed.y)
+		die.throw(start, velocity, spin)
+	is_rolling = true
+	settle_guard.start()
+	roll_timeout.start()
+	roll_started.emit()
+	return true
+
+
+## Finishes once every die sleeps, or unconditionally once RollTimeout has fired.
+func _try_finish_roll() -> void:
+	if not is_rolling or not settle_guard.is_stopped():
+		return
+	var timed_out: bool = roll_timeout.is_stopped()
+	if not timed_out and not dice.all(func(die: PhysicsDie) -> bool: return die.sleeping):
+		return
+	is_rolling = false
+	roll_timeout.stop()
+	results = _read_results()
+	roll_finished.emit(results.duplicate())
+
+
+func _read_results() -> PackedStringArray:
+	var faces: PackedStringArray = []
+	for die: PhysicsDie in dice:
+		faces.append(die.top_face_name())
+	return faces
