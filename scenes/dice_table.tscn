@@ -13,8 +13,11 @@ ambient_light_color = Color(0.7, 0.55, 0.5, 1)
 ambient_light_energy = 0.5
 
 [sub_resource type="PhysicsMaterial" id="table_physics"]
-friction = 0.7
-bounce = 0.25
+friction = 1.5
+bounce = 0.2
+
+[sub_resource type="PhysicsMaterial" id="wall_physics"]
+friction = 0.0
 
 [sub_resource type="WorldBoundaryShape3D" id="table_shape"]
 
@@ -89,19 +92,22 @@ position = Vector3(0, 0.002, -0.5)
 cast_shadow = 0
 mesh = SubResource("shadow_plane")
 
-[node name="BackWall" type="CollisionShape3D" parent="TableCollision"]
+[node name="Walls" type="StaticBody3D" parent="TableCollision"]
+physics_material_override = SubResource("wall_physics")
+
+[node name="BackWall" type="CollisionShape3D" parent="TableCollision/Walls"]
 position = Vector3(0, 4, -3.5)
 shape = SubResource("long_wall")
 
-[node name="FrontWall" type="CollisionShape3D" parent="TableCollision"]
+[node name="FrontWall" type="CollisionShape3D" parent="TableCollision/Walls"]
 position = Vector3(0, 4, 2.5)
 shape = SubResource("long_wall")
 
-[node name="LeftWall" type="CollisionShape3D" parent="TableCollision"]
+[node name="LeftWall" type="CollisionShape3D" parent="TableCollision/Walls"]
 position = Vector3(-6.5, 4, -0.5)
 shape = SubResource("short_wall")
 
-[node name="RightWall" type="CollisionShape3D" parent="TableCollision"]
+[node name="RightWall" type="CollisionShape3D" parent="TableCollision/Walls"]
 position = Vector3(6.5, 4, -0.5)
 shape = SubResource("short_wall")
 

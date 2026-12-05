@@ -3,16 +3,16 @@
 [ext_resource type="Script" path="res://scripts/physics_die.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://assets/dice/die_uv.obj" id="2"]
 [ext_resource type="Texture2D" path="res://assets/dice/dice_net.png" id="3"]
-[sub_resource type="BoxShape3D" id="rounded_box"]
-margin = 0.1
+[ext_resource type="ConvexPolygonShape3D" path="res://assets/dice/die_collision.tres" id="4"]
 
 [sub_resource type="PhysicsMaterial" id="dice_physics"]
-friction = 0.55
-bounce = 0.3
+friction = 0.25
+bounce = 0.2
 
 [sub_resource type="StandardMaterial3D" id="die_material"]
 albedo_texture = ExtResource("3")
 roughness = 0.8
+texture_filter = 5
 
 [node name="PhysicsDie" type="RigidBody3D"]
 physics_material_override = SubResource("dice_physics")
@@ -22,7 +22,7 @@ angular_damp = 0.4
 script = ExtResource("1")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
-shape = SubResource("rounded_box")
+shape = ExtResource("4")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 mesh = ExtResource("2")

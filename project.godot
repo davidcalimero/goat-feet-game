@@ -34,7 +34,6 @@ roll_dice={
 [physics]
 
 3d/physics_engine="Jolt Physics"
-jolt_physics_3d/collisions/collision_margin_fraction=0.1
 
 [rendering]
 
