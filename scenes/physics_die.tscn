@@ -5,7 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://d1tsp5wabhnoa" path="res://assets/dice/dice_net.png" id="3"]
 [ext_resource type="Shape3D" path="res://assets/dice/die_collision.tres" id="4"]
 [ext_resource type="Script" uid="uid://b5nyp6nkylgtw" path="res://scripts/die_impact_audio.gd" id="5"]
+<<<<<<< HEAD
 [ext_resource type="AudioStream" uid="uid://cjgcanokdxf4f" path="res://assets/audio/Dice.wav" id="6_upfy8"]
+=======
+>>>>>>> 9c1c37a1989bfdc7e147bf7420add5a83d037d66
 
 [sub_resource type="PhysicsMaterial" id="dice_physics"]
 friction = 0.25
@@ -16,7 +19,11 @@ albedo_texture = ExtResource("3")
 roughness = 0.8
 texture_filter = 5
 
+<<<<<<< HEAD
 [node name="PhysicsDie" type="RigidBody3D" unique_id=531045368]
+=======
+[node name="PhysicsDie" type="RigidBody3D" unique_id=21286656]
+>>>>>>> 9c1c37a1989bfdc7e147bf7420add5a83d037d66
 physics_material_override = SubResource("dice_physics")
 continuous_cd = true
 contact_monitor = true
@@ -25,6 +32,7 @@ linear_damp = 0.15
 angular_damp = 0.4
 script = ExtResource("1")
 
+<<<<<<< HEAD
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1403313033]
 shape = ExtResource("4")
 
@@ -33,14 +41,31 @@ material_override = SubResource("die_material")
 mesh = ExtResource("2")
 
 [node name="ImpactAudio" type="Node" parent="." unique_id=1280529534]
+=======
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=43426689]
+shape = ExtResource("4")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1483531127]
+material_override = SubResource("die_material")
+mesh = ExtResource("2")
+
+[node name="ImpactAudio" type="Node" parent="." unique_id=422096779]
+>>>>>>> 9c1c37a1989bfdc7e147bf7420add5a83d037d66
 script = ExtResource("5")
 dice_impact_stream = ExtResource("6_upfy8")
 table_impact_stream = ExtResource("6_upfy8")
 
+<<<<<<< HEAD
 [node name="DiceImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=7554785]
 stream = ExtResource("6_upfy8")
 max_polyphony = 8
 
 [node name="TableImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=767605042]
 stream = ExtResource("6_upfy8")
+=======
+[node name="DiceImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=1605924457]
+max_polyphony = 8
+
+[node name="TableImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=839874523]
+>>>>>>> 9c1c37a1989bfdc7e147bf7420add5a83d037d66
 max_polyphony = 8
