@@ -56,6 +56,7 @@ light_energy = 1.5
 shadow_enabled = true
 shadow_bias = 0.3
 shadow_normal_bias = 2.0
+shadow_reverse_cull_face = true
 spot_range = 40.0
 spot_attenuation = 0.0
 spot_angle = 60.0
