@@ -30,7 +30,6 @@ size = Vector2(14, 7)
 
 [sub_resource type="PhysicsMaterial" id="wall_physics"]
 friction = 0.0
-bounce = 0.25
 
 [sub_resource type="BoxShape3D" id="long_wall"]
 size = Vector3(14, 8, 1)
