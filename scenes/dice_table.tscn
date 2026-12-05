@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://c2fbbjoyh1itd"]
+[gd_scene format=3 uid="uid://dygdpwai5lg18"]
 
 [ext_resource type="Script" uid="uid://cxslx7wpipr64" path="res://scripts/dice_table.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/physics_die.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://1lqujgcee6ww" path="res://scenes/physics_die.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://dxx5blslri1gq" path="res://assets/lady.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://dtni4exlsi1wp" path="res://assets/table.png" id="5"]
@@ -9,6 +9,7 @@
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
+background_canvas_max_layer = -1
 ambient_light_source = 2
 ambient_light_color = Color(0.7, 0.55, 0.5, 1)
 ambient_light_energy = 0.5
@@ -26,7 +27,7 @@ shadow_to_opacity = true
 
 [sub_resource type="PlaneMesh" id="shadow_plane"]
 material = SubResource("shadow_material")
-size = Vector2(14, 7)
+size = Vector2(16.4, 7)
 
 [sub_resource type="PhysicsMaterial" id="wall_physics"]
 friction = 0.0
@@ -44,9 +45,9 @@ script = ExtResource("1")
 environment = SubResource("environment")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1915647221]
-transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 14.52, 11.02)
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 14.52, 12.47)
 current = true
-fov = 45.0
+fov = 30.0
 
 [node name="KeyLight" type="SpotLight3D" parent="." unique_id=1161850719]
 transform = Transform3D(0.85172695, 0.38008595, -0.3606881, 0, 0.68835455, 0.72537434, 0.5239859, -0.61782086, 0.5862901, -4, 8, 6)
@@ -78,7 +79,8 @@ position = Vector2(640, 175)
 texture = ExtResource("3")
 
 [node name="Table" type="Sprite2D" parent="BackgroundLayer" unique_id=1721486451]
-position = Vector2(640, 490)
+position = Vector2(640, 477.2)
+scale = Vector2(1.719, 1.392)
 texture = ExtResource("5")
 
 [node name="TableCollision" type="StaticBody3D" parent="." unique_id=1024016805 groups=["dice_table_surface"]]
@@ -114,19 +116,19 @@ shape = SubResource("short_wall")
 [node name="Dice" type="Node3D" parent="." unique_id=1072984535]
 
 [node name="Die1" parent="Dice" unique_id=462111807 instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.45, -0.5)
 
 [node name="Die2" parent="Dice" unique_id=1426300330 instance=ExtResource("2")]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.5, 0.5, -0.4)
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.5, 0.45, -0.4)
 
 [node name="Die3" parent="Dice" unique_id=1804017911 instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.5, -0.3)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.45, -0.3)
 
 [node name="Die4" parent="Dice" unique_id=88934419 instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1.5, 0.5, -0.4)
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1.5, 0.45, -0.4)
 
 [node name="Die5" parent="Dice" unique_id=489575596 instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.5, -0.5)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.45, -0.5)
 
 [node name="ThrowPoints" type="Node3D" parent="." unique_id=10173609]
 
