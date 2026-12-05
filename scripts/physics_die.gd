@@ -3,6 +3,8 @@ extends RigidBody3D
 
 const FACE_NAMES: Array[String] = ["sun", "moon", "chalice", "dagger", "tree_with_rope", "eye"]
 
+@onready var impact_audio: DieImpactAudio = $ImpactAudio
+
 
 func top_face_name() -> String:
 	var face_axes: Array[Vector3] = [
@@ -18,6 +20,10 @@ func top_face_name() -> String:
 		if face_axes[index].dot(Vector3.UP) > face_axes[top_face_index].dot(Vector3.UP):
 			top_face_index = index
 	return FACE_NAMES[top_face_index]
+
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	impact_audio.process_contacts(state)
 
 
 func throw(start: Transform3D, velocity: Vector3, spin: Vector3) -> void:

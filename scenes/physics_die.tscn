@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/dice/die_uv.obj" id="2"]
 [ext_resource type="Texture2D" path="res://assets/dice/dice_net.png" id="3"]
 [ext_resource type="ConvexPolygonShape3D" path="res://assets/dice/die_collision.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/die_impact_audio.gd" id="5"]
 
 [sub_resource type="PhysicsMaterial" id="dice_physics"]
 friction = 0.25
@@ -17,6 +18,8 @@ texture_filter = 5
 [node name="PhysicsDie" type="RigidBody3D"]
 physics_material_override = SubResource("dice_physics")
 continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
 linear_damp = 0.15
 angular_damp = 0.4
 script = ExtResource("1")
@@ -27,3 +30,12 @@ shape = ExtResource("4")
 [node name="Body" type="MeshInstance3D" parent="."]
 mesh = ExtResource("2")
 material_override = SubResource("die_material")
+
+[node name="ImpactAudio" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="DiceImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio"]
+max_polyphony = 8
+
+[node name="TableImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio"]
+max_polyphony = 8
