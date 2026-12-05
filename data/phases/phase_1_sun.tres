@@ -1,14 +1,10 @@
-[gd_resource type="Resource" script_class="PhaseConfig" format=3]
+[gd_resource type="Resource" script_class="PhaseConfig" format=3 uid="uid://dd6t3scftvic0"]
 
-[ext_resource type="Script" path="res://scripts/phase_config.gd" id="1"]
+[ext_resource type="Script" uid="uid://bgao5dvkg5u7o" path="res://scripts/phase_config.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
-symbol = "sun"
-required_count = 3
-max_rolls = 5
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 0.25
 ambient_color = Color(0.8, 0.68, 0.53, 1)
-ambient_energy = 0.5
 background_tint = Color(1, 0.92, 0.8, 1)

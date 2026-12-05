@@ -5,6 +5,18 @@ extends Control
 @onready var displayResults = $DisplayResults
 @onready var dialogue_label: Label = $DialogueBox/Label
 
+@onready var phases_panel = $Phases
+@onready var phases_title = $Phases/Phase
+
+@onready var ui_stats = $Stats
+@onready var ui_phases = $Stats/Phase
+@onready var ui_collected = $Stats/Collected
+@onready var ui_rolls = $Stats/Rolls
+@onready var ui_image_phase = $Stats/PhaseImage
+
+@onready var message_end_panel = $MessageEnd
+@onready var message_end_text = $MessageEnd/message
+
 @export var game_flow: GameFlow
 @export var display_symbols : Array[TextureRect] 
 @export var image_symbols : Array[Texture2D]
@@ -37,26 +49,41 @@ func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
 				#print(display_symbols[i].texture.resource_name)
 				break
 	displayResults.visible = true
+	roll_button.text = "Roll Dice"
 
 
 func _on_dice_table_roll_started() -> void:
 	waiting_results = true
 	roll_button.visible = false
 	displayResults.visible = false
+	message_end_panel.visible = false
+	ui_stats.visible = true
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	roll_button.visible = game_flow.can_roll() or state == GameFlow.State.WON
-	roll_button.text = "Play Again" if game_flow.is_game_over() else "Roll Dice"
+	
 	if state == GameFlow.State.WON:
-		dialogue_label.text = "You collected every offering. Welcome to my little cult!"
+		message_end_panel.visible = true
+		ui_stats.visible = false
+		message_end_text.text = "You collected every offering. \nWelcome to my little cult!"
+		roll_button.text = "Play Again"
 	elif state == GameFlow.State.LOST:
-		dialogue_label.text = "Not enough %s... You remain here with me." % game_flow.current_phase().symbol.capitalize()
-
+		message_end_panel.visible = true
+		ui_stats.visible = false
+		message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
+		roll_button.text = "Play Again"
+		
 
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
 	if collected == 0 and rolls_left == game_flow.current_phase().max_rolls:
 		displayResults.visible = false
-	dialogue_label.text = "Phase %d/%d: collect %d %s\nCollected %d/%d - rolls left: %d" % [
-		game_flow.phase_index + 1, game_flow.phases.size(), required,
-		game_flow.current_phase().symbol.capitalize(), collected, required, rolls_left]
+
+	for x : int in range(0, 6) :
+		if meaning_symbols[x] == game_flow.current_phase().symbol:
+			ui_image_phase.texture = image_symbols[x]
+	
+	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
+	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
+	ui_collected.text = "collect %d %s\nCollected %d/%d" % [required, game_flow.current_phase().symbol.capitalize(), collected, required]
+	ui_rolls.text = "%d   \nrolls left"% [rolls_left]
