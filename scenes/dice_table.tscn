@@ -174,6 +174,18 @@ tracks/10/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1.0)]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GameUI/MessageEnd:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.00),
+"transitions": PackedFloat32Array(1.0),
+"update": 0,
+"values": [Color(1, 1, 1, 1.0)]
+}
 
 [sub_resource type="Animation" id="loss_attack"]
 resource_name = "loss_attack"
@@ -324,6 +336,18 @@ tracks/11/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
 }
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GameUI/MessageEnd:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.00, 3.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
+}
 
 [sub_resource type="Animation" id="button_reveal"]
 resource_name = "button_reveal"
@@ -335,6 +359,18 @@ tracks/0/path = NodePath("GameUI/RollButton:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 1.0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameUI/MessageEnd:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0.0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
