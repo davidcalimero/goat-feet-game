@@ -1,13 +1,11 @@
 class_name DiceTable
 extends Node3D
 
-## Rolls the five physics dice. Call roll_dice() from the keyboard action or connect a
-## UI Button: `button.pressed.connect(dice_table.roll_dice)`.
+## Rolls the five physics dice. Connect a UI Button: `button.pressed.connect(dice_table.roll_dice)`.
 
 signal roll_started
 signal roll_finished(results: PackedStringArray)
 
-@export var roll_action: StringName = &"roll_dice"
 @export var throw_speed: Vector2 = Vector2(5.0, 8.0)
 @export var throw_lift: Vector2 = Vector2(1.0, 3.0)
 @export var spin_speed: Vector2 = Vector2(12.0, 24.0)
@@ -25,12 +23,6 @@ func _ready() -> void:
 	for die: PhysicsDie in dice:
 		die.sleeping_state_changed.connect(_try_finish_roll)
 	results = _read_results()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(roll_action):
-		roll_dice()
-		get_viewport().set_input_as_handled()
 
 
 ## Throws every die from its ThrowPoints marker (along the marker's -Z).

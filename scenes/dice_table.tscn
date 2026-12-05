@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/lady.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/background.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/table.png" id="5"]
+[ext_resource type="PackedScene" uid="uid://ckonbhe8mmg1l" path="res://scenes/game_ui.tscn" id="6"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -152,6 +153,8 @@ one_shot = true
 [node name="SettleGuard" type="Timer" parent="."]
 wait_time = 0.3
 one_shot = true
+
+[node name="GameUI" parent="." instance=ExtResource("6")]
 
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
