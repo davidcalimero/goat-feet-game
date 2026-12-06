@@ -19,6 +19,8 @@ signal game_lost(phase_index: int)
 @export var dice_table: DiceTable
 @export var phases: Array[PhaseConfig] = []
 @export var start_on_ready: bool = true
+## Each die showing the phase symbol counts this many times toward the objective.
+@export_range(1.0, 5.0, 0.1) var dice_multiplier: float = 1.0
 
 var state: State = State.IDLE
 var phase_index: int = -1
@@ -98,7 +100,7 @@ func _on_roll_finished(results: PackedStringArray) -> void:
 	if state != State.ROLLING:
 		return
 	var phase: PhaseConfig = current_phase()
-	collected += results.count(phase.symbol)
+	collected += floori(results.count(phase.symbol) * dice_multiplier)
 	progress_changed.emit(collected, phase.required_count, rolls_left)
 	if collected >= phase.required_count:
 		phase_completed.emit(phase_index)
