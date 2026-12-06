@@ -14,9 +14,11 @@ extends Control
 @onready var ui_stats = $Stats
 @onready var ui_phases = $Stats/Phase
 @onready var ui_collected = $Stats/Collected
+@onready var ui_to_collect = $Stats/ToCollect
 @onready var ui_rolls = $Stats/Rolls
-@onready var ui_lives: Label = $Stats/Lives/Hearts
 @onready var ui_image_phase = $Stats/PhaseImage
+@onready var ui_lives: Label = $Stats/Lives/Hearts
+
 @onready var life_loss_animation: AnimationPlayer = $LifeLossAnimation
 @onready var life_loss_popup: Label = $LifeLossPopup
 @onready var life_loss_audio: AudioStreamPlayer = $LifeLossSound
@@ -153,8 +155,15 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	
 	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
 	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
-	ui_collected.text = "collect %d %s\nCollected %d/%d" % [required, game_flow.current_phase().symbol.capitalize(), collected, required]
-	ui_rolls.text = "%d   \nrolls left"% [rolls_left]
+	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
+	if collected == 0: ui_collected.text ="" 
+	else: ui_collected.text = "%d" % [collected]
+	ui_collected.label_settings.font_color = game_flow.current_phase().light_color
+	if required - collected <= 0 : ui_to_collect.text = "Yeah!"
+	else: ui_to_collect.text = "more %d!!" % [required - collected]
+	ui_to_collect.label_settings.font_color = game_flow.current_phase().light_color
+	ui_rolls.text = "%d\nrolls left!"% [rolls_left]
+	
 	var heart_count: int = maxi(game_flow.starting_lives, game_flow.lives)
 	var hearts: String = ""
 	for heart_index: int in heart_count:

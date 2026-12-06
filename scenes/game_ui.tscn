@@ -1,56 +1,90 @@
-[gd_scene format=3 uid="uid://ckonbhe8mmg1l"]
+[gd_scene format=3 uid="uid://cdfg40dabqgnu"]
 
-[ext_resource type="Script" uid="uid://dy55bik775hkr" path="res://scripts/game_ui.gd" id="1_o3bws"]
-[ext_resource type="Texture2D" uid="uid://3dl7ft7lk6e1" path="res://assets/symbols/dice_base.png" id="2_rns2u"]
-[ext_resource type="Texture2D" uid="uid://bmj5vqxnwpc4j" path="res://assets/symbols/chalice.png" id="3_e0pfi"]
-[ext_resource type="Texture2D" uid="uid://b672wha08dma3" path="res://assets/symbols/dagger.png" id="4_o3bws"]
-[ext_resource type="Texture2D" uid="uid://b1re2r5o2byif" path="res://assets/symbols/eye.png" id="5_3huio"]
-[ext_resource type="Texture2D" uid="uid://c04plqsxkyo3w" path="res://assets/symbols/moon.png" id="6_sjwyb"]
-[ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_3huio"]
-[ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="7_5kh4o"]
-[ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="9_3huio"]
-[ext_resource type="PackedScene" path="res://scenes/grimoire.tscn" id="10_grim"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_whoosh.wav" id="11_life_whoosh"]
+[ext_resource type="Script" uid="uid://dy55bik775hkr" path="res://scripts/game_ui.gd" id="1_1g5qs"]
+[ext_resource type="Texture2D" uid="uid://bmj5vqxnwpc4j" path="res://assets/symbols/chalice.png" id="2_qctl6"]
+[ext_resource type="Texture2D" uid="uid://b672wha08dma3" path="res://assets/symbols/dagger.png" id="3_gft30"]
+[ext_resource type="Texture2D" uid="uid://b1re2r5o2byif" path="res://assets/symbols/eye.png" id="4_03qfs"]
+[ext_resource type="Texture2D" uid="uid://c04plqsxkyo3w" path="res://assets/symbols/moon.png" id="5_xb7ys"]
+[ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="6_ygkmv"]
+[ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_2ie6c"]
+[ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="8_0c6bq"]
+[ext_resource type="Texture2D" uid="uid://3dl7ft7lk6e1" path="res://assets/symbols/dice_base.png" id="9_wlh56"]
+[ext_resource type="FontFile" uid="uid://eikn7iauuf4p" path="res://assets/Fonts/CSRiseHalfpixel-Top_demo-BF6ac21b9b63856.otf" id="10_5wda3"]
+[ext_resource type="Texture2D" uid="uid://tug2wrai4f6v" path="res://assets/UI/darkside.png" id="11_348yl"]
+[ext_resource type="PackedScene" path="res://scenes/grimoire.tscn" id="11_gft30"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="12_5cav0"]
+[ext_resource type="Texture2D" uid="uid://dnxodyfgryu27" path="res://assets/UI/dice.png" id="13_1wmkm"]
+[ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="14_qctl6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
+font = ExtResource("10_5wda3")
 font_size = 29
 
 [sub_resource type="LabelSettings" id="LabelSettings_d8nfx"]
+font = ExtResource("10_5wda3")
 font_size = 34
 font_color = Color(1, 0, 0, 1)
 outline_color = Color(1, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_o3bws"]
-font_size = 41
+font = ExtResource("12_5cav0")
+font_size = 60
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.75, 2.15)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3huio"]
-font_size = 22
+font = ExtResource("12_5cav0")
+font_size = 105
 font_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
 outline_size = 3
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.75, 2.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s2npe"]
+font = ExtResource("12_5cav0")
+font_size = 39
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.7, 2.7)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sjwyb"]
-font_size = 61
+font = ExtResource("12_5cav0")
+font_size = 77
+font_color = Color(0.7, 0.3388, 0.09799999, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.75, 2.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_03qfs"]
+font_size = 34
+font_color = Color(0.82, 0.045, 0.075, 1)
+outline_size = 3
+outline_color = Color(0.08, 0, 0, 1)
 
 [sub_resource type="Theme" id="Theme_o3bws"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_t128b"]
+font = ExtResource("10_5wda3")
 font_size = 40
 font_color = Color(1, 0.14999998, 0.14999998, 1)
 
 [sub_resource type="Shader" id="Shader_life_vignette"]
-code = "shader_type canvas_item;\nuniform float pulse = 0.0;\nvoid fragment() {\n\tfloat edge = smoothstep(0.32, 0.78, distance(UV, vec2(0.5)));\n\tCOLOR = vec4(0.52, 0.015, 0.025, edge * pulse * 0.5);\n}\n"
+code = "shader_type canvas_item;
+uniform float pulse = 0.0;
+void fragment() {
+	float edge = smoothstep(0.32, 0.78, distance(UV, vec2(0.5)));
+	COLOR = vec4(0.52, 0.015, 0.025, edge * pulse * 0.5);
+}
+"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_life_vignette"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xb7ys"]
 resource_local_to_scene = true
 shader = SubResource("Shader_life_vignette")
+shader_parameter/pulse = 0.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_lives"]
-font_size = 34
-font_color = Color(0.82, 0.045, 0.075, 1)
-outline_size = 3
-outline_color = Color(0.08, 0.0, 0.0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_life_loss_popup"]
+[sub_resource type="LabelSettings" id="LabelSettings_ygkmv"]
 font_size = 34
 font_color = Color(1, 0.16, 0.12, 1)
 outline_size = 3
@@ -59,48 +93,159 @@ outline_color = Color(0.08, 0, 0, 1)
 [sub_resource type="Animation" id="Animation_life_loss_reset"]
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
-tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
-tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
-tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("LifeLossPopup:position:y")
-tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [340.0]}
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [340.0]
+}
 tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
 tracks/4/path = NodePath("LifeLossPopup:modulate:a")
-tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
 tracks/5/path = NodePath("LifeVignette:visible")
-tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_life_loss"]
 resource_name = "life_lost"
 length = 0.65
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.045, 0.09, 0.135, 0.215), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0.0, 7.0, -7.0, 4.0, 0.0]}
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.09, 0.135, 0.215),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 7.0, -7.0, 4.0, 0.0]
+}
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.08, 0.28), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 0.2, 0.18, 1), Color(1, 1, 1, 1)]}
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.2, 0.18, 1), Color(1, 1, 1, 1)]
+}
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
-tracks/2/keys = {"times": PackedFloat32Array(0, 0.06, 0.44), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 0.8, 0.0]}
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.44),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.8, 0.0]
+}
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("LifeLossPopup:position:y")
-tracks/3/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [340.0, 286.0]}
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [340.0, 286.0]
+}
 tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
 tracks/4/path = NodePath("LifeLossPopup:modulate:a")
-tracks/4/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [1.0, 0.0]}
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
 tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
 tracks/5/path = NodePath("LifeVignette:visible")
-tracks/5/keys = {"times": PackedFloat32Array(0, 0.44), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [true, false]}
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_life_loss"]
-_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss")}
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ie6c"]
+_data = {
+&"RESET": SubResource("Animation_life_loss_reset"),
+&"life_lost": SubResource("Animation_life_loss")
+}
 
 [node name="GameUI" type="Control" unique_id=197614706 node_paths=PackedStringArray("display_symbols")]
 propagate_maximum_size = true
@@ -110,9 +255,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_o3bws")
+script = ExtResource("1_1g5qs")
 display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect"), NodePath("DisplayResults/TextureRect3/TextureRect"), NodePath("DisplayResults/TextureRect4/TextureRect"), NodePath("DisplayResults/TextureRect5/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect6/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect7/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect8/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect9/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect10/TextureRect")]
-image_symbols = Array[Texture2D]([ExtResource("3_e0pfi"), ExtResource("4_o3bws"), ExtResource("5_3huio"), ExtResource("6_sjwyb"), ExtResource("7_5kh4o"), ExtResource("7_3huio")])
+image_symbols = Array[Texture2D]([ExtResource("2_qctl6"), ExtResource("3_gft30"), ExtResource("4_03qfs"), ExtResource("5_xb7ys"), ExtResource("6_ygkmv"), ExtResource("7_2ie6c")])
 meaning_symbols = Array[String](["chalice", "dagger", "eye", "moon", "sun", "tree_with_rope"])
 
 [node name="DialogueBox" type="Panel" parent="." unique_id=1410036231]
@@ -162,7 +307,7 @@ offset_right = 6.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_3huio")
+texture = ExtResource("8_0c6bq")
 expand_mode = 1
 stretch_mode = 1
 
@@ -182,7 +327,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_3huio")
+texture = ExtResource("8_0c6bq")
 
 [node name="TextureRect" type="TextureRect" parent="DisplayResults" unique_id=382406453]
 layout_mode = 0
@@ -190,7 +335,7 @@ offset_left = 49.0
 offset_top = 58.0
 offset_right = 139.0
 offset_bottom = 148.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
@@ -211,7 +356,7 @@ offset_left = 149.0
 offset_top = 55.0
 offset_right = 239.0
 offset_bottom = 145.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
@@ -232,7 +377,7 @@ offset_left = 250.0
 offset_top = 59.0
 offset_right = 340.0
 offset_bottom = 149.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
@@ -253,7 +398,7 @@ offset_left = 352.0
 offset_top = 51.0
 offset_right = 442.0
 offset_bottom = 141.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
@@ -274,7 +419,7 @@ offset_left = 453.0
 offset_top = 55.0
 offset_right = 543.0
 offset_bottom = 145.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
@@ -301,7 +446,7 @@ layout_mode = 0
 offset_left = 49.0
 offset_right = 139.0
 offset_bottom = 90.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 
@@ -319,7 +464,7 @@ layout_mode = 0
 offset_left = 149.0
 offset_right = 239.0
 offset_bottom = 90.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 
@@ -337,7 +482,7 @@ layout_mode = 0
 offset_left = 250.0
 offset_right = 340.0
 offset_bottom = 90.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 
@@ -355,7 +500,7 @@ layout_mode = 0
 offset_left = 352.0
 offset_right = 442.0
 offset_bottom = 90.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 
@@ -373,7 +518,7 @@ layout_mode = 0
 offset_left = 453.0
 offset_right = 543.0
 offset_bottom = 90.0
-texture = ExtResource("2_rns2u")
+texture = ExtResource("9_wlh56")
 expand_mode = 2
 stretch_mode = 4
 
@@ -413,7 +558,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_3huio")
+texture = ExtResource("8_0c6bq")
 
 [node name="Phase" type="Label" parent="Phases" unique_id=989531921]
 layout_mode = 0
@@ -435,11 +580,10 @@ offset_bottom = 310.0
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Grimoire" parent="." node_paths=PackedStringArray("game_ui", "phases_panel", "blocking_panel") instance=ExtResource("10_grim")]
+[node name="Grimoire" parent="." unique_id=1961137238 node_paths=PackedStringArray("game_ui", "phases_panel") instance=ExtResource("11_gft30")]
 layout_mode = 1
 game_ui = NodePath("..")
 phases_panel = NodePath("../Phases")
-blocking_panel = NodePath("../Restart")
 
 [node name="MessageEnd" type="Panel" parent="." unique_id=935918648]
 visible = false
@@ -458,7 +602,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_3huio")
+texture = ExtResource("8_0c6bq")
 
 [node name="message" type="Label" parent="MessageEnd" unique_id=29507296]
 custom_minimum_size = Vector2(1, 1)
@@ -482,69 +626,177 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="TextureRect" type="TextureRect" parent="Stats" unique_id=1444700577]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 753.0
+offset_top = -61.0
+offset_right = 1403.0
+offset_bottom = 339.0
+rotation = -0.36620474
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect" unique_id=1967257651]
+self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
+layout_mode = 0
+offset_left = -24.537842
+offset_top = -15.267624
+offset_right = 625.46216
+offset_bottom = 384.73236
+rotation = -0.36620474
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect/TextureRect" unique_id=1052980648]
+self_modulate = Color(0, 0, 0, 0.78431374)
+layout_mode = 0
+offset_left = -21.799591
+offset_top = 13.620636
+offset_right = 628.20044
+offset_bottom = 413.62064
+rotation = -0.4622406
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
 [node name="PhaseImage" type="TextureRect" parent="Stats" unique_id=717176910]
 layout_mode = 0
-offset_left = 1088.0
-offset_top = 77.0
-offset_right = 1171.0
-offset_bottom = 160.0
-texture = ExtResource("7_5kh4o")
-expand_mode = 3
+offset_left = 998.0
+offset_top = 16.0
+offset_right = 1254.0
+offset_bottom = 272.0
+scale = Vector2(1.3867619, 1.4272176)
+texture = ExtResource("6_ygkmv")
 stretch_mode = 4
 
 [node name="Phase" type="Label" parent="Stats" unique_id=159101856]
-layout_mode = 0
-offset_left = 983.0
-offset_top = 19.0
-offset_right = 1253.0
-offset_bottom = 136.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 935.0
+offset_top = 30.0
+offset_right = 1205.0
+offset_bottom = 147.0
+grow_horizontal = 0
 text = "PHASE 
 1/5"
 label_settings = SubResource("LabelSettings_o3bws")
 horizontal_alignment = 2
-metadata/_edit_lock_ = true
 
 [node name="Collected" type="Label" parent="Stats" unique_id=2004486459]
-layout_mode = 0
-offset_left = 987.0
-offset_top = 180.0
-offset_right = 1250.0
-offset_bottom = 297.0
-text = "Collected
-3/5"
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 922.0
+offset_top = 214.0
+offset_right = 1185.0
+offset_bottom = 331.0
+grow_horizontal = 0
+text = "5"
 label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
-metadata/_edit_lock_ = true
 
-[node name="Lives" type="Control" parent="Stats"]
+[node name="ToCollect" type="Label" parent="Stats" unique_id=1731614745]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 906.0
+offset_top = 334.0
+offset_right = 1169.0
+offset_bottom = 451.0
+grow_horizontal = 0
+text = "3 more!"
+label_settings = SubResource("LabelSettings_s2npe")
+horizontal_alignment = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
+self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = 987.0
-offset_top = 330.0
-offset_right = 1250.0
-offset_bottom = 447.0
+offset_left = 1563.0
+offset_top = 457.99997
+offset_right = 2213.0
+offset_bottom = 858.0
+rotation = 1.5331117
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3" unique_id=308673439]
+self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
+layout_mode = 0
+offset_left = -24.537842
+offset_top = -15.267624
+offset_right = 625.46216
+offset_bottom = 384.73236
+rotation = -0.36620474
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3/TextureRect" unique_id=698725686]
+self_modulate = Color(0, 0, 0, 0.78431374)
+layout_mode = 0
+offset_left = -21.799591
+offset_top = 13.620636
+offset_right = 628.20044
+offset_bottom = 413.62064
+rotation = -0.4622406
+scale = Vector2(0.9898824, 1.5220588)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect2" type="TextureRect" parent="Stats" unique_id=2134586550]
+layout_mode = 0
+offset_left = 1125.0002
+offset_top = 503.00006
+offset_right = 1291.0002
+offset_bottom = 676.00006
+rotation = 0.23666346
+scale = Vector2(1.76, 1.4800012)
+texture = ExtResource("13_1wmkm")
+
+[node name="Rolls" type="Label" parent="Stats" unique_id=1028114967]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 939.0
+offset_top = 481.0
+offset_right = 1216.0
+offset_bottom = 652.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 0.03655784
+text = "10
+rolls"
+label_settings = SubResource("LabelSettings_sjwyb")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Lives" type="Control" parent="Stats" unique_id=2137893521]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 512.0
+offset_top = 26.0
+offset_right = 775.0
+offset_bottom = 143.0
+grow_horizontal = 2
 mouse_filter = 2
 
-[node name="Hearts" type="Label" parent="Stats/Lives"]
+[node name="Hearts" type="Label" parent="Stats/Lives" unique_id=1426466211]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
+grow_horizontal = 2
+grow_vertical = 2
 text = "♥ ♥ ♥"
-label_settings = SubResource("LabelSettings_lives")
-horizontal_alignment = 2
-
-[node name="Rolls" type="Label" parent="Stats" unique_id=1028114967]
-layout_mode = 0
-offset_left = 977.0
-offset_top = 532.0
-offset_right = 1254.0
-offset_bottom = 703.0
-text = "10    
-rolls"
-label_settings = SubResource("LabelSettings_sjwyb")
-horizontal_alignment = 2
-metadata/_edit_lock_ = true
+label_settings = SubResource("LabelSettings_03qfs")
+horizontal_alignment = 1
 
 [node name="Restart" type="Panel" parent="." unique_id=1048847510]
 visible = false
@@ -564,7 +816,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_3huio")
+texture = ExtResource("8_0c6bq")
 
 [node name="Label" type="Label" parent="Restart" unique_id=324556056]
 layout_mode = 0
@@ -587,11 +839,11 @@ text = "YES!!!!"
 icon_alignment = 1
 expand_icon = true
 
-
-[node name="LifeVignette" type="ColorRect" parent="."]
+[node name="LifeVignette" type="ColorRect" parent="." unique_id=792758047]
 visible = false
 z_index = 100
-material = SubResource("ShaderMaterial_life_vignette")
+material = SubResource("ShaderMaterial_xb7ys")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -599,24 +851,23 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LifeLossPopup" type="Label" parent="."]
+[node name="LifeLossPopup" type="Label" parent="." unique_id=1669616563]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1171.0
 offset_top = 340.0
 offset_right = 1243.0
 offset_bottom = 388.0
-mouse_filter = 2
-label_settings = SubResource("LabelSettings_life_loss_popup")
+label_settings = SubResource("LabelSettings_ygkmv")
 horizontal_alignment = 1
 
-[node name="LifeLossAnimation" type="AnimationPlayer" parent="."]
-libraries/ = SubResource("AnimationLibrary_life_loss")
+[node name="LifeLossAnimation" type="AnimationPlayer" parent="." unique_id=1851335711]
+libraries/ = SubResource("AnimationLibrary_2ie6c")
 
-[node name="LifeLossSound" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("11_life_whoosh")
+[node name="LifeLossSound" type="AudioStreamPlayer" parent="." unique_id=760024135]
+stream = ExtResource("14_qctl6")
 volume_db = -15.0
 max_polyphony = 5
 
-[node name="HeartbeatSound" type="AudioStreamPlayer" parent="."]
+[node name="HeartbeatSound" type="AudioStreamPlayer" parent="." unique_id=575732641]
 volume_db = -12.0
