@@ -18,6 +18,7 @@
 [ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
+[ext_resource type="AudioStream" path="res://assets/audio/lady_giggle.wav" id="lady_giggle"]
 [ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="22"]
 [ext_resource type="Texture2D" uid="uid://di3m7icyqijs0" path="res://assets/contract/blood_signature.png" id="23"]
 [ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
@@ -43,6 +44,10 @@
 [ext_resource type="Resource" path="res://data/pacts/vigil_of_suns.tres" id="pact_vigil_of_suns"]
 [ext_resource type="Resource" path="res://data/pacts/widows_veil.tres" id="pact_widows_veil"]
 [ext_resource type="Resource" path="res://data/pacts/witchs_tithe.tres" id="pact_witchs_tithe"]
+[ext_resource type="Texture2D" uid="uid://culuu7kqhb8sb" path="res://assets/lady_eyes_glow.png" id="lady_eyes_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="eyes_glow_material"]
+blend_mode = 1
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -127,14 +132,26 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("BackgroundLayer/Lady:modulate")
+tracks/1/path = NodePath("BackgroundLayer/Lady/EyesGlow:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundLayer/Lady/EyesGlow:offset:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_lady_react"]
@@ -155,19 +172,47 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("BackgroundLayer/Lady:modulate")
+tracks/1/path = NodePath("BackgroundLayer/Lady/EyesGlow:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.14, 0.48),
+"times": PackedFloat32Array(0, 0.06, 0.2, 0.48),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.38, 0.34, 1), Color(1, 0.38, 0.34, 1), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundLayer/Lady/EyesGlow:offset:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.15, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, -2.0, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_lady_giggle"]
+resource_name = "giggle"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundLayer/Lady:offset:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -3.0, 0.0, -3.0, 0.0, -2.0, 0.0, 0.0]
+}
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lady_react"]
 _data = {
 &"RESET": SubResource("Animation_lady_react_reset"),
+&"giggle": SubResource("Animation_lady_giggle"),
 &"life_lost": SubResource("Animation_lady_react")
 }
 
@@ -316,6 +361,18 @@ tracks/11/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("LossAttack/Screen/LadyEyes:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="loss_message"]
@@ -586,6 +643,18 @@ tracks/15/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("LossAttack/Screen/LadyEyes:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.3, 0.42, 0.65, 2.45, 3.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="loss_library"]
@@ -1017,6 +1086,11 @@ position = Vector2(640, 145)
 scale = Vector2(1.35, 1.35)
 texture = ExtResource("3")
 
+[node name="EyesGlow" type="Sprite2D" parent="BackgroundLayer/Lady"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("eyes_glow_material")
+texture = ExtResource("lady_eyes_glow")
+
 [node name="Table" type="StaticBody3D" parent="." unique_id=1024016805 groups=["dice_table_surface"]]
 physics_material_override = SubResource("table_physics")
 
@@ -1154,6 +1228,10 @@ libraries/ = SubResource("AnimationLibrary_phase_fade")
 [node name="LadyReaction" type="AnimationPlayer" parent="." unique_id=891684659]
 libraries/ = SubResource("AnimationLibrary_lady_react")
 
+[node name="LadyGiggleSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("lady_giggle")
+volume_db = 0.0
+
 [node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
 game_flow = NodePath("../GameFlow")
 
@@ -1178,6 +1256,13 @@ anchor_right = 1.05
 anchor_bottom = 1.05
 mouse_filter = 2
 color = Color(0.015, 0.005, 0.012, 0)
+
+[node name="LadyEyes" type="Sprite2D" parent="LossAttack/Screen"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("eyes_glow_material")
+position = Vector2(640, 145)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("lady_eyes_glow")
 
 [node name="LeftHand" type="TextureRect" parent="LossAttack/Screen" unique_id=2090295960]
 layout_mode = 1
@@ -1349,5 +1434,8 @@ next/sign = &"fade_restart"
 [connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds= ["contract_reveal"]]
 [connection signal="life_lost" from="GameFlow" to="LadyReaction" method="play" unbinds=2 binds= ["life_lost"]]
 [connection signal="life_lost" from="GameFlow" to="LadyReaction" method="seek" unbinds=2 binds= [0.0, true]]
+[connection signal="phase_completed" from="GameFlow" to="LadyReaction" method="play" unbinds=1 binds= ["giggle"]]
+[connection signal="phase_completed" from="GameFlow" to="LadyReaction" method="seek" unbinds=1 binds= [0.0, true]]
+[connection signal="phase_completed" from="GameFlow" to="LadyGiggleSound" method="play" unbinds=1]
 [connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds= ["sign"]]

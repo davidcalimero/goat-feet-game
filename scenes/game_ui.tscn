@@ -71,20 +71,6 @@ font = ExtResource("10_5wda3")
 font_size = 40
 font_color = Color(1, 0.14999998, 0.14999998, 1)
 
-[sub_resource type="Shader" id="Shader_life_vignette"]
-code = "shader_type canvas_item;
-uniform float pulse = 0.0;
-void fragment() {
-	float edge = smoothstep(0.32, 0.78, distance(UV, vec2(0.5)));
-	COLOR = vec4(0.52, 0.015, 0.025, edge * pulse * 0.5);
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xb7ys"]
-resource_local_to_scene = true
-shader = SubResource("Shader_life_vignette")
-shader_parameter/pulse = 0.0
-
 [sub_resource type="Animation" id="Animation_life_loss_reset"]
 length = 0.001
 tracks/0/type = "value"
@@ -110,30 +96,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("LifeVignette:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_life_loss"]
@@ -162,30 +124,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 0.2, 0.18, 1), Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06, 0.44),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.8, 0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("LifeVignette:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.44),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2ie6c"]
@@ -735,18 +673,6 @@ theme = ExtResource("30_button_theme")
 text = "YES!!!!"
 icon_alignment = 1
 expand_icon = true
-
-[node name="LifeVignette" type="ColorRect" parent="." unique_id=792758047]
-visible = false
-z_index = 100
-material = SubResource("ShaderMaterial_xb7ys")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="LifeLossAnimation" type="AnimationPlayer" parent="." unique_id=1851335711]
 libraries/ = SubResource("AnimationLibrary_2ie6c")

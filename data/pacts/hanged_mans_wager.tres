@@ -7,4 +7,4 @@ script = ExtResource("1")
 title = "Hanged Man's Wager"
 lore = "Great gifts, but three nooses and she takes you whole."
 per_roll = 2
-doom_sequence = PackedStringArray("tree_with_rope", "tree_with_rope", "tree_with_rope")
+doom_sequence = Array[String](["tree_with_rope", "tree_with_rope", "tree_with_rope"])

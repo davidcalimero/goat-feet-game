@@ -29,10 +29,10 @@ const ICON_SIZE: int = 24
 @export_range(-5, 5) var symbol_value: int = 0
 ## When a roll shows all of these symbols (in any dice), sequence_value is added to collected once.
 ## Repeat a symbol to require it more than once, e.g. ["dagger", "dagger"].
-@export var sequence: PackedStringArray = []
+@export var sequence: Array[String] = []
 @export_range(-10, 10) var sequence_value: int = 0
 ## When a roll shows all of these symbols, the run is lost on the spot.
-@export var doom_sequence: PackedStringArray = []
+@export var doom_sequence: Array[String] = []
 
 @export_group("Lives")
 ## Lives taken once while this pact is active and given back when it's switched off.
@@ -80,7 +80,7 @@ func curses() -> PackedStringArray:
 	return _describe(false)
 
 
-static func _contains(results: PackedStringArray, needed_symbols: PackedStringArray) -> bool:
+static func _contains(results: PackedStringArray, needed_symbols: Array[String]) -> bool:
 	var remaining: PackedStringArray = results.duplicate()
 	for needed: String in needed_symbols:
 		var index: int = remaining.find(needed)
@@ -98,36 +98,36 @@ func _describe(good: bool) -> PackedStringArray:
 	if extra_rolls != 0 and (extra_rolls > 0) == good:
 		lines.append("%+d %s per phase" % [extra_rolls, "roll" if absi(extra_rolls) == 1 else "rolls"])
 	if required_change != 0 and (required_change < 0) == good:
-		lines.append("Collected target: %+d" % required_change)
+		lines.append("%+d target" % required_change)
 	if not is_zero_approx(multiplier_bonus) and (multiplier_bonus > 0.0) == good:
-		var change: String = String.num(multiplier_bonus, 2)
-		if multiplier_bonus > 0.0:
-			change = "+" + change
-		lines.append("Collected multiplier: %s (×%s fr jom ×1)" % [change, String.num(maxf(0.0, 1.0 + multiplier_bonus), 2)])
+		lines.append("×%s collected" % String.num(maxf(0.0, 1.0 + multiplier_bonus), 2))
 	if per_roll != 0 and (per_roll > 0) == good:
-		lines.append("Collected: %+d per roll" % per_roll)
+		lines.append("%+d collected per roll" % per_roll)
 	if empty_roll != 0 and (empty_roll > 0) == good:
-		lines.append("Collected: %+d if no phase symbol" % empty_roll)
+		lines.append("%+d collected per roll without the phase symbol" % empty_roll)
 	if symbol != "none" and symbol_value != 0 and (symbol_value > 0) == good:
-		lines.append("Collected: %+d per %s" % [symbol_value, icon(symbol)])
+		lines.append("%+d collected per %s" % [symbol_value, icon(symbol)])
 	if not sequence.is_empty() and sequence_value != 0 and (sequence_value > 0) == good:
-		var icons: String = "".join(Array(sequence).map(icon))
-		lines.append("Collected: %+d with %s" % [sequence_value, icons])
+		lines.append("%+d collected on %s" % [sequence_value, _icons(sequence)])
 	if upkeep_lives > 0 and not good:
 		lines.append("%s while active" % _lives(-upkeep_lives))
 	if phase_clear_lives != 0 and (phase_clear_lives > 0) == good:
 		lines.append("%s per phase completed" % _lives(phase_clear_lives))
 	if life_symbol != "none" and life_symbol_value != 0 and (life_symbol_value > 0) == good:
-		lines.append("Each %s: %s" % [icon(life_symbol), _lives(life_symbol_value)])
+		lines.append("%s per %s" % [_lives(life_symbol_value), icon(life_symbol)])
 	if not sequence.is_empty() and sequence_lives != 0 and (sequence_lives > 0) == good:
-		lines.append("%s rolled: %s" % ["".join(Array(sequence).map(icon)), _lives(sequence_lives)])
+		lines.append("%s on %s" % [_lives(sequence_lives), _icons(sequence)])
 	if not good and not doom_sequence.is_empty():
-		lines.append("%s rolled: game over" % "".join(Array(doom_sequence).map(icon)))
+		lines.append("Game over on %s" % _icons(doom_sequence))
 	return lines
 
 
 static func _lives(amount: int) -> String:
 	return "%+d [img=%dx%d]res://assets/UI/heart.png[/img]" % [amount, ICON_SIZE, ICON_SIZE]
+
+
+static func _icons(symbols: Array[String]) -> String:
+	return "".join(symbols.map(icon))
 
 
 static func icon(symbol_name: String) -> String:

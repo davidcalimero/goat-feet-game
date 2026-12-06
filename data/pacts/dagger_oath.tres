@@ -6,6 +6,6 @@
 script = ExtResource("1")
 title = "Dagger Oath"
 lore = "Two blades crossed seal the oath."
-sequence = PackedStringArray("dagger", "dagger")
+sequence = Array[String](["dagger", "dagger"])
 sequence_value = 3
 upkeep_lives = 1

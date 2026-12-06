@@ -6,6 +6,6 @@
 script = ExtResource("1")
 title = "Widow's Veil"
 lore = "Eye, moon and sun: the widow's vigil."
-sequence = PackedStringArray("eye", "moon", "sun")
+sequence = Array[String](["eye", "moon", "sun"])
 sequence_value = 4
 extra_dice = -1

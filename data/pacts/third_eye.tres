@@ -7,5 +7,5 @@ script = ExtResource("1")
 title = "Third Eye"
 lore = "Fate grants you one more throw."
 extra_rolls = 1
-sequence = PackedStringArray("eye", "eye")
+sequence = Array[String](["eye", "eye"])
 sequence_value = -2
