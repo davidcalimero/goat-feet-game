@@ -3,7 +3,8 @@ extends Node
 
 ## Runs the game using the symbol target and roll limit from each phase's config.
 ## UI: call roll() from the roll button and start_game() to restart; listen to the signals below.
-## Pacts: every phase except the very first one offers new pacts from pact_book.
+## Pacts: every phase except the very first one of a fresh run offers new pacts from pact_book.
+## After a loss the retry run offers pacts straight away.
 ## Active pacts change the phase until its first roll, and are applied to rolls and scoring.
 ## Lives: every life_loss_symbol that lands costs a life; the run is lost at 0 lives.
 
@@ -41,6 +42,8 @@ var required_count: int = 0
 var phase_rolled: bool = false
 var _base_dice_count: int = 0
 var _pacts_unlocked: bool = false
+## True when the current phase lets the player take and switch pacts.
+var pacts_available: bool = false
 
 
 func _ready() -> void:
@@ -78,7 +81,7 @@ func start_game() -> void:
 
 func finish_loss_attack() -> void:
 	if state == State.LOST:
-		_start_run()
+		_start_run(true)
 
 
 ## Rolls the dice for the current phase. Returns false when a roll is not allowed right now.
@@ -97,10 +100,10 @@ func ready_new_phase() -> void:
 	_start_phase(phase_index + 1)
 
 
-func _start_run() -> void:
+func _start_run(pacts_unlocked: bool = false) -> void:
 	lives = starting_lives
 	_upkeep_taken = 0
-	_pacts_unlocked = false
+	_pacts_unlocked = pacts_unlocked
 	_start_phase(0)
 
 
@@ -108,6 +111,7 @@ func _start_phase(index: int) -> void:
 	phase_index = index
 	collected = 0
 	phase_rolled = false
+	pacts_available = _pacts_unlocked
 	if pact_book:
 		if _pacts_unlocked:
 			pact_book.roll_offers()

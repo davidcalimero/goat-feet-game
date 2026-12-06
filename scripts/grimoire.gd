@@ -44,8 +44,7 @@ func _on_phase_started(_index: int, _phase: PhaseConfig) -> void:
 
 
 func _on_phases_visibility_changed() -> void:
-	var first_phase: bool = _game_flow.phase_index <= 0
-	var want: bool = phases_panel.visible and not first_phase and not (blocking_panel and blocking_panel.visible)
+	var want: bool = phases_panel.visible and _game_flow.pacts_available and not (blocking_panel and blocking_panel.visible)
 	if _open == want:
 		return
 	_open = want
