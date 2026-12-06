@@ -1040,7 +1040,8 @@ texture = ExtResource("4")
 expand_mode = 1
 
 [node name="Lady" type="Sprite2D" parent="BackgroundLayer" unique_id=599045783]
-position = Vector2(640, 175)
+position = Vector2(640, 166)
+scale = Vector2(1.35, 1.35)
 texture = ExtResource("3")
 
 [node name="Table" type="StaticBody3D" parent="." unique_id=1024016805 groups=["dice_table_surface"]]
