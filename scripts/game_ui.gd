@@ -35,7 +35,6 @@ const HEART_SIZE: int = 34
 @onready var restart_button = $Restart/Button
 
 @export var game_flow: GameFlow
-@export var display_symbols : Array[TextureRect] 
 @export var image_symbols : Array[Texture2D]
 @export var meaning_symbols : Array[String]
 
@@ -52,11 +51,11 @@ func _ready():
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
 	heartbeat_audio.stream = _make_heartbeat_stream()
-	for index: int in display_symbols.size():
-		var icon: TextureRect = display_symbols[index]
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var slot: Control = icon.get_parent()
-		slot.gui_input.connect(_on_die_slot_input.bind(index))
+	#for index: int in display_symbols.size():
+		#var icon: TextureRect = display_symbols[index]
+		#icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		#var slot: Control = icon.get_parent()
+		#slot.gui_input.connect(_on_die_slot_input.bind(index))
 
 func _restarting():
 	restart_panel.visible = false
@@ -88,16 +87,16 @@ func _on_die_slot_input(event: InputEvent, index: int) -> void:
 func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
 	var list = dice_table.results
 	print("-----------------")
-	for i : int in range (0, display_symbols.size()):
-		display_symbols[i].get_parent().visible = i < list.size()
-	$DisplayResults/ExtraRow.visible = list.size() > 5
-	for i : int in range (0, list.size()):
-		for x : int in range(0, 6) :
-			if meaning_symbols[x] == list[i] :
-				#print(meaning_symbols[x], " ", list[i])
-				display_symbols[i].texture = image_symbols[x]
-				#print(display_symbols[i].texture.resource_name)
-				break
+	#for i : int in range (0, display_symbols.size()):
+		#display_symbols[i].get_parent().visible = i < list.size()
+	#$DisplayResults/ExtraRow.visible = list.size() > 5
+	#for i : int in range (0, list.size()):
+		#for x : int in range(0, 6) :
+			#if meaning_symbols[x] == list[i] :
+				##print(meaning_symbols[x], " ", list[i])
+				#display_symbols[i].texture = image_symbols[x]
+				##print(display_symbols[i].texture.resource_name)
+				#break
 	displayResults.visible = true
 
 
@@ -118,9 +117,9 @@ func _on_phases_visibility_changed() -> void:
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	var reviewing: bool = state == GameFlow.State.REVIEWING_ROLL
 	roll_button.visible = game_flow.can_roll() or reviewing
-	for icon: TextureRect in display_symbols:
-		var slot: Control = icon.get_parent()
-		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if reviewing else Control.CURSOR_ARROW
+	#for icon: TextureRect in display_symbols:
+		#var slot: Control = icon.get_parent()
+		#slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if reviewing else Control.CURSOR_ARROW
 	
 	if state == GameFlow.State.END_PHASE:
 		print("Message box, collected and do you want to enter pact shop?")
@@ -160,7 +159,7 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 		if meaning_symbols[x] == game_flow.current_phase().symbol:
 			ui_image_phase.texture = image_symbols[x]
 	
-	if collected < required && collected > 0 : displayMessage.text = "You need to collected %d more %s" % [required - collected, game_flow.current_phase().symbol.capitalize()] 
+	if collected < required && collected > 0 : displayMessage.text = "You need to collected more %ss!" % [game_flow.current_phase().symbol.capitalize()] 
 	elif collected >= required :displayMessage.text = "You collected all for this phase!!"
 	else :  displayMessage.text = "Ohhh!! You've got nothing!!!" 
 	if collected == 0 : displayMessage.label_settings.font_color = Color.RED 
