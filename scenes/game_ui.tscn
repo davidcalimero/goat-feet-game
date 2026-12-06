@@ -22,7 +22,7 @@ font_size = 29
 
 [sub_resource type="LabelSettings" id="LabelSettings_d8nfx"]
 font = ExtResource("10_5wda3")
-font_size = 34
+font_size = 60
 font_color = Color(1, 0, 0, 1)
 outline_color = Color(1, 0, 0, 1)
 
@@ -285,32 +285,6 @@ grow_vertical = 2
 text = "Welcome to my little cult!
 Lets see if you are going to enter or remain here?"
 
-[node name="RollButton" type="Button" parent="." unique_id=824967392]
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 0
-offset_left = 565.0
-offset_top = 620.0
-offset_right = 769.0
-offset_bottom = 689.0
-text = "Roll Dice"
-
-[node name="TextureRect" type="TextureRect" parent="RollButton" unique_id=1108775194]
-self_modulate = Color(0.56, 0, 0.01866665, 1)
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -12.0
-offset_top = -1.0
-offset_right = 6.0
-offset_bottom = -1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("8_0c6bq")
-expand_mode = 1
-stretch_mode = 1
-
 [node name="DisplayResults" type="Panel" parent="." unique_id=1372435733]
 visible = false
 layout_mode = 0
@@ -556,9 +530,55 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -147.0
+offset_right = 156.0
+offset_bottom = 49.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("8_0c6bq")
+scale = Vector2(0.8799994, 1)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Phases/TextureRect" unique_id=949197638]
+self_modulate = Color(0.29, 0.037699997, 0.037699997, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 353.40936
+offset_top = -264.0
+offset_right = 609.4094
+offset_bottom = -67.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.76044464
+scale = Vector2(0.7646571, 0.95552367)
+texture = ExtResource("11_348yl")
+
+[node name="TextureRect" type="TextureRect" parent="Phases/TextureRect/TextureRect" unique_id=1119869822]
+self_modulate = Color(0.07816205, 0.004007392, 0.004000613, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.2735596
+offset_top = 366.4934
+offset_right = 252.72638
+offset_bottom = 562.9934
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.4602412
+scale = Vector2(0.6441468, 0.48646343)
+texture = ExtResource("11_348yl")
+
+[node name="Image" type="TextureRect" parent="Phases" unique_id=1431487748]
+layout_mode = 0
+offset_left = 42.0
+offset_top = -8.0
+offset_right = 363.0
+offset_bottom = 310.0
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Phase" type="Label" parent="Phases" unique_id=989531921]
 layout_mode = 0
@@ -570,15 +590,6 @@ label_settings = SubResource("LabelSettings_d8nfx")
 horizontal_alignment = 1
 uppercase = true
 metadata/_edit_lock_ = true
-
-[node name="Image" type="TextureRect" parent="Phases" unique_id=1431487748]
-layout_mode = 0
-offset_left = 42.0
-offset_top = 109.0
-offset_right = 363.0
-offset_bottom = 310.0
-expand_mode = 3
-stretch_mode = 5
 
 [node name="Grimoire" parent="." unique_id=1961137238 node_paths=PackedStringArray("game_ui", "phases_panel") instance=ExtResource("11_gft30")]
 layout_mode = 1
@@ -797,6 +808,32 @@ grow_vertical = 2
 text = "♥ ♥ ♥"
 label_settings = SubResource("LabelSettings_03qfs")
 horizontal_alignment = 1
+
+[node name="RollButton" type="Button" parent="." unique_id=824967392]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 565.0
+offset_top = 620.0
+offset_right = 769.0
+offset_bottom = 689.0
+text = "Roll Dice"
+
+[node name="TextureRect" type="TextureRect" parent="RollButton" unique_id=1108775194]
+self_modulate = Color(0.56, 0, 0.01866665, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -1.0
+offset_right = 6.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_0c6bq")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Restart" type="Panel" parent="." unique_id=1048847510]
 visible = false

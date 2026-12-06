@@ -8,6 +8,7 @@ extends Node
 ## Lives: every life_loss_symbol that lands (roll or reroll) costs a life; the run is lost at 0 lives.
 
 enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, BEGIN_NEW_PHASE, WON, LOST, REVIEWING_ROLL }
+enum RomNumber { I, II, III, IV, V, VI}
 
 signal state_changed(state: State)
 signal phase_started(phase_index: int, phase: PhaseConfig)

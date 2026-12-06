@@ -219,7 +219,7 @@ func _make_heartbeat_stream() -> AudioStreamWAV:
 func _message_new_phase() -> void :
 	is_new_phase = false
 	phases_panel.visible = true
-	phases_title.text = game_flow.current_phase().symbol.capitalize()
+	phases_title.text = "PHASE %s" % [GameFlow.RomNumber.keys()[game_flow.phase_index]]
 	phases_title.label_settings.font_color = game_flow.current_phase().light_color 
 	for x : int in range(0, 6) :
 		if meaning_symbols[x] == game_flow.current_phase().symbol:
