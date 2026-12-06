@@ -9,8 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_3huio"]
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="7_5kh4o"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
+font_size = 29
+
 [sub_resource type="LabelSettings" id="LabelSettings_d8nfx"]
-font_size = 20
+font_size = 34
 font_color = Color(1, 0, 0, 1)
 outline_color = Color(1, 0, 0, 1)
 
@@ -34,10 +37,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o3bws")
-display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect2"), NodePath("DisplayResults/TextureRect3/TextureRect3"), NodePath("DisplayResults/TextureRect4/TextureRect4"), NodePath("DisplayResults/TextureRect5/TextureRect5")]
+display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect"), NodePath("DisplayResults/TextureRect3/TextureRect"), NodePath("DisplayResults/TextureRect4/TextureRect"), NodePath("DisplayResults/TextureRect5/TextureRect")]
 image_symbols = Array[Texture2D]([ExtResource("3_e0pfi"), ExtResource("4_o3bws"), ExtResource("5_3huio"), ExtResource("6_sjwyb"), ExtResource("7_5kh4o"), ExtResource("7_3huio")])
 meaning_symbols = Array[String](["chalice", "dagger", "eye", "moon", "sun", "tree_with_rope"])
-metadata/_edit_lock_ = true
 
 [node name="DialogueBox" type="Panel" parent="." unique_id=1410036231]
 visible = false
@@ -75,19 +77,18 @@ action_mode = 0
 text = "Roll Dice"
 
 [node name="DisplayResults" type="Panel" parent="." unique_id=1372435733]
-visible = false
 layout_mode = 0
 offset_left = 344.0
-offset_top = 188.0
+offset_top = 153.0
 offset_right = 937.0
 offset_bottom = 319.0
 
 [node name="TextureRect" type="TextureRect" parent="DisplayResults" unique_id=382406453]
 layout_mode = 0
-offset_left = 9.0
-offset_top = 11.0
-offset_right = 120.0
-offset_bottom = 122.0
+offset_left = 49.0
+offset_top = 58.0
+offset_right = 139.0
+offset_bottom = 148.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
@@ -103,57 +104,18 @@ expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="TextureRect2" type="TextureRect" parent="DisplayResults" unique_id=1082518742]
+[node name="TextureRect2" type="TextureRect" parent="DisplayResults" unique_id=1009393490]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 11.0
-offset_right = 236.0
-offset_bottom = 122.0
+offset_left = 149.0
+offset_top = 55.0
+offset_right = 239.0
+offset_bottom = 145.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="TextureRect2" type="TextureRect" parent="DisplayResults/TextureRect2" unique_id=606743564]
-layout_mode = 0
-offset_right = 111.0
-offset_bottom = 111.0
-expand_mode = 2
-stretch_mode = 4
-metadata/_edit_lock_ = true
-
-[node name="TextureRect3" type="TextureRect" parent="DisplayResults" unique_id=451485435]
-layout_mode = 0
-offset_left = 241.0
-offset_top = 11.0
-offset_right = 352.0
-offset_bottom = 122.0
-texture = ExtResource("2_rns2u")
-expand_mode = 2
-stretch_mode = 4
-metadata/_edit_lock_ = true
-
-[node name="TextureRect3" type="TextureRect" parent="DisplayResults/TextureRect3" unique_id=1639693457]
-layout_mode = 0
-offset_left = -2.0
-offset_right = 109.0
-offset_bottom = 111.0
-expand_mode = 2
-stretch_mode = 4
-metadata/_edit_lock_ = true
-
-[node name="TextureRect4" type="TextureRect" parent="DisplayResults" unique_id=420072528]
-layout_mode = 0
-offset_left = 357.0
-offset_top = 11.0
-offset_right = 468.0
-offset_bottom = 122.0
-texture = ExtResource("2_rns2u")
-expand_mode = 2
-stretch_mode = 4
-metadata/_edit_lock_ = true
-
-[node name="TextureRect4" type="TextureRect" parent="DisplayResults/TextureRect4" unique_id=2043467640]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/TextureRect2" unique_id=689177614]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -163,32 +125,87 @@ expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="TextureRect5" type="TextureRect" parent="DisplayResults" unique_id=1731161418]
+[node name="TextureRect3" type="TextureRect" parent="DisplayResults" unique_id=407040251]
 layout_mode = 0
-offset_left = 472.0
-offset_top = 11.0
-offset_right = 583.0
-offset_bottom = 122.0
+offset_left = 250.0
+offset_top = 59.0
+offset_right = 340.0
+offset_bottom = 149.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="TextureRect5" type="TextureRect" parent="DisplayResults/TextureRect5" unique_id=826089344]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/TextureRect3" unique_id=1880432064]
 layout_mode = 0
-offset_right = 111.0
-offset_bottom = 111.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
+[node name="TextureRect4" type="TextureRect" parent="DisplayResults" unique_id=803372193]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 51.0
+offset_right = 442.0
+offset_bottom = 141.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/TextureRect4" unique_id=1961185646]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect5" type="TextureRect" parent="DisplayResults" unique_id=962249402]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 55.0
+offset_right = 543.0
+offset_bottom = 145.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/TextureRect5" unique_id=320466679]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="Message" type="Label" parent="DisplayResults" unique_id=138895199]
+layout_mode = 0
+offset_left = -166.0
+offset_top = -7.0
+offset_right = 797.0
+offset_bottom = 33.0
+text = "Collected 3 Suns!!!"
+label_settings = SubResource("LabelSettings_ncggm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Phases" type="Panel" parent="." unique_id=1054708921]
 visible = false
 layout_mode = 0
-offset_left = 320.0
-offset_top = 269.0
-offset_right = 730.0
-offset_bottom = 399.0
+offset_left = 433.0
+offset_top = 177.0
+offset_right = 843.0
+offset_bottom = 307.0
 
 [node name="Phase" type="Label" parent="Phases" unique_id=989531921]
 layout_mode = 0
@@ -201,15 +218,12 @@ horizontal_alignment = 1
 uppercase = true
 metadata/_edit_lock_ = true
 
-[node name="Collect" type="Label" parent="Phases" unique_id=1464921737]
+[node name="Image" type="TextureRect" parent="Phases" unique_id=1431487748]
 layout_mode = 0
-offset_left = 174.0
-offset_top = 77.0
-offset_right = 234.0
-offset_bottom = 100.0
-text = "Collect"
-horizontal_alignment = 1
-metadata/_edit_lock_ = true
+offset_left = 161.0
+offset_top = 110.0
+offset_right = 255.0
+offset_bottom = 197.0
 
 [node name="MessageEnd" type="Panel" parent="." unique_id=935918648]
 visible = false
