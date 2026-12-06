@@ -63,6 +63,8 @@ shadow_offset = Vector2(2.75, 2.75)
 
 [sub_resource type="Theme" id="Theme_o3bws"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phase"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_t128b"]
 font = ExtResource("10_5wda3")
 font_size = 40
@@ -191,6 +193,47 @@ _data = {
 &"life_lost": SubResource("Animation_life_loss")
 }
 
+[sub_resource type="Animation" id="Animation_message_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("DisplayResults:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DisplayResults:scale")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DisplayResults:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="Animation_message_in"]
+resource_name = "message_in"
+length = 0.32
+tracks/0/type = "value"
+tracks/0/path = NodePath("DisplayResults:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DisplayResults:scale")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.23, 0.32), "transitions": PackedFloat32Array(0.35, 1, 1), "update": 0, "values": [Vector2(0.04, 0.12), Vector2(1.05, 1.05), Vector2(1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DisplayResults:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.12), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="Animation_message_out"]
+resource_name = "message_out"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("DisplayResults:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [true, false]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DisplayResults:scale")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(2.0, 1), "update": 0, "values": [Vector2(1, 1), Vector2(0.04, 0.12)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DisplayResults:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_messages"]
+_data = {&"RESET": SubResource("Animation_message_reset"), &"message_in": SubResource("Animation_message_in"), &"message_out": SubResource("Animation_message_out")}
+
 [node name="GameUI" type="Control" unique_id=197614706]
 propagate_maximum_size = true
 layout_mode = 3
@@ -236,6 +279,7 @@ offset_left = 7.0
 offset_top = 5.0
 offset_right = 600.0
 offset_bottom = 171.0
+pivot_offset = Vector2(451, 142)
 
 [node name="TextureRect7" type="TextureRect" parent="DisplayResults" unique_id=85151053]
 self_modulate = Color(0.017732391, 0.017732391, 0.01773239, 1)
@@ -243,6 +287,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
 offset_left = -68.0
 offset_top = 56.89055
 offset_right = 188.0
@@ -264,6 +309,9 @@ label_settings = SubResource("LabelSettings_ncggm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="MessageAnimation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_messages")
+
 [node name="Phases" type="Panel" parent="." unique_id=1054708921]
 visible = false
 layout_mode = 0
@@ -271,6 +319,7 @@ offset_left = 433.0
 offset_top = 177.0
 offset_right = 843.0
 offset_bottom = 562.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_phase")
 
 [node name="TextureRect" type="TextureRect" parent="Phases" unique_id=765035300]
 self_modulate = Color(0.017732391, 0.017732391, 0.01773239, 1)

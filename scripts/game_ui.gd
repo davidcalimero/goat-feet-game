@@ -9,6 +9,7 @@ const HEART_SIZE: int = 34
 
 @onready var displayResults = $DisplayResults
 @onready var displayMessage = $DisplayResults/Message
+@onready var message_animation: AnimationPlayer = $MessageAnimation
 
 @onready var phases_panel = $Phases
 @onready var phases_title = $Phases/Phase
@@ -72,15 +73,20 @@ func _button_pressed():
 
 
 func _on_dice_table_roll_finished(_results: PackedStringArray) -> void:
-	displayResults.visible = true
+	message_animation.play(&"message_in")
 
 
 func _on_dice_table_roll_started() -> void:
 	roll_button.visible = false
-	displayResults.visible = false
+	_hide_results()
 	message_end_panel.visible = false
 	ui_stats.visible = true
 	ui_lives_container.visible = true
+
+
+func _hide_results() -> void:
+	if displayResults.visible and message_animation.current_animation != &"message_out":
+		message_animation.play(&"message_out", 0.06)
 
 
 func _on_phases_visibility_changed() -> void:
@@ -119,7 +125,7 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
 	if collected == 0 and not game_flow.phase_rolled:
-		displayResults.visible = false
+		_hide_results()
 
 	for x : int in range(0, 6) :
 		if meaning_symbols[x] == game_flow.current_phase().symbol:
