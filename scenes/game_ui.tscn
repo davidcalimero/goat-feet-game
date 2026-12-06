@@ -187,24 +187,23 @@ expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
 
-[node name="ExtraRow" type="Panel" parent="DisplayResults"]
+[node name="ExtraRow" type="Panel" parent="DisplayResults" unique_id=2093934969]
 visible = false
 layout_mode = 0
 offset_top = 166.0
 offset_right = 593.0
 offset_bottom = 286.0
 
-[node name="TextureRect6" type="TextureRect" parent="DisplayResults/ExtraRow"]
+[node name="TextureRect6" type="TextureRect" parent="DisplayResults/ExtraRow" unique_id=1569370955]
 layout_mode = 0
 offset_left = 49.0
-offset_top = 0.0
 offset_right = 139.0
 offset_bottom = 90.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect6"]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect6" unique_id=805686735]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -213,17 +212,16 @@ offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect7" type="TextureRect" parent="DisplayResults/ExtraRow"]
+[node name="TextureRect7" type="TextureRect" parent="DisplayResults/ExtraRow" unique_id=1003817553]
 layout_mode = 0
 offset_left = 149.0
-offset_top = 0.0
 offset_right = 239.0
 offset_bottom = 90.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect7"]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect7" unique_id=1492822522]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -232,17 +230,16 @@ offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect8" type="TextureRect" parent="DisplayResults/ExtraRow"]
+[node name="TextureRect8" type="TextureRect" parent="DisplayResults/ExtraRow" unique_id=932491017]
 layout_mode = 0
 offset_left = 250.0
-offset_top = 0.0
 offset_right = 340.0
 offset_bottom = 90.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect8"]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect8" unique_id=799767515]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -251,17 +248,16 @@ offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect9" type="TextureRect" parent="DisplayResults/ExtraRow"]
+[node name="TextureRect9" type="TextureRect" parent="DisplayResults/ExtraRow" unique_id=1737000366]
 layout_mode = 0
 offset_left = 352.0
-offset_top = 0.0
 offset_right = 442.0
 offset_bottom = 90.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect9"]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect9" unique_id=664702033]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -270,17 +266,16 @@ offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect10" type="TextureRect" parent="DisplayResults/ExtraRow"]
+[node name="TextureRect10" type="TextureRect" parent="DisplayResults/ExtraRow" unique_id=1566415725]
 layout_mode = 0
 offset_left = 453.0
-offset_top = 0.0
 offset_right = 543.0
 offset_bottom = 90.0
 texture = ExtResource("2_rns2u")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect10"]
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect10" unique_id=920048721]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -1.0
@@ -321,10 +316,12 @@ metadata/_edit_lock_ = true
 
 [node name="Image" type="TextureRect" parent="Phases" unique_id=1431487748]
 layout_mode = 0
-offset_left = 161.0
-offset_top = 110.0
-offset_right = 255.0
-offset_bottom = 197.0
+offset_left = 42.0
+offset_top = 109.0
+offset_right = 363.0
+offset_bottom = 310.0
+expand_mode = 3
+stretch_mode = 5
 
 [node name="MessageEnd" type="Panel" parent="." unique_id=935918648]
 visible = false

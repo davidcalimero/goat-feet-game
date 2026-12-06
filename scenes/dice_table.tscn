@@ -1015,6 +1015,7 @@ one_shot = true
 script = ExtResource("7")
 dice_table = NodePath("..")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
+rerolls_per_run = 0
 
 [node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
 script = ExtResource("8")
