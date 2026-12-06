@@ -28,6 +28,10 @@ outline_size = 3
 [sub_resource type="LabelSettings" id="LabelSettings_sjwyb"]
 font_size = 61
 
+[sub_resource type="LabelSettings" id="LabelSettings_t128b"]
+font_size = 40
+font_color = Color(1, 0.14999998, 0.14999998, 1)
+
 [node name="GameUI" type="Control" unique_id=197614706 node_paths=PackedStringArray("display_symbols")]
 propagate_maximum_size = true
 layout_mode = 3
@@ -76,6 +80,7 @@ offset_bottom = 689.0
 text = "Roll Dice"
 
 [node name="DisplayResults" type="Panel" parent="." unique_id=1372435733]
+visible = false
 layout_mode = 0
 offset_left = 344.0
 offset_top = 153.0
@@ -399,3 +404,31 @@ rolls"
 label_settings = SubResource("LabelSettings_sjwyb")
 horizontal_alignment = 2
 metadata/_edit_lock_ = true
+
+[node name="Restart" type="Panel" parent="." unique_id=1048847510]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Restart" unique_id=324556056]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 173.0
+offset_right = 889.0
+offset_bottom = 366.0
+text = "Want to try again?"
+label_settings = SubResource("LabelSettings_t128b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Restart" unique_id=2059949025]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 373.0
+offset_right = 781.0
+offset_bottom = 440.0
+text = "YES!!!!"

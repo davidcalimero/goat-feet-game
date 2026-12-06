@@ -20,6 +20,9 @@ extends Control
 @onready var message_end_panel = $MessageEnd
 @onready var message_end_text = $MessageEnd/message
 
+@onready var restart_panel = $Restart
+@onready var restart_button = $Restart/Button
+
 @export var game_flow: GameFlow
 @export var display_symbols : Array[TextureRect] 
 @export var image_symbols : Array[Texture2D]
@@ -30,6 +33,7 @@ var is_new_phase = true
 var is_restarting = false
 
 func _ready():
+	restart_button.pressed.connect(_restarting)
 	roll_button.pressed.connect(_button_pressed)
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
@@ -39,13 +43,16 @@ func _ready():
 		var slot: Control = icon.get_parent()
 		slot.gui_input.connect(_on_die_slot_input.bind(index))
 
+func _restarting():
+	restart_panel.visible = false
 
 func _button_pressed():
 	if is_restarting:
 		message_end_panel.visible = false
 		is_restarting = false
+		restart_panel.visible = true
 		roll_button.text = "Roll Dice"
-		_message_new_phase()
+		_message_new_phase()	
 	elif game_flow.is_end_phase() :
 		roll_button.text = "Roll Dice"
 		game_flow.ready_new_phase()
@@ -113,7 +120,7 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		ui_stats.visible = false
 		message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
 		message_end_text.label_settings.font_color = Color.RED
-		roll_button.text = "Play Again"
+		roll_button.text = "Nooooo!!!"
 		is_restarting = true
 		
 
