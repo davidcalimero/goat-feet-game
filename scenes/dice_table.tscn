@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1lqujgcee6ww" path="res://scenes/physics_die.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://dxx5blslri1gq" path="res://assets/lady.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
-[ext_resource type="PackedScene" uid="uid://ckonbhe8mmg1l" path="res://scenes/game_ui.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://cdfg40dabqgnu" path="res://scenes/game_ui.tscn" id="6"]
 [ext_resource type="Script" uid="uid://bcrw761nclenu" path="res://scripts/game_flow.gd" id="7"]
 [ext_resource type="Script" uid="uid://yimqbh8kkxgw" path="res://scripts/phase_lighting.gd" id="8"]
 [ext_resource type="Resource" uid="uid://dd6t3scftvic0" path="res://data/phases/phase_1_sun.tres" id="9"]

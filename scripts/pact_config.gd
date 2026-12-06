@@ -130,7 +130,7 @@ func _describe(good: bool) -> PackedStringArray:
 
 
 static func _lives(amount: int) -> String:
-	return "%+d %s" % [amount, "life" if absi(amount) == 1 else "lives"]
+	return "%+d %s" % [amount, icon("heart")]
 
 
 static func icon(symbol_name: String) -> String:
