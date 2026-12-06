@@ -1,5 +1,10 @@
-Both sound effects are licensed under CC0 1.0 Universal:
+All three sound effects are licensed under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
+
+contract_sign.wav
+  "Pen sign writing 1 sec.mp3" by aleKfx
+  https://freesound.org/people/aleKfx/sounds/562153/
+  Filtered, leveled and faded.
 
 loss_whoosh.wav
   "Horror Impact Whoosh - Dark Cinematic Transition" by TommasoMotteran

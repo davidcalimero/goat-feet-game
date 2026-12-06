@@ -66,17 +66,15 @@ func _on_dice_table_roll_started() -> void:
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
-	roll_button.visible = game_flow.can_roll() or state == GameFlow.State.WON
+	roll_button.visible = game_flow.can_roll()
 	
 	if state == GameFlow.State.END_PHASE:
 		print("Message box, collected and do you want to enter pact shop?")
 		roll_button.visible = true
 		roll_button.text = "Next Phase"
 	if state == GameFlow.State.WON:
-		message_end_panel.visible = true
+		message_end_panel.visible = false
 		ui_stats.visible = false
-		message_end_text.text = "You collected every offering. \nWelcome to my little cult!"
-		roll_button.text = "Play Again"
 	elif state == GameFlow.State.LOST:
 		message_end_panel.visible = true
 		ui_stats.visible = false
