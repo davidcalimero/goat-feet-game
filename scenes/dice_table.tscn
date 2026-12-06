@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
 [ext_resource type="AudioStream" uid="uid://dbiun760d08er" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/dice_burn.wav" id="dice_burn"]
 [ext_resource type="Script" uid="uid://bcwdopqg5joxx" path="res://scripts/pact_book.gd" id="27"]
 [ext_resource type="Script" uid="uid://bckulfc3hweja" path="res://scripts/pact_config.gd" id="28"]
 [ext_resource type="Resource" path="res://data/pacts/blood_moon.tres" id="pact_blood_moon"]
@@ -1154,6 +1155,10 @@ one_shot = true
 [node name="SettleGuard" type="Timer" parent="." unique_id=356254902]
 wait_time = 0.3
 one_shot = true
+
+[node name="DiceBurnSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("dice_burn")
+volume_db = -5.0
 
 [node name="PactBook" type="Node" parent="." unique_id=1682815993]
 script = ExtResource("27")

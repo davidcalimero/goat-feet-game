@@ -25,3 +25,8 @@ heartbeat.wav
   "Heartbeat sounds" (heartbeat_fast_0.wav) by bart
   https://opengameart.org/content/heartbeat-sounds
   Converted to 16-bit PCM WAV.
+
+dice_burn.wav
+  "Fire.wav" by danielpodlovics
+  https://freesound.org/people/danielpodlovics/sounds/530355/
+  Preview converted to 16-bit PCM WAV and leveled.

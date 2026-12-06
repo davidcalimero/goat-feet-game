@@ -28,10 +28,18 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 
 func throw(start: Transform3D, velocity: Vector3, spin: Vector3) -> void:
+	feedback_animation.play(&"RESET")
+	feedback_animation.advance(0.0)
+	feedback_animation.stop()
 	global_transform = start
 	linear_velocity = velocity
 	angular_velocity = spin
 	sleeping = false
+
+
+func burn() -> void:
+	feedback_animation.play(&"burn")
+	feedback_animation.advance(0.0)
 
 
 func flash_life_loss() -> void:

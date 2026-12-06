@@ -18,36 +18,62 @@ signal roll_finished(results: PackedStringArray)
 @onready var throw_points: Array[Node] = $ThrowPoints.get_children()
 @onready var roll_timeout: Timer = $RollTimeout
 @onready var settle_guard: Timer = $SettleGuard
+@onready var burn_sound: AudioStreamPlayer = $DiceBurnSound
+
+var _burning: bool = false
 
 
 func _ready() -> void:
 	for die: PhysicsDie in dice:
 		die.sleeping_state_changed.connect(_try_finish_roll)
-	_apply_dice_count()
+	clear_dice()
 
 
-func _apply_dice_count() -> void:
+## Leaves the table empty until the next throw without changing the configured dice count.
+func clear_dice() -> void:
+	_apply_dice_count(0)
+
+
+func _apply_dice_count(active_count: int) -> void:
 	var all_dice: Array[Node] = $Dice.get_children()
 	for index: int in all_dice.size():
 		var die: PhysicsDie = all_dice[index]
-		die.visible = index < dice_count
-		die.process_mode = Node.PROCESS_MODE_INHERIT if die.visible else Node.PROCESS_MODE_DISABLED
-	dice = all_dice.slice(0, dice_count)
+		die.visible = index < active_count
+		die.set_deferred(&"process_mode", Node.PROCESS_MODE_INHERIT if die.visible else Node.PROCESS_MODE_DISABLED)
+	dice = all_dice.slice(0, active_count)
 
 
-## Throws every die from its ThrowPoints marker (along the marker's -Z).
+## Burns any dice from the previous roll, then throws from the markers (along -Z).
 ## Returns false if a roll is already in progress; no roll is queued.
 func roll_dice() -> bool:
 	if is_rolling:
 		return false
-	_apply_dice_count()
-	for index in range(dice.size()):
-		_throw_die(index)
 	is_rolling = true
-	settle_guard.start()
-	roll_timeout.start()
+	if dice.is_empty():
+		_launch_dice()
+	else:
+		_burn_previous_dice()
 	roll_started.emit()
 	return true
+
+
+func _burn_previous_dice() -> void:
+	_burning = true
+	burn_sound.play()
+	for die: PhysicsDie in dice:
+		die.burn()
+	var last_die: PhysicsDie = dice.back()
+	await last_die.feedback_animation.animation_finished
+	_launch_dice.call_deferred()
+
+
+func _launch_dice() -> void:
+	_burning = false
+	_apply_dice_count(dice_count)
+	for index in range(dice.size()):
+		_throw_die(index)
+	settle_guard.start()
+	roll_timeout.start()
 
 
 func _throw_die(index: int) -> void:
@@ -66,7 +92,7 @@ func _throw_die(index: int) -> void:
 
 ## Finishes once the thrown dice sleep, or unconditionally once RollTimeout has fired.
 func _try_finish_roll() -> void:
-	if not is_rolling or not settle_guard.is_stopped():
+	if not is_rolling or _burning or not settle_guard.is_stopped():
 		return
 	var timed_out: bool = roll_timeout.is_stopped()
 	if not timed_out and not dice.all(func(die: PhysicsDie) -> bool: return die.sleeping):

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://deysosl6snvi6" path="res://assets/dice/dice_net.png" id="3"]
 [ext_resource type="Shape3D" path="res://assets/dice/die_collision.tres" id="4"]
 [ext_resource type="Script" uid="uid://b5nyp6nkylgtw" path="res://scripts/die_impact_audio.gd" id="5"]
+[ext_resource type="Shader" path="res://assets/dice/die_burn.gdshader" id="burn_shader"]
 [ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_1.wav" id="dice_hit_1"]
 [ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_2.wav" id="dice_hit_2"]
 [ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_3.wav" id="dice_hit_3"]
@@ -23,6 +24,24 @@ resource_local_to_scene = true
 albedo_texture = ExtResource("3")
 roughness = 0.8
 texture_filter = 5
+
+[sub_resource type="ShaderMaterial" id="burn_material"]
+resource_local_to_scene = true
+shader = ExtResource("burn_shader")
+shader_parameter/die_texture = ExtResource("3")
+
+[sub_resource type="Gradient" id="ash_colors"]
+offsets = PackedFloat32Array(0, 0.18, 0.45, 1)
+colors = PackedColorArray(1, 0.57, 0.18, 1, 0.77, 0.24, 0.08, 1, 0.44, 0.39, 0.37, 0.93, 0.25, 0.23, 0.22, 0)
+
+[sub_resource type="StandardMaterial3D" id="ash_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="ash_mesh"]
+material = SubResource("ash_material")
+size = Vector3(0.065, 0.04, 0.05)
 
 [sub_resource type="AudioStreamRandomizer" id="dice_hits"]
 random_pitch = 1.05
@@ -47,6 +66,15 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/path = NodePath("Body:material_override:albedo_color")
 tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Body:visible")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Burn:visible")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Burn:material_override:shader_parameter/progress")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
 
 [sub_resource type="Animation" id="Animation_life_loss"]
 resource_name = "life_lost"
@@ -62,8 +90,24 @@ tracks/0/type = "value"
 tracks/0/path = NodePath("Body:material_override:albedo_color")
 tracks/0/keys = {"times": PackedFloat32Array(0, 0.08, 0.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(0.35, 1, 0.55, 1), Color(1, 1, 1, 1)]}
 
+[sub_resource type="Animation" id="Animation_burn"]
+resource_name = "burn"
+length = 0.72
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Burn:visible")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Burn:material_override:shader_parameter/progress")
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.12, 0.63), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 0.23, 1.0]}
+tracks/3/type = "method"
+tracks/3/path = NodePath("Ash")
+tracks/3/keys = {"times": PackedFloat32Array(0.095), "transitions": PackedFloat32Array(1), "values": [{"args": [], "method": &"restart"}]}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_feedback"]
-_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss"), &"collected": SubResource("Animation_collection")}
+_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"burn": SubResource("Animation_burn"), &"life_lost": SubResource("Animation_life_loss"), &"collected": SubResource("Animation_collection")}
 
 [node name="PhysicsDie" type="RigidBody3D" unique_id=531045368]
 physics_material_override = SubResource("dice_physics")
@@ -80,6 +124,32 @@ shape = ExtResource("4")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1672421309]
 material_override = SubResource("die_material")
 mesh = ExtResource("2")
+
+[node name="Burn" type="MeshInstance3D" parent="."]
+visible = false
+material_override = SubResource("burn_material")
+mesh = ExtResource("2")
+
+[node name="Ash" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 52
+lifetime = 0.46
+one_shot = true
+explosiveness = 0.47
+randomness = 0.23
+mesh = SubResource("ash_mesh")
+emission_shape = 3
+emission_box_extents = Vector3(0.44, 0.40, 0.44)
+spread = 180.0
+gravity = Vector3(0, 2.4, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.65
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.45
+scale_amount_max = 1.35
+color_ramp = SubResource("ash_colors")
 
 [node name="FeedbackAnimation" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_feedback")
