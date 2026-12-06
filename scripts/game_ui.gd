@@ -15,7 +15,12 @@ extends Control
 @onready var ui_phases = $Stats/Phase
 @onready var ui_collected = $Stats/Collected
 @onready var ui_rolls = $Stats/Rolls
+@onready var ui_lives = $Stats/Lives
 @onready var ui_image_phase = $Stats/PhaseImage
+@onready var life_vignette: ColorRect = $LifeVignette
+@onready var life_loss_audio: AudioStreamPlayer = $LifeLossSound
+@onready var heartbeat_audio: AudioStreamPlayer = $HeartbeatSound
+@onready var lady: Sprite2D = dice_table.get_node("BackgroundLayer/Lady")
 
 @onready var message_end_panel = $MessageEnd
 @onready var message_end_text = $MessageEnd/message
@@ -31,12 +36,25 @@ extends Control
 var waiting_results = false
 var is_new_phase = true
 var is_restarting = false
+var _life_counter_tween: Tween
+var _vignette_tween: Tween
+var _lady_tween: Tween
+var _pending_life_popup_count: int = 0
+var _life_popup_queued: bool = false
+var _lives_position: Vector2
+var _lady_position: Vector2
+var _lady_modulate: Color
 
 func _ready():
 	restart_button.pressed.connect(_restarting)
 	roll_button.pressed.connect(_button_pressed)
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
+	game_flow.life_lost.connect(_on_life_lost)
+	_lives_position = ui_lives.position
+	_lady_position = lady.position
+	_lady_modulate = lady.modulate
+	heartbeat_audio.stream = _make_heartbeat_stream()
 	for index: int in display_symbols.size():
 		var icon: TextureRect = display_symbols[index]
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -119,7 +137,10 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	elif state == GameFlow.State.LOST:
 		message_end_panel.visible = true
 		ui_stats.visible = false
-		message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
+		if game_flow.lives <= 0:
+			message_end_text.text = "The rope tightens... \nYou remain here with me."
+		else:
+			message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
 		message_end_text.label_settings.font_color = Color.RED
 		roll_button.text = "Nooooo!!!"
 		is_restarting = true
@@ -144,6 +165,122 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
 	ui_collected.text = "collect %d %s\nCollected %d/%d" % [required, game_flow.current_phase().symbol.capitalize(), collected, required]
 	ui_rolls.text = "%d   \nrolls left"% [rolls_left]
+	var heart_count: int = maxi(game_flow.starting_lives, game_flow.lives)
+	var hearts: String = ""
+	for heart_index: int in heart_count:
+		if heart_index > 0:
+			hearts += "\n" if heart_index % 5 == 0 else " "
+		hearts += "♥" if heart_index < game_flow.lives else "♡"
+	ui_lives.text = hearts
+
+func _on_life_lost(die_index: int, lives_remaining: int) -> void:
+	var dice: Array[Node] = dice_table.get_node("Dice").get_children()
+	if die_index >= 0 and die_index < dice.size():
+		var die: PhysicsDie = dice[die_index] as PhysicsDie
+		if die:
+			die.flash_life_loss()
+	_animate_life_counter()
+	_pending_life_popup_count += 1
+	if not _life_popup_queued:
+		_life_popup_queued = true
+		call_deferred("_show_pending_life_loss_popup")
+	_flash_life_vignette()
+	_react_lady()
+	life_loss_audio.pitch_scale = randf_range(0.78, 0.92)
+	life_loss_audio.play()
+	if lives_remaining == 1:
+		heartbeat_audio.play()
+
+
+func _animate_life_counter() -> void:
+	if _life_counter_tween and _life_counter_tween.is_running():
+		_life_counter_tween.kill()
+	ui_lives.position = _lives_position
+	ui_lives.modulate = Color.WHITE
+	var origin: Vector2 = _lives_position
+	_life_counter_tween = create_tween()
+	_life_counter_tween.tween_property(ui_lives, "position", origin + Vector2(7, 0), 0.045)
+	_life_counter_tween.tween_property(ui_lives, "position", origin + Vector2(-7, 0), 0.045)
+	_life_counter_tween.tween_property(ui_lives, "position", origin + Vector2(4, 0), 0.045)
+	_life_counter_tween.tween_property(ui_lives, "position", origin, 0.08)
+	_life_counter_tween.parallel().tween_property(ui_lives, "modulate", Color(1.0, 0.2, 0.18), 0.08)
+	_life_counter_tween.tween_property(ui_lives, "modulate", Color.WHITE, 0.18)
+
+
+func _show_pending_life_loss_popup() -> void:
+	var amount: int = _pending_life_popup_count
+	_pending_life_popup_count = 0
+	_life_popup_queued = false
+	_spawn_life_loss_popup(amount)
+
+
+func _spawn_life_loss_popup(amount: int) -> void:
+	var popup: Label = Label.new()
+	popup.text = "-%d" % amount
+	popup.size = Vector2(72, 48)
+	popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	popup.add_theme_font_size_override("font_size", 34)
+	popup.add_theme_color_override("font_color", Color(1.0, 0.16, 0.12))
+	popup.add_theme_color_override("font_outline_color", Color(0.08, 0.0, 0.0))
+	popup.add_theme_constant_override("outline_size", 3)
+	add_child(popup)
+	popup.global_position = ui_lives.global_position + Vector2(ui_lives.size.x * 0.7, 10)
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property(popup, "position:y", popup.position.y - 54, 0.65)
+	tween.tween_property(popup, "modulate:a", 0.0, 0.65)
+	tween.chain().tween_callback(popup.queue_free)
+
+
+func _flash_life_vignette() -> void:
+	if _vignette_tween and _vignette_tween.is_running():
+		_vignette_tween.kill()
+	var material: ShaderMaterial = life_vignette.material as ShaderMaterial
+	material.set_shader_parameter("pulse", 0.0)
+	life_vignette.visible = true
+	_vignette_tween = create_tween()
+	_vignette_tween.tween_property(material, "shader_parameter/pulse", 0.8, 0.06)
+	_vignette_tween.tween_property(material, "shader_parameter/pulse", 0.0, 0.38)
+	_vignette_tween.tween_callback(func() -> void: life_vignette.visible = false)
+
+
+func _react_lady() -> void:
+	if _lady_tween and _lady_tween.is_running():
+		_lady_tween.kill()
+	lady.position = _lady_position
+	lady.modulate = _lady_modulate
+	_lady_tween = create_tween()
+	_lady_tween.set_parallel()
+	_lady_tween.tween_property(lady, "modulate", Color(1.0, 0.38, 0.34), 0.08)
+	_lady_tween.tween_property(lady, "position", _lady_position + Vector2(0, 5), 0.07)
+	_lady_tween.chain().tween_property(lady, "position", _lady_position - Vector2(0, 2), 0.07)
+	_lady_tween.chain().tween_property(lady, "position", _lady_position, 0.2)
+	_lady_tween.parallel().tween_property(lady, "modulate", _lady_modulate, 0.34)
+
+
+func _make_heartbeat_stream() -> AudioStreamWAV:
+	const SAMPLE_RATE: int = 22050
+	const DURATION: float = 0.62
+	var sample_count: int = int(SAMPLE_RATE * DURATION)
+	var samples: PackedByteArray = PackedByteArray()
+	samples.resize(sample_count * 2)
+	for sample_index: int in sample_count:
+		var time: float = float(sample_index) / SAMPLE_RATE
+		var value: float = 0.0
+		for beat_start: float in [0.0, 0.22]:
+			var beat_time: float = time - beat_start
+			if beat_time >= 0.0 and beat_time < 0.14:
+				var progress: float = beat_time / 0.14
+				var envelope: float = pow(1.0 - progress, 2.0)
+				var frequency: float = lerpf(68.0, 46.0, progress)
+				value += sin(TAU * frequency * beat_time) * envelope * 0.42
+		samples.encode_s16(sample_index * 2, clampi(roundi(value * 32767.0), -32768, 32767))
+	var stream: AudioStreamWAV = AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = SAMPLE_RATE
+	stream.stereo = false
+	stream.data = samples
+	return stream
+
 
 func _message_new_phase() -> void :
 	is_new_phase = false

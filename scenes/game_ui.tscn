@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_3huio"]
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="7_5kh4o"]
 [ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="9_3huio"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_whoosh.wav" id="11_life_whoosh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
 font_size = 29
@@ -34,6 +35,18 @@ font_size = 61
 [sub_resource type="LabelSettings" id="LabelSettings_t128b"]
 font_size = 40
 font_color = Color(1, 0.14999998, 0.14999998, 1)
+
+[sub_resource type="Shader" id="Shader_life_vignette"]
+code = "shader_type canvas_item;\nuniform float pulse = 0.0;\nvoid fragment() {\n\tfloat edge = smoothstep(0.32, 0.78, distance(UV, vec2(0.5)));\n\tCOLOR = vec4(0.52, 0.015, 0.025, edge * pulse * 0.5);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_life_vignette"]
+shader = SubResource("Shader_life_vignette")
+
+[sub_resource type="LabelSettings" id="LabelSettings_lives"]
+font_size = 34
+font_color = Color(0.82, 0.045, 0.075, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.0, 0.0, 1)
 
 [node name="GameUI" type="Control" unique_id=197614706 node_paths=PackedStringArray("display_symbols")]
 propagate_maximum_size = true
@@ -443,6 +456,16 @@ label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 metadata/_edit_lock_ = true
 
+[node name="Lives" type="Label" parent="Stats"]
+layout_mode = 0
+offset_left = 987.0
+offset_top = 330.0
+offset_right = 1250.0
+offset_bottom = 447.0
+text = "♥ ♥ ♥"
+label_settings = SubResource("LabelSettings_lives")
+horizontal_alignment = 2
+
 [node name="Rolls" type="Label" parent="Stats" unique_id=1028114967]
 layout_mode = 0
 offset_left = 977.0
@@ -495,3 +518,23 @@ offset_bottom = 442.0
 text = "YES!!!!"
 icon_alignment = 1
 expand_icon = true
+
+
+[node name="LifeVignette" type="ColorRect" parent="."]
+visible = false
+z_index = 100
+material = SubResource("ShaderMaterial_life_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LifeLossSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_life_whoosh")
+volume_db = -15.0
+max_polyphony = 5
+
+[node name="HeartbeatSound" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
