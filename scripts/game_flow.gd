@@ -6,7 +6,7 @@ extends Node
 ## Pacts: between phases the flow enters PACT_SHOP and emits pact_shop_opened.
 ## The pact shop calls close_pact_shop() when the player is done. Until it exists, skip_pact_shop continues automatically.
 
-enum State { IDLE, AWAITING_ROLL, ROLLING, PACT_SHOP, WON, LOST }
+enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, PACT_SHOP, BEGIN_NEW_PHASE, WON, LOST }
 
 signal state_changed(state: State)
 signal phase_started(phase_index: int, phase: PhaseConfig)
@@ -47,6 +47,9 @@ func can_roll() -> bool:
 func is_game_over() -> bool:
 	return state == State.WON or state == State.LOST
 
+func is_end_phase() -> bool:
+	return state == State.END_PHASE
+
 
 func start_game() -> void:
 	if state == State.ROLLING or state == State.LOST:
@@ -67,12 +70,21 @@ func roll() -> bool:
 	_set_state(State.ROLLING)
 	return true
 
+func ready_new_phase() -> void:
+	if state != State.END_PHASE && state != State.PACT_SHOP:
+		return
+	_start_phase(phase_index + 1)
+
+func enter_pact_shop() -> void:
+	if state != State.END_PHASE:
+		return
+	_set_state(State.PACT_SHOP)
+	pact_shop_opened.emit(phase_index + 1)
 
 func close_pact_shop() -> void:
 	if state != State.PACT_SHOP:
 		return
 	_start_phase(phase_index + 1)
-
 
 func _start_phase(index: int) -> void:
 	phase_index = index
@@ -96,10 +108,7 @@ func _on_roll_finished(results: PackedStringArray) -> void:
 			_set_state(State.WON)
 			game_won.emit()
 			return
-		_set_state(State.PACT_SHOP)
-		pact_shop_opened.emit(phase_index + 1)
-		if skip_pact_shop:
-			close_pact_shop()
+		_set_state(State.END_PHASE)
 	elif rolls_left <= 0:
 		_set_state(State.LOST)
 		game_lost.emit(phase_index)

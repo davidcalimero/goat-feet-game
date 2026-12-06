@@ -2,8 +2,10 @@ extends Control
 
 @onready var roll_button = $RollButton
 @onready var dice_table =  get_parent()
-@onready var displayResults = $DisplayResults
 @onready var dialogue_label: Label = $DialogueBox/Label
+
+@onready var displayResults = $DisplayResults
+@onready var displayMessage = $DisplayResults/Message
 
 @onready var phases_panel = $Phases
 @onready var phases_title = $Phases/Phase
@@ -34,6 +36,9 @@ func _button_pressed():
 	if game_flow.is_game_over():
 		displayResults.visible = false
 		game_flow.start_game()
+	elif game_flow.is_end_phase() :
+		roll_button.text = "Roll Dice"
+		game_flow.ready_new_phase()
 	else:
 		game_flow.roll()
 	
@@ -63,6 +68,10 @@ func _on_dice_table_roll_started() -> void:
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	roll_button.visible = game_flow.can_roll() or state == GameFlow.State.WON
 	
+	if state == GameFlow.State.END_PHASE:
+		print("Message box, collected and do you want to enter pact shop?")
+		roll_button.visible = true
+		roll_button.text = "Next Phase"
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = true
 		ui_stats.visible = false
@@ -82,6 +91,13 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	for x : int in range(0, 6) :
 		if meaning_symbols[x] == game_flow.current_phase().symbol:
 			ui_image_phase.texture = image_symbols[x]
+	
+	if collected < required && collected > 0 : displayMessage.text = "You need to collected %d more %s" % [required - collected, game_flow.current_phase().symbol.capitalize()] 
+	elif collected >= required :displayMessage.text = "You collected all for this phase!!"
+	else :  displayMessage.text = "Ohhh!! You've got nothing!!!" 
+	if collected == 0 : displayMessage.label_settings.font_color = Color.RED 
+	else: displayMessage.label_settings.font_color = game_flow.current_phase().light_color 
+	
 	
 	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
 	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
