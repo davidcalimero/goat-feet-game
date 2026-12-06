@@ -17,7 +17,8 @@ const HEART_SIZE: int = 34
 @onready var ui_stats = $Stats
 @onready var ui_phases = $Stats/Phase
 @onready var ui_collected = $Stats/Collected
-@onready var ui_to_collect = $Stats/ToCollect
+@onready var ui_total = $Stats/Total
+@onready var ui_barra = $Stats/Barra
 @onready var ui_rolls = $Stats/Rolls
 @onready var ui_image_phase = $Stats/PhaseImage
 @onready var ui_lives_container: Control = $Lives
@@ -137,9 +138,10 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	if collected == 0: ui_collected.text ="" 
 	else: ui_collected.text = "%d" % [collected]
 	ui_collected.label_settings.font_color = game_flow.current_phase().light_color
-	if required - collected <= 0 : ui_to_collect.text = "Yeah!"
-	else: ui_to_collect.text = "more %d!!" % [required - collected]
-	ui_to_collect.label_settings.font_color = game_flow.current_phase().light_color
+	ui_collected.text = "%d" % [collected]
+	ui_total.label_settings.font_color = game_flow.current_phase().light_color
+	ui_total.text = "%d" % [required]
+	ui_barra.self_modulate = game_flow.current_phase().light_color
 	ui_rolls.text = "%d\nrolls left!"% [rolls_left]
 	
 	var heart_count: int = maxi(game_flow.starting_lives, game_flow.lives)

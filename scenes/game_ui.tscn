@@ -15,8 +15,8 @@
 [ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="12_5cav0"]
 [ext_resource type="Texture2D" uid="uid://dnxodyfgryu27" path="res://assets/UI/dice.png" id="13_1wmkm"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="14_qctl6"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
+[ext_resource type="AudioStream" uid="uid://cayh1l8xu8426" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
+[ext_resource type="AudioStream" uid="uid://c034cor1ggmnc" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
 font = ExtResource("10_5wda3")
@@ -42,7 +42,6 @@ shadow_offset = Vector2(2.75, 2.15)
 font = ExtResource("12_5cav0")
 font_size = 105
 font_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
-outline_size = 3
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.75)
@@ -473,28 +472,49 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 922.0
-offset_top = 214.0
-offset_right = 1185.0
-offset_bottom = 331.0
+offset_left = 880.0
+offset_top = 237.59071
+offset_right = 1143.0
+offset_bottom = 354.5907
 grow_horizontal = 0
 text = "5"
 label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 
-[node name="ToCollect" type="Label" parent="Stats" unique_id=1731614745]
+[node name="Total" type="Label" parent="Stats" unique_id=1731614745]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 906.0
-offset_top = 334.0
-offset_right = 1169.0
-offset_bottom = 451.0
+offset_left = 943.0
+offset_top = 288.5907
+offset_right = 1206.0
+offset_bottom = 405.5907
 grow_horizontal = 0
-text = "3 more!"
+text = "3 "
 label_settings = SubResource("LabelSettings_s2npe")
 horizontal_alignment = 2
+
+[node name="Barra2" type="TextureRect" parent="Stats" unique_id=1359113114]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1237.9999
+offset_top = 244.59067
+offset_right = 1409.9999
+offset_bottom = 356.59067
+rotation = 2.108736
+scale = Vector2(0.5335206, 0.100496836)
+texture = ExtResource("8_0c6bq")
+
+[node name="Barra" type="TextureRect" parent="Stats" unique_id=43014703]
+layout_mode = 0
+offset_left = 1236.0
+offset_top = 241.59074
+offset_right = 1408.0
+offset_bottom = 353.59076
+rotation = 2.108736
+scale = Vector2(0.5202466, 0.07999879)
+texture = ExtResource("8_0c6bq")
 
 [node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
 self_modulate = Color(0, 0, 0, 1)
@@ -674,6 +694,5 @@ max_polyphony = 5
 stream = ExtResource("16_heartbeat")
 volume_db = -12.0
 
-[node name="CollectionSound" type="AudioStreamPlayer" parent="."]
+[node name="CollectionSound" type="AudioStreamPlayer" parent="." unique_id=802885156]
 stream = ExtResource("17_collection")
-volume_db = 0.0
