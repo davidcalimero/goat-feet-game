@@ -43,7 +43,6 @@ const HEART_SIZE: int = 34
 
 var is_new_phase = true
 var _shown_collected: int = 0
-var is_restarting = false
 
 func _ready():
 	restart_button.pressed.connect(_restarting)
@@ -59,13 +58,7 @@ func _restarting():
 	restart_panel.visible = false
 
 func _button_pressed():
-	if is_restarting:
-		message_end_panel.visible = false
-		is_restarting = false
-		restart_panel.visible = true
-		roll_button.text = "Roll Dice"
-		_message_new_phase()	
-	elif game_flow.is_end_phase() :
+	if game_flow.is_end_phase() :
 		roll_button.text = "Roll Dice"
 		game_flow.ready_new_phase()
 		_message_new_phase()
@@ -121,9 +114,7 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		else:
 			message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
 		message_end_text.label_settings.font_color = Color.RED
-		roll_button.text = "Nooooo!!!"
-		is_restarting = true
-		
+
 
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
 	if collected == 0 and not game_flow.phase_rolled:
