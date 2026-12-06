@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/table/table.png" id="17"]
 [ext_resource type="ArrayMesh" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" path="res://assets/table/pentagram.png" id="20"]
+[ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -644,6 +645,11 @@ mouse_filter = 2
 texture = ExtResource("16")
 expand_mode = 1
 flip_h = true
+
+[node name="ThemeMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21")
+volume_db = -6.0
+autoplay = true
 
 [node name="LossAnimation" type="AnimationPlayer" parent="."]
 libraries = {
