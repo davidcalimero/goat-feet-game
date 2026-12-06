@@ -30,6 +30,11 @@ func _ready():
 	roll_button.pressed.connect(_button_pressed)
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
+	for index: int in display_symbols.size():
+		var icon: TextureRect = display_symbols[index]
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var slot: Control = icon.get_parent()
+		slot.gui_input.connect(_on_die_slot_input.bind(index))
 
 
 func _button_pressed():
@@ -39,10 +44,18 @@ func _button_pressed():
 	elif game_flow.is_end_phase() :
 		roll_button.text = "Roll Dice"
 		game_flow.ready_new_phase()
+	elif game_flow.state == GameFlow.State.REVIEWING_ROLL:
+		game_flow.keep_roll()
 	else:
 		game_flow.roll()
-	
-	
+
+
+func _on_die_slot_input(event: InputEvent, index: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if game_flow.reroll_die(index):
+			accept_event()
+
+
 func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
 	var list = dice_table.results
 	print("-----------------")
@@ -57,7 +70,6 @@ func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
 				#print(display_symbols[i].texture.resource_name)
 				break
 	displayResults.visible = true
-	roll_button.text = "Roll Dice"
 
 
 func _on_dice_table_roll_started() -> void:
@@ -69,12 +81,22 @@ func _on_dice_table_roll_started() -> void:
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
-	roll_button.visible = game_flow.can_roll()
+	var reviewing: bool = state == GameFlow.State.REVIEWING_ROLL
+	roll_button.visible = game_flow.can_roll() or reviewing
+	for icon: TextureRect in display_symbols:
+		var slot: Control = icon.get_parent()
+		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if reviewing else Control.CURSOR_ARROW
 	
 	if state == GameFlow.State.END_PHASE:
 		print("Message box, collected and do you want to enter pact shop?")
 		roll_button.visible = true
 		roll_button.text = "Next Phase"
+	elif reviewing:
+		roll_button.text = "Keep Roll"
+		displayMessage.text = "Click a result icon to reroll (%d left)." % game_flow.rerolls_left
+		displayMessage.label_settings.font_color = game_flow.current_phase().light_color
+	elif game_flow.can_roll():
+		roll_button.text = "Roll Dice"
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = false
 		ui_stats.visible = false

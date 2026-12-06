@@ -857,7 +857,6 @@ _data = {
 
 [node name="DiceTable" type="Node3D" unique_id=1821666965]
 script = ExtResource("1")
-dice_count = 10
 throw_speed = Vector2(8, 9)
 throw_lift = Vector2(4.85, 5.3)
 
