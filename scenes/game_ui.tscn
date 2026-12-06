@@ -37,7 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o3bws")
-display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect"), NodePath("DisplayResults/TextureRect3/TextureRect"), NodePath("DisplayResults/TextureRect4/TextureRect"), NodePath("DisplayResults/TextureRect5/TextureRect")]
+display_symbols = [NodePath("DisplayResults/TextureRect/TextureRect"), NodePath("DisplayResults/TextureRect2/TextureRect"), NodePath("DisplayResults/TextureRect3/TextureRect"), NodePath("DisplayResults/TextureRect4/TextureRect"), NodePath("DisplayResults/TextureRect5/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect6/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect7/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect8/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect9/TextureRect"), NodePath("DisplayResults/ExtraRow/TextureRect10/TextureRect")]
 image_symbols = Array[Texture2D]([ExtResource("3_e0pfi"), ExtResource("4_o3bws"), ExtResource("5_3huio"), ExtResource("6_sjwyb"), ExtResource("7_5kh4o"), ExtResource("7_3huio")])
 meaning_symbols = Array[String](["chalice", "dagger", "eye", "moon", "sun", "tree_with_rope"])
 
@@ -187,6 +187,108 @@ offset_bottom = 110.0
 expand_mode = 2
 stretch_mode = 4
 metadata/_edit_lock_ = true
+
+[node name="ExtraRow" type="Panel" parent="DisplayResults"]
+visible = false
+layout_mode = 0
+offset_top = 166.0
+offset_right = 593.0
+offset_bottom = 286.0
+
+[node name="TextureRect6" type="TextureRect" parent="DisplayResults/ExtraRow"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 0.0
+offset_right = 139.0
+offset_bottom = 90.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect6"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 161.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect7" type="TextureRect" parent="DisplayResults/ExtraRow"]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 0.0
+offset_right = 239.0
+offset_bottom = 90.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect7"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect8" type="TextureRect" parent="DisplayResults/ExtraRow"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 0.0
+offset_right = 340.0
+offset_bottom = 90.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect8"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect9" type="TextureRect" parent="DisplayResults/ExtraRow"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 0.0
+offset_right = 442.0
+offset_bottom = 90.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect9"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect10" type="TextureRect" parent="DisplayResults/ExtraRow"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 0.0
+offset_right = 543.0
+offset_bottom = 90.0
+texture = ExtResource("2_rns2u")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="DisplayResults/ExtraRow/TextureRect10"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 110.0
+expand_mode = 2
+stretch_mode = 4
 
 [node name="Message" type="Label" parent="DisplayResults" unique_id=138895199]
 layout_mode = 0

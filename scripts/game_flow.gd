@@ -4,7 +4,7 @@ extends Node
 ## Runs the game using the symbol target and roll limit from each phase's config.
 ## UI: call roll() from the roll button and start_game() to restart; listen to the signals below.
 ## Pacts: between phases the flow enters PACT_SHOP and emits pact_shop_opened.
-## The pact shop calls close_pact_shop() when the player is done. Until it exists, skip_pact_shop continues automatically.
+## The pact shop calls close_pact_shop() when the player is done.
 
 enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, PACT_SHOP, BEGIN_NEW_PHASE, WON, LOST }
 
@@ -18,8 +18,6 @@ signal game_lost(phase_index: int)
 
 @export var dice_table: DiceTable
 @export var phases: Array[PhaseConfig] = []
-## Temporary until the pact shop exists: go straight to the next phase.
-@export var skip_pact_shop: bool = true
 @export var start_on_ready: bool = true
 
 var state: State = State.IDLE

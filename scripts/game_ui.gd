@@ -46,7 +46,10 @@ func _button_pressed():
 func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
 	var list = dice_table.results
 	print("-----------------")
-	for i : int in range (0, 5):
+	for i : int in range (0, display_symbols.size()):
+		display_symbols[i].get_parent().visible = i < list.size()
+	$DisplayResults/ExtraRow.visible = list.size() > 5
+	for i : int in range (0, list.size()):
 		for x : int in range(0, 6) :
 			if meaning_symbols[x] == list[i] :
 				#print(meaning_symbols[x], " ", list[i])

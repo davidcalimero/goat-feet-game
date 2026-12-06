@@ -1,11 +1,16 @@
 class_name DiceTable
 extends Node3D
 
-## Rolls the five physics dice. Connect a UI Button: `button.pressed.connect(dice_table.roll_dice)`.
+## Rolls every die under Dice, each from the ThrowPoints marker at the same index. Connect a UI Button: `button.pressed.connect(dice_table.roll_dice)`.
 
 signal roll_started
 signal roll_finished(results: PackedStringArray)
 
+@export_range(1, 10) var dice_count: int = 5:
+	set(value):
+		dice_count = clampi(value, 1, 10)
+		if is_node_ready() and not is_rolling:
+			_apply_dice_count()
 @export var throw_speed: Vector2 = Vector2(5.0, 8.0)
 @export var throw_lift: Vector2 = Vector2(1.0, 3.0)
 @export var spin_speed: Vector2 = Vector2(12.0, 24.0)
@@ -22,6 +27,16 @@ signal roll_finished(results: PackedStringArray)
 func _ready() -> void:
 	for die: PhysicsDie in dice:
 		die.sleeping_state_changed.connect(_try_finish_roll)
+	_apply_dice_count()
+
+
+func _apply_dice_count() -> void:
+	var all_dice: Array[Node] = $Dice.get_children()
+	for index: int in all_dice.size():
+		var die: PhysicsDie = all_dice[index]
+		die.visible = index < dice_count
+		die.process_mode = Node.PROCESS_MODE_INHERIT if die.visible else Node.PROCESS_MODE_DISABLED
+	dice = all_dice.slice(0, dice_count)
 	results = _read_results()
 
 
@@ -30,6 +45,7 @@ func _ready() -> void:
 func roll_dice() -> bool:
 	if is_rolling:
 		return false
+	_apply_dice_count()
 	for index in range(dice.size()):
 		var die: PhysicsDie = dice[index]
 		var marker: Marker3D = throw_points[index]

@@ -5,24 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://dxx5blslri1gq" path="res://assets/lady.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://bhe3g1fafbw8v" path="res://assets/background.png" id="4"]
 [ext_resource type="PackedScene" uid="uid://ckonbhe8mmg1l" path="res://scenes/game_ui.tscn" id="6"]
-[ext_resource type="Script" path="res://scripts/game_flow.gd" id="7"]
-[ext_resource type="Script" path="res://scripts/phase_lighting.gd" id="8"]
-[ext_resource type="Resource" path="res://data/phases/phase_1_sun.tres" id="9"]
+[ext_resource type="Script" uid="uid://bcrw761nclenu" path="res://scripts/game_flow.gd" id="7"]
+[ext_resource type="Script" uid="uid://yimqbh8kkxgw" path="res://scripts/phase_lighting.gd" id="8"]
+[ext_resource type="Resource" uid="uid://dd6t3scftvic0" path="res://data/phases/phase_1_sun.tres" id="9"]
 [ext_resource type="Resource" path="res://data/phases/phase_2_moon.tres" id="10"]
 [ext_resource type="Resource" path="res://data/phases/phase_3_chalice.tres" id="11"]
 [ext_resource type="Resource" path="res://data/phases/phase_4_dagger.tres" id="12"]
 [ext_resource type="Resource" path="res://data/phases/phase_5_eye.tres" id="13"]
-[ext_resource type="Script" path="res://scripts/phase_config.gd" id="14"]
-[ext_resource type="Texture2D" path="res://assets/attack_hand.png" id="16"]
-[ext_resource type="Texture2D" path="res://assets/table/table.png" id="17"]
-[ext_resource type="ArrayMesh" path="res://assets/table/table.obj" id="19"]
-[ext_resource type="Texture2D" path="res://assets/table/pentagram.png" id="20"]
+[ext_resource type="Script" uid="uid://bgao5dvkg5u7o" path="res://scripts/phase_config.gd" id="14"]
+[ext_resource type="Texture2D" uid="uid://dnoaueba8jctf" path="res://assets/attack_hand.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://ch38bkjjxyby6" path="res://assets/table/table.png" id="17"]
+[ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
+[ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
-[ext_resource type="Texture2D" path="res://assets/contract/parchment.png" id="22"]
-[ext_resource type="Texture2D" path="res://assets/contract/blood_signature.png" id="23"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/contract_sign.wav" id="24"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
+[ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://di3m7icyqijs0" path="res://assets/contract/blood_signature.png" id="23"]
+[ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
+[ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
+[ext_resource type="AudioStream" uid="uid://dbiun760d08er" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -34,6 +34,88 @@ ambient_light_energy = 0.5
 [sub_resource type="PhysicsMaterial" id="table_physics"]
 friction = 1.5
 bounce = 0.2
+
+[sub_resource type="StandardMaterial3D" id="table_material"]
+albedo_color = Color(1.3, 1.6, 1.8, 1)
+albedo_texture = ExtResource("17")
+
+[sub_resource type="AtlasTexture" id="pentagram_0"]
+atlas = ExtResource("20")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_1"]
+atlas = ExtResource("20")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_2"]
+atlas = ExtResource("20")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_3"]
+atlas = ExtResource("20")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_4"]
+atlas = ExtResource("20")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_5"]
+atlas = ExtResource("20")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_6"]
+atlas = ExtResource("20")
+region = Rect2(3072, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_7"]
+atlas = ExtResource("20")
+region = Rect2(3584, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_8"]
+atlas = ExtResource("20")
+region = Rect2(4096, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="pentagram_9"]
+atlas = ExtResource("20")
+region = Rect2(4608, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="pentagram_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pentagram_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("pentagram_9")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [sub_resource type="WorldBoundaryShape3D" id="table_shape"]
 
@@ -157,7 +239,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-0.0000]
+"values": [0.0]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -169,7 +251,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0000]
+"values": [0.0]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -178,10 +260,10 @@ tracks/10/path = NodePath("GameUI/RollButton:modulate")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.00),
-"transitions": PackedFloat32Array(1.0),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1.0)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -190,10 +272,38 @@ tracks/11/path = NodePath("GameUI/MessageEnd:modulate")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.00),
-"transitions": PackedFloat32Array(1.0),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1.0)]
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="button_reveal"]
+resource_name = "button_reveal"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameUI/RollButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameUI/MessageEnd:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="loss_attack"]
@@ -305,7 +415,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [-0.0000, 0.0889, -0.0751, -0.0176, 0.2140, 0.2207, 0.2024, 0.0350, 0.1719, -0.0573, -0.0342, -0.2078, -0.1540, 0.1504, 0.0796, 0.1306, -0.0559, -0.0189, 0.1712, -0.0689, 0.0697, 0.0172, -0.1064, 0.0907, -0.0088, -0.0782, -0.1604, 0.0268, 0.1115, 0.1445, -0.0812, -0.1126, -0.0573, -0.0229, -0.0950, 0.0071, 0.1168, -0.0381, -0.0812, 0.0280, 0.1139, 0.0770, 0.0992, 0.0809, 0.0231, -0.0000]
+"values": [0.0, 0.0889, -0.0751, -0.0176, 0.214, 0.2207, 0.2024, 0.035, 0.1719, -0.0573, -0.0342, -0.2078, -0.154, 0.1504, 0.0796, 0.1306, -0.0559, -0.0189, 0.1712, -0.0689, 0.0697, 0.0172, -0.1064, 0.0907, -0.0088, -0.0782, -0.1604, 0.0268, 0.1115, 0.1445, -0.0812, -0.1126, -0.0573, -0.0229, -0.095, 0.0071, 0.1168, -0.0381, -0.0812, 0.028, 0.1139, 0.077, 0.0992, 0.0809, 0.0231, 0.0]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -317,7 +427,7 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0.65, 0.69, 0.73, 0.77, 0.81, 0.85, 0.89, 0.93, 0.97, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29, 1.33, 1.37, 1.41, 1.45, 1.49, 1.53, 1.57, 1.61, 1.65, 1.69, 1.73, 1.77, 1.81, 1.85, 1.89, 1.93, 1.97, 2.01, 2.05, 2.09, 2.13, 2.17, 2.21, 2.25, 2.29, 2.33, 2.37, 2.41, 2.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0000, -0.1762, -0.2128, -0.0659, 0.0036, -0.0317, -0.1926, 0.1515, -0.1264, 0.2015, -0.0458, -0.1979, -0.0904, -0.1616, 0.1315, 0.0334, -0.0513, -0.1729, -0.1143, -0.0277, 0.0321, -0.0737, 0.0719, 0.0264, 0.1304, -0.0723, -0.1276, 0.0842, -0.0035, 0.0528, 0.0224, -0.0559, 0.0277, -0.0125, 0.1243, 0.0448, 0.0536, 0.1278, -0.0543, 0.0414, -0.0091, -0.0888, 0.0604, -0.0551, 0.0785, 0.0000]
+"values": [0.0, -0.1762, -0.2128, -0.0659, 0.0036, -0.0317, -0.1926, 0.1515, -0.1264, 0.2015, -0.0458, -0.1979, -0.0904, -0.1616, 0.1315, 0.0334, -0.0513, -0.1729, -0.1143, -0.0277, 0.0321, -0.0737, 0.0719, 0.0264, 0.1304, -0.0723, -0.1276, 0.0842, -0.0035, 0.0528, 0.0224, -0.0559, 0.0277, -0.0125, 0.1243, 0.0448, 0.0536, 0.1278, -0.0543, 0.0414, -0.0091, -0.0888, 0.0604, -0.0551, 0.0785, 0.0]
 }
 tracks/10/type = "method"
 tracks/10/imported = false
@@ -340,10 +450,10 @@ tracks/11/path = NodePath("GameUI/RollButton:modulate")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.00, 3.55),
+"times": PackedFloat32Array(0, 3.55),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
@@ -352,10 +462,10 @@ tracks/12/path = NodePath("GameUI/MessageEnd:modulate")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0.00, 3.55),
+"times": PackedFloat32Array(0, 3.55),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
 }
 tracks/13/type = "audio"
 tracks/13/imported = false
@@ -388,40 +498,25 @@ tracks/14/keys = {
 }
 tracks/14/use_blend = false
 
-[sub_resource type="Animation" id="button_reveal"]
-resource_name = "button_reveal"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GameUI/RollButton:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 1.0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("GameUI/MessageEnd:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 1.0)]
-}
-
 [sub_resource type="AnimationLibrary" id="loss_library"]
 _data = {
 &"RESET": SubResource("loss_reset"),
 &"button_reveal": SubResource("button_reveal"),
 &"loss_attack": SubResource("loss_attack")
 }
+
+[sub_resource type="LabelSettings" id="contract_title"]
+font_size = 26
+font_color = Color(0.32, 0.03, 0.02, 1)
+
+[sub_resource type="LabelSettings" id="contract_body"]
+line_spacing = 4.0
+font_size = 15
+font_color = Color(0.16, 0.07, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="contract_hint"]
+font_size = 14
+font_color = Color(0.45, 0.02, 0.02, 1)
 
 [sub_resource type="Animation" id="win_reset"]
 length = 0.001
@@ -555,7 +650,7 @@ tracks/2/path = NodePath("WinContract/Screen/Paper:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.6, 2.0),
+"times": PackedFloat32Array(0, 0.6, 2),
 "transitions": PackedFloat32Array(1, 0.35, 1),
 "update": 0,
 "values": [Vector2(405, 760), Vector2(405, 760), Vector2(405, 105)]
@@ -567,7 +662,7 @@ tracks/3/path = NodePath("WinContract/Screen/Paper:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.6, 2.0),
+"times": PackedFloat32Array(0, 0.6, 2),
 "transitions": PackedFloat32Array(1, 0.35, 1),
 "update": 0,
 "values": [0.08, 0.08, -0.015]
@@ -591,7 +686,7 @@ tracks/5/path = NodePath("WinContract/Screen/Paper/SignHint:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 2.0, 2.4),
+"times": PackedFloat32Array(0, 2, 2.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
@@ -603,65 +698,11 @@ tracks/6/path = NodePath("WinContract/Screen/Paper/SignButton:disabled")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 2.0),
+"times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
 }
-
-[sub_resource type="Animation" id="sign"]
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("WinContract/Screen/Paper/SignButton:disabled")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("WinContract/Screen/Paper/SignHint:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("WinContract/Screen/Paper/SignatureClip:size")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.1, 1.4),
-"transitions": PackedFloat32Array(0.8, 1),
-"update": 0,
-"values": [Vector2(0, 86), Vector2(250, 86)]
-}
-tracks/3/type = "audio"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("WinContract/SignSound")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("24")
-}],
-"times": PackedFloat32Array(0.1)
-}
-tracks/3/use_blend = false
 
 [sub_resource type="Animation" id="fade_restart"]
 length = 3.2
@@ -752,6 +793,60 @@ tracks/6/keys = {
 "values": [Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0)]
 }
 
+[sub_resource type="Animation" id="sign"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinContract/Screen/Paper/SignButton:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WinContract/Screen/Paper/SignHint:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WinContract/Screen/Paper/SignatureClip:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 1.4),
+"transitions": PackedFloat32Array(0.8, 1),
+"update": 0,
+"values": [Vector2(0, 86), Vector2(250, 86)]
+}
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WinContract/SignSound")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("24")
+}],
+"times": PackedFloat32Array(0.1)
+}
+tracks/3/use_blend = false
+
 [sub_resource type="AnimationLibrary" id="win_library"]
 _data = {
 &"RESET": SubResource("win_reset"),
@@ -760,103 +855,9 @@ _data = {
 &"sign": SubResource("sign")
 }
 
-[sub_resource type="LabelSettings" id="contract_title"]
-font_size = 26
-font_color = Color(0.32, 0.03, 0.02, 1)
-
-[sub_resource type="LabelSettings" id="contract_body"]
-font_size = 15
-line_spacing = 4.0
-font_color = Color(0.16, 0.07, 0.03, 1)
-
-[sub_resource type="LabelSettings" id="contract_hint"]
-font_size = 14
-font_color = Color(0.45, 0.02, 0.02, 1)
-
-[sub_resource type="StandardMaterial3D" id="table_material"]
-albedo_color = Color(1.3, 1.6, 1.8, 1)
-albedo_texture = ExtResource("17")
-
-[sub_resource type="AtlasTexture" id="pentagram_0"]
-atlas = ExtResource("20")
-region = Rect2(0, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_1"]
-atlas = ExtResource("20")
-region = Rect2(512, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_2"]
-atlas = ExtResource("20")
-region = Rect2(1024, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_3"]
-atlas = ExtResource("20")
-region = Rect2(1536, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_4"]
-atlas = ExtResource("20")
-region = Rect2(2048, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_5"]
-atlas = ExtResource("20")
-region = Rect2(2560, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_6"]
-atlas = ExtResource("20")
-region = Rect2(3072, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_7"]
-atlas = ExtResource("20")
-region = Rect2(3584, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_8"]
-atlas = ExtResource("20")
-region = Rect2(4096, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_9"]
-atlas = ExtResource("20")
-region = Rect2(4608, 0, 512, 512)
-
-[sub_resource type="SpriteFrames" id="pentagram_frames"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("pentagram_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_9")
-}],
-"loop": true,
-"name": &"default",
-"speed": 6.0
-}]
-
 [node name="DiceTable" type="Node3D" unique_id=1821666965]
 script = ExtResource("1")
+dice_count = 10
 throw_speed = Vector2(8, 9)
 throw_lift = Vector2(4.85, 5.3)
 
@@ -884,7 +885,7 @@ spot_angle_attenuation = 8.0
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=318429599]
 layer = -1
 
-[node name="BackgroundTint" type="CanvasModulate" parent="BackgroundLayer"]
+[node name="BackgroundTint" type="CanvasModulate" parent="BackgroundLayer" unique_id=1706320095]
 
 [node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=819820348]
 anchors_preset = 15
@@ -903,16 +904,16 @@ texture = ExtResource("3")
 [node name="Table" type="StaticBody3D" parent="." unique_id=1024016805 groups=["dice_table_surface"]]
 physics_material_override = SubResource("table_physics")
 
-[node name="Mesh" type="MeshInstance3D" parent="Table"]
+[node name="Mesh" type="MeshInstance3D" parent="Table" unique_id=1084213234]
 cast_shadow = 0
 mesh = ExtResource("19")
 surface_material_override/0 = SubResource("table_material")
 
-[node name="Pentagram" type="AnimatedSprite3D" parent="Table"]
+[node name="Pentagram" type="AnimatedSprite3D" parent="Table" unique_id=1953601817]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.36, 0.005, -0.51)
+cast_shadow = 0
 modulate = Color(1.3, 1.6, 1.8, 1)
 pixel_size = 0.01155
-cast_shadow = 0
 shaded = true
 sprite_frames = SubResource("pentagram_frames")
 autoplay = "default"
@@ -928,7 +929,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3.5)
 shape = SubResource("long_wall")
 
 [node name="FrontWall" type="CollisionShape3D" parent="Table/Walls" unique_id=1404180233]
-position = Vector3(0, 0.85, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 2.5)
 shape = SubResource("front_wall")
 
 [node name="LeftWall" type="CollisionShape3D" parent="Table/Walls" unique_id=1136411162]
@@ -956,26 +957,52 @@ transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 1.5, 0.45, -0.4)
 [node name="Die5" parent="Dice" unique_id=489575596 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.45, -0.5)
 
+[node name="Die6" parent="Dice" unique_id=1650349755 instance=ExtResource("2")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -3, 0.45, -1.8)
+
+[node name="Die7" parent="Dice" unique_id=763373235 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, -1.7)
+
+[node name="Die8" parent="Dice" unique_id=1294851901 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0.45, -1.6)
+
+[node name="Die9" parent="Dice" unique_id=936937962 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.5, 0.45, -1.7)
+
+[node name="Die10" parent="Dice" unique_id=801965179 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.45, -1.8)
+
 [node name="ThrowPoints" type="Node3D" parent="." unique_id=10173609]
 
 [node name="Throw1" type="Marker3D" parent="ThrowPoints" unique_id=1504943883]
-position = Vector3(-3.6, 1.9, 6.7)
-rotation = Vector3(0, -0.13, 0)
+transform = Transform3D(0.9915619, 0, -0.12963414, 0, 1, 0, 0.12963414, 0, 0.9915619, -3.6, 1.9, 6.7)
 
 [node name="Throw2" type="Marker3D" parent="ThrowPoints" unique_id=1725055003]
-position = Vector3(-1.8, 2, 6.95)
-rotation = Vector3(0, -0.065, 0)
+transform = Transform3D(0.99788827, 0, -0.064954236, 0, 1, 0, 0.064954236, 0, 0.99788827, -1.8, 2, 6.95)
 
 [node name="Throw3" type="Marker3D" parent="ThrowPoints" unique_id=1630674098]
-position = Vector3(0, 2.05, 7.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 7.15)
 
 [node name="Throw4" type="Marker3D" parent="ThrowPoints" unique_id=546328649]
-position = Vector3(1.8, 2, 6.9)
-rotation = Vector3(0, 0.065, 0)
+transform = Transform3D(0.99788827, 0, 0.064954236, 0, 1, 0, -0.064954236, 0, 0.99788827, 1.8, 2, 6.9)
 
 [node name="Throw5" type="Marker3D" parent="ThrowPoints" unique_id=1580632603]
-position = Vector3(3.6, 1.9, 6.75)
-rotation = Vector3(0, 0.13, 0)
+transform = Transform3D(0.9915619, 0, 0.12963414, 0, 1, 0, -0.12963414, 0, 0.9915619, 3.6, 1.9, 6.75)
+
+[node name="Throw6" type="Marker3D" parent="ThrowPoints" unique_id=1124633816]
+transform = Transform3D(0.9915619, 0, -0.12963414, 0, 1, 0, 0.12963414, 0, 0.9915619, -3.76, 2.9, 7.89)
+
+[node name="Throw7" type="Marker3D" parent="ThrowPoints" unique_id=36608806]
+transform = Transform3D(0.99788827, 0, -0.064954236, 0, 1, 0, 0.064954236, 0, 0.99788827, -1.88, 3, 8.15)
+
+[node name="Throw8" type="Marker3D" parent="ThrowPoints" unique_id=466762054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 8.35)
+
+[node name="Throw9" type="Marker3D" parent="ThrowPoints" unique_id=2075362931]
+transform = Transform3D(0.99788827, 0, 0.064954236, 0, 1, 0, -0.064954236, 0, 0.99788827, 1.88, 3, 8.1)
+
+[node name="Throw10" type="Marker3D" parent="ThrowPoints" unique_id=636245985]
+transform = Transform3D(0.9915619, 0, 0.12963414, 0, 1, 0, -0.12963414, 0, 0.9915619, 3.76, 2.9, 7.94)
 
 [node name="RollTimeout" type="Timer" parent="." unique_id=1754232436]
 wait_time = 8.0
@@ -985,12 +1012,12 @@ one_shot = true
 wait_time = 0.3
 one_shot = true
 
-[node name="GameFlow" type="Node" parent="." node_paths=PackedStringArray("dice_table")]
+[node name="GameFlow" type="Node" parent="." unique_id=1724762673 node_paths=PackedStringArray("dice_table")]
 script = ExtResource("7")
 dice_table = NodePath("..")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
 
-[node name="PhaseLighting" type="Node" parent="." node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
+[node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
 script = ExtResource("8")
 key_light = NodePath("../KeyLight")
 world_environment = NodePath("../Environment")
@@ -999,10 +1026,10 @@ background_tint = NodePath("../BackgroundLayer/BackgroundTint")
 [node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
 game_flow = NodePath("../GameFlow")
 
-[node name="LossAttack" type="CanvasLayer" parent="."]
+[node name="LossAttack" type="CanvasLayer" parent="." unique_id=2143455676]
 layer = 10
 
-[node name="Screen" type="Control" parent="LossAttack"]
+[node name="Screen" type="Control" parent="LossAttack" unique_id=1347846477]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -1011,8 +1038,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Darkness" type="ColorRect" parent="LossAttack/Screen"]
+[node name="Darkness" type="ColorRect" parent="LossAttack/Screen" unique_id=1585955795]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = -0.05
 anchor_top = -0.05
 anchor_right = 1.05
@@ -1020,8 +1048,9 @@ anchor_bottom = 1.05
 mouse_filter = 2
 color = Color(0.015, 0.005, 0.012, 0)
 
-[node name="LeftHand" type="TextureRect" parent="LossAttack/Screen"]
+[node name="LeftHand" type="TextureRect" parent="LossAttack/Screen" unique_id=2090295960]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = -1.0
 anchor_top = -0.35
 anchor_bottom = 1.15
@@ -1029,8 +1058,9 @@ mouse_filter = 2
 texture = ExtResource("16")
 expand_mode = 1
 
-[node name="RightHand" type="TextureRect" parent="LossAttack/Screen"]
+[node name="RightHand" type="TextureRect" parent="LossAttack/Screen" unique_id=2069615549]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = -0.35
 anchor_right = 2.0
@@ -1040,27 +1070,25 @@ texture = ExtResource("16")
 expand_mode = 1
 flip_h = true
 
-[node name="WhooshSound" type="AudioStreamPlayer" parent="LossAttack"]
+[node name="WhooshSound" type="AudioStreamPlayer" parent="LossAttack" unique_id=1127872962]
 volume_db = -7.0
 
-[node name="ShriekSound" type="AudioStreamPlayer" parent="LossAttack"]
+[node name="ShriekSound" type="AudioStreamPlayer" parent="LossAttack" unique_id=1953146431]
 volume_db = -6.0
 
-[node name="ThemeMusic" type="AudioStreamPlayer" parent="."]
+[node name="ThemeMusic" type="AudioStreamPlayer" parent="." unique_id=125392536]
 stream = ExtResource("21")
 volume_db = -6.0
 autoplay = true
 
-[node name="LossAnimation" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("loss_library")
-}
+[node name="LossAnimation" type="AnimationPlayer" parent="." unique_id=695363036]
+libraries/ = SubResource("loss_library")
 next/loss_attack = &"button_reveal"
 
-[node name="WinContract" type="CanvasLayer" parent="."]
+[node name="WinContract" type="CanvasLayer" parent="." unique_id=338894894]
 layer = 20
 
-[node name="Screen" type="Control" parent="WinContract"]
+[node name="Screen" type="Control" parent="WinContract" unique_id=1012004160]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -1069,7 +1097,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="WinContract/Screen"]
+[node name="Dim" type="ColorRect" parent="WinContract/Screen" unique_id=404644600]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1078,8 +1106,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.005, 0.01, 0)
 
-[node name="Paper" type="Control" parent="WinContract/Screen"]
-layout_mode = 0
+[node name="Paper" type="Control" parent="WinContract/Screen" unique_id=603083782]
+anchors_preset = 0
 offset_left = 405.0
 offset_top = 760.0
 offset_right = 875.0
@@ -1088,7 +1116,7 @@ rotation = 0.08
 pivot_offset = Vector2(235, 266)
 mouse_filter = 2
 
-[node name="Parchment" type="TextureRect" parent="WinContract/Screen/Paper"]
+[node name="Parchment" type="TextureRect" parent="WinContract/Screen/Paper" unique_id=1019453167]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1099,7 +1127,7 @@ mouse_filter = 2
 texture = ExtResource("22")
 expand_mode = 1
 
-[node name="Title" type="Label" parent="WinContract/Screen/Paper"]
+[node name="Title" type="Label" parent="WinContract/Screen/Paper" unique_id=461601948]
 layout_mode = 0
 offset_left = 50.0
 offset_top = 50.0
@@ -1112,7 +1140,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 uppercase = true
 
-[node name="Body" type="Label" parent="WinContract/Screen/Paper"]
+[node name="Body" type="Label" parent="WinContract/Screen/Paper" unique_id=570536980]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 130.0
@@ -1127,7 +1155,7 @@ label_settings = SubResource("contract_body")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="SignHint" type="Label" parent="WinContract/Screen/Paper"]
+[node name="SignHint" type="Label" parent="WinContract/Screen/Paper" unique_id=359606494]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 117.0
@@ -1138,16 +1166,16 @@ text = "~ sign here in blood ~"
 label_settings = SubResource("contract_hint")
 horizontal_alignment = 1
 
-[node name="SignatureClip" type="Control" parent="WinContract/Screen/Paper"]
+[node name="SignatureClip" type="Control" parent="WinContract/Screen/Paper" unique_id=578181418]
 clip_contents = true
-layout_mode = 0
+anchors_preset = 0
 offset_left = 110.0
 offset_top = 380.0
 offset_right = 110.0
 offset_bottom = 466.0
 mouse_filter = 2
 
-[node name="Signature" type="TextureRect" parent="WinContract/Screen/Paper/SignatureClip"]
+[node name="Signature" type="TextureRect" parent="WinContract/Screen/Paper/SignatureClip" unique_id=620031688]
 layout_mode = 0
 offset_right = 250.0
 offset_bottom = 86.0
@@ -1155,7 +1183,7 @@ mouse_filter = 2
 texture = ExtResource("23")
 expand_mode = 1
 
-[node name="SignButton" type="Button" parent="WinContract/Screen/Paper"]
+[node name="SignButton" type="Button" parent="WinContract/Screen/Paper" unique_id=2079983322]
 layout_mode = 0
 offset_left = 100.0
 offset_top = 375.0
@@ -1166,7 +1194,7 @@ mouse_default_cursor_shape = 2
 disabled = true
 flat = true
 
-[node name="Blackout" type="ColorRect" parent="WinContract"]
+[node name="Blackout" type="ColorRect" parent="WinContract" unique_id=1591575620]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1175,20 +1203,18 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="SignSound" type="AudioStreamPlayer" parent="WinContract"]
+[node name="SignSound" type="AudioStreamPlayer" parent="WinContract" unique_id=937575363]
 volume_db = -2.0
 
-[node name="WinAnimation" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("win_library")
-}
+[node name="WinAnimation" type="AnimationPlayer" parent="." unique_id=92937502]
+libraries/ = SubResource("win_library")
 next/sign = &"fade_restart"
 
 [connection signal="roll_finished" from="." to="GameUI" method="_on_dice_table_roll_finished"]
 [connection signal="roll_started" from="." to="GameUI" method="_on_dice_table_roll_started"]
-[connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
-[connection signal="game_lost" from="GameFlow" to="LossAnimation" method="play" unbinds=1 binds=["loss_attack"]]
-[connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds=["contract_reveal"]]
-[connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds=["sign"]]
+[connection signal="game_lost" from="GameFlow" to="LossAnimation" method="play" unbinds=1 binds= ["loss_attack"]]
+[connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds= ["contract_reveal"]]
+[connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
+[connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds= ["sign"]]
