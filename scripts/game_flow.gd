@@ -82,6 +82,8 @@ func roll() -> bool:
 
 
 func reroll_die(index: int) -> bool:
+	if not can_reroll() or not dice_table.reroll_die(index):
+		return false
 	rerolls_left -= 1
 	_set_state(State.ROLLING)
 	return true
