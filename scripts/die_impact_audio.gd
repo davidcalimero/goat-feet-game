@@ -37,9 +37,9 @@ func process_contacts(state: PhysicsDirectBodyState3D) -> void:
 		if other is PhysicsDie:
 			# Both dice see the contact; only one of them plays it.
 			if get_parent().get_instance_id() < other.get_instance_id():
-				dice_impact_speed = maxf(dice_impact_speed, impact_speed)
+				dice_impact_speed += impact_speed
 		elif other is Node and (other as Node).is_in_group(&"dice_table_surface"):
-			table_impact_speed = maxf(table_impact_speed, impact_speed)
+			table_impact_speed += impact_speed
 	_last_dice_impact_ms = _play_impact(dice_impact_player, _dice_base_db, dice_impact_speed, _last_dice_impact_ms)
 	_last_table_impact_ms = _play_impact(table_impact_player, _table_base_db, table_impact_speed, _last_table_impact_ms)
 
