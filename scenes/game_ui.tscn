@@ -292,7 +292,7 @@ stretch_mode = 4
 [node name="Message" type="Label" parent="DisplayResults" unique_id=138895199]
 layout_mode = 0
 offset_left = -166.0
-offset_top = -40.0
+offset_top = -7.0
 offset_right = 797.0
 offset_bottom = 33.0
 text = "Collected 3 Suns!!!"
