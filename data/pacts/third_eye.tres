@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PactConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/pact_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Third Eye"
+lore = "See again what fate has shown you."
+rerolls_per_phase = 1
+sequence = PackedStringArray("eye", "eye")
+sequence_value = -2

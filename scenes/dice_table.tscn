@@ -23,6 +23,25 @@
 [ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
 [ext_resource type="AudioStream" uid="uid://dbiun760d08er" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
+[ext_resource type="Script" uid="uid://bcwdopqg5joxx" path="res://scripts/pact_book.gd" id="27"]
+[ext_resource type="Script" uid="uid://bckulfc3hweja" path="res://scripts/pact_config.gd" id="28"]
+[ext_resource type="Resource" path="res://data/pacts/blood_moon.tres" id="pact_blood_moon"]
+[ext_resource type="Resource" path="res://data/pacts/chalice_of_ash.tres" id="pact_chalice_of_ash"]
+[ext_resource type="Resource" path="res://data/pacts/communion.tres" id="pact_communion"]
+[ext_resource type="Resource" path="res://data/pacts/dagger_oath.tres" id="pact_dagger_oath"]
+[ext_resource type="Resource" path="res://data/pacts/empty_cradle.tres" id="pact_empty_cradle"]
+[ext_resource type="Resource" path="res://data/pacts/gallows_tree.tres" id="pact_gallows_tree"]
+[ext_resource type="Resource" path="res://data/pacts/goats_hunger.tres" id="pact_goats_hunger"]
+[ext_resource type="Resource" path="res://data/pacts/hanged_mans_wager.tres" id="pact_hanged_mans_wager"]
+[ext_resource type="Resource" path="res://data/pacts/hoofprint_bargain.tres" id="pact_hoofprint_bargain"]
+[ext_resource type="Resource" path="res://data/pacts/ladys_kiss.tres" id="pact_ladys_kiss"]
+[ext_resource type="Resource" path="res://data/pacts/ladys_mercy.tres" id="pact_ladys_mercy"]
+[ext_resource type="Resource" path="res://data/pacts/pale_sun.tres" id="pact_pale_sun"]
+[ext_resource type="Resource" path="res://data/pacts/rotten_bough.tres" id="pact_rotten_bough"]
+[ext_resource type="Resource" path="res://data/pacts/third_eye.tres" id="pact_third_eye"]
+[ext_resource type="Resource" path="res://data/pacts/vigil_of_suns.tres" id="pact_vigil_of_suns"]
+[ext_resource type="Resource" path="res://data/pacts/widows_veil.tres" id="pact_widows_veil"]
+[ext_resource type="Resource" path="res://data/pacts/witchs_tithe.tres" id="pact_witchs_tithe"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -130,6 +149,104 @@ size = Vector3(14, 1.7, 1)
 
 [sub_resource type="BoxShape3D" id="short_wall"]
 size = Vector3(1, 8, 7)
+
+[sub_resource type="Animation" id="Animation_phase_fade_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:blend_weight")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_phase_fade"]
+resource_name = "phase_fade"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:blend_weight")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.375, 0.75, 1.125, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.146447, 0.5, 0.853553, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_phase_fade"]
+_data = {
+&"RESET": SubResource("Animation_phase_fade_reset"),
+&"phase_fade": SubResource("Animation_phase_fade")
+}
+
+[sub_resource type="Animation" id="Animation_lady_react_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundLayer/Lady:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundLayer/Lady:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lady_react"]
+resource_name = "life_lost"
+length = 0.48
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundLayer/Lady:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.15, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, -2.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundLayer/Lady:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.14, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.38, 0.34, 1), Color(1, 0.38, 0.34, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lady_react"]
+_data = {
+&"RESET": SubResource("Animation_lady_react_reset"),
+&"life_lost": SubResource("Animation_lady_react")
+}
 
 [sub_resource type="Animation" id="loss_reset"]
 length = 0.001
@@ -1037,17 +1154,29 @@ one_shot = true
 wait_time = 0.3
 one_shot = true
 
-[node name="GameFlow" type="Node" parent="." unique_id=1724762673 node_paths=PackedStringArray("dice_table")]
+[node name="PactBook" type="Node" parent="." unique_id=1682815993]
+script = ExtResource("27")
+pool = Array[ExtResource("28")]([ExtResource("pact_hoofprint_bargain"), ExtResource("pact_blood_moon"), ExtResource("pact_gallows_tree"), ExtResource("pact_ladys_kiss"), ExtResource("pact_third_eye"), ExtResource("pact_chalice_of_ash"), ExtResource("pact_dagger_oath"), ExtResource("pact_goats_hunger"), ExtResource("pact_pale_sun"), ExtResource("pact_widows_veil"), ExtResource("pact_empty_cradle"), ExtResource("pact_witchs_tithe"), ExtResource("pact_hanged_mans_wager"), ExtResource("pact_communion"), ExtResource("pact_ladys_mercy"), ExtResource("pact_vigil_of_suns"), ExtResource("pact_rotten_bough")])
+
+[node name="GameFlow" type="Node" parent="." unique_id=1724762673 node_paths=PackedStringArray("dice_table", "pact_book")]
 script = ExtResource("7")
 dice_table = NodePath("..")
+pact_book = NodePath("../PactBook")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
 rerolls_per_run = 0
+starting_lives = 5
 
 [node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
 script = ExtResource("8")
 key_light = NodePath("../KeyLight")
 world_environment = NodePath("../Environment")
 background_tint = NodePath("../BackgroundLayer/BackgroundTint")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PhaseLighting" unique_id=198116837]
+libraries/ = SubResource("AnimationLibrary_phase_fade")
+
+[node name="LadyReaction" type="AnimationPlayer" parent="." unique_id=891684659]
+libraries/ = SubResource("AnimationLibrary_lady_react")
 
 [node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
 game_flow = NodePath("../GameFlow")
@@ -1242,5 +1371,7 @@ next/sign = &"fade_restart"
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
 [connection signal="game_lost" from="GameFlow" to="LossAnimation" method="play" unbinds=1 binds= ["loss_attack"]]
 [connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds= ["contract_reveal"]]
+[connection signal="life_lost" from="GameFlow" to="LadyReaction" method="play" unbinds=2 binds= ["life_lost"]]
+[connection signal="life_lost" from="GameFlow" to="LadyReaction" method="seek" unbinds=2 binds= [0.0, true]]
 [connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds= ["sign"]]

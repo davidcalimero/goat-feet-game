@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_3huio"]
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="7_5kh4o"]
 [ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="9_3huio"]
+[ext_resource type="PackedScene" path="res://scenes/grimoire.tscn" id="10_grim"]
 [ext_resource type="AudioStream" path="res://assets/audio/animations/loss_whoosh.wav" id="11_life_whoosh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
@@ -40,6 +41,7 @@ font_color = Color(1, 0.14999998, 0.14999998, 1)
 code = "shader_type canvas_item;\nuniform float pulse = 0.0;\nvoid fragment() {\n\tfloat edge = smoothstep(0.32, 0.78, distance(UV, vec2(0.5)));\n\tCOLOR = vec4(0.52, 0.015, 0.025, edge * pulse * 0.5);\n}\n"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_life_vignette"]
+resource_local_to_scene = true
 shader = SubResource("Shader_life_vignette")
 
 [sub_resource type="LabelSettings" id="LabelSettings_lives"]
@@ -47,6 +49,58 @@ font_size = 34
 font_color = Color(0.82, 0.045, 0.075, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.0, 0.0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_life_loss_popup"]
+font_size = 34
+font_color = Color(1, 0.16, 0.12, 1)
+outline_size = 3
+outline_color = Color(0.08, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_life_loss_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("LifeLossPopup:position:y")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [340.0]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("LifeLossPopup:modulate:a")
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("LifeVignette:visible")
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+
+[sub_resource type="Animation" id="Animation_life_loss"]
+resource_name = "life_lost"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.045, 0.09, 0.135, 0.215), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0.0, 7.0, -7.0, 4.0, 0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.08, 0.28), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 0.2, 0.18, 1), Color(1, 1, 1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("LifeVignette:material:shader_parameter/pulse")
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.06, 0.44), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 0.8, 0.0]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("LifeLossPopup:position:y")
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [340.0, 286.0]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("LifeLossPopup:modulate:a")
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [1.0, 0.0]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("LifeVignette:visible")
+tracks/5/keys = {"times": PackedFloat32Array(0, 0.44), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [true, false]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_life_loss"]
+_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss")}
 
 [node name="GameUI" type="Control" unique_id=197614706 node_paths=PackedStringArray("display_symbols")]
 propagate_maximum_size = true
@@ -381,6 +435,12 @@ offset_bottom = 310.0
 expand_mode = 3
 stretch_mode = 5
 
+[node name="Grimoire" parent="." node_paths=PackedStringArray("game_ui", "phases_panel", "blocking_panel") instance=ExtResource("10_grim")]
+layout_mode = 1
+game_ui = NodePath("..")
+phases_panel = NodePath("../Phases")
+blocking_panel = NodePath("../Restart")
+
 [node name="MessageEnd" type="Panel" parent="." unique_id=935918648]
 visible = false
 self_modulate = Color(0, 0, 0, 1)
@@ -456,12 +516,20 @@ label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 metadata/_edit_lock_ = true
 
-[node name="Lives" type="Label" parent="Stats"]
+[node name="Lives" type="Control" parent="Stats"]
 layout_mode = 0
 offset_left = 987.0
 offset_top = 330.0
 offset_right = 1250.0
 offset_bottom = 447.0
+mouse_filter = 2
+
+[node name="Hearts" type="Label" parent="Stats/Lives"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 text = "♥ ♥ ♥"
 label_settings = SubResource("LabelSettings_lives")
 horizontal_alignment = 2
@@ -530,6 +598,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="LifeLossPopup" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 1171.0
+offset_top = 340.0
+offset_right = 1243.0
+offset_bottom = 388.0
+mouse_filter = 2
+label_settings = SubResource("LabelSettings_life_loss_popup")
+horizontal_alignment = 1
+
+[node name="LifeLossAnimation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_life_loss")
 
 [node name="LifeLossSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("11_life_whoosh")

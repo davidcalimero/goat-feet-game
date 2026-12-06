@@ -4,15 +4,7 @@ extends RigidBody3D
 const FACE_NAMES: Array[String] = ["sun", "moon", "chalice", "dagger", "tree_with_rope", "eye"]
 
 @onready var impact_audio: DieImpactAudio = $ImpactAudio
-@onready var body: MeshInstance3D = $Body
-
-var _body_material: StandardMaterial3D
-var _life_loss_tween: Tween
-
-
-func _ready() -> void:
-	_body_material = body.material_override.duplicate() as StandardMaterial3D
-	body.material_override = _body_material
+@onready var life_loss_animation: AnimationPlayer = $LifeLossAnimation
 
 
 func top_face_name() -> String:
@@ -43,9 +35,5 @@ func throw(start: Transform3D, velocity: Vector3, spin: Vector3) -> void:
 
 
 func flash_life_loss() -> void:
-	if _life_loss_tween and _life_loss_tween.is_running():
-		_life_loss_tween.kill()
-	_body_material.albedo_color = Color.WHITE
-	_life_loss_tween = create_tween()
-	_life_loss_tween.tween_property(_body_material, "albedo_color", Color(1.0, 0.18, 0.14), 0.08)
-	_life_loss_tween.tween_property(_body_material, "albedo_color", Color.WHITE, 0.32)
+	life_loss_animation.stop()
+	life_loss_animation.play(&"life_lost")

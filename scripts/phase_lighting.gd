@@ -7,18 +7,37 @@ extends Node
 @export var key_light: Light3D
 @export var world_environment: WorldEnvironment
 @export var background_tint: CanvasModulate
-@export var transition_time: float = 1.5
+## Driven by the phase_fade animation; the endpoints come from the current scene and phase.
+@export_range(0.0, 1.0) var blend_weight: float = 0.0:
+	set(value):
+		blend_weight = value
+		if not _target_phase:
+			return
+		var environment: Environment = world_environment.environment
+		key_light.light_color = _start_light_color.lerp(_target_phase.light_color, value)
+		key_light.light_energy = lerpf(_start_light_energy, _target_phase.light_energy, value)
+		environment.ambient_light_color = _start_ambient_color.lerp(_target_phase.ambient_color, value)
+		environment.ambient_light_energy = lerpf(_start_ambient_energy, _target_phase.ambient_energy, value)
+		background_tint.color = _start_background_tint.lerp(_target_phase.background_tint, value)
 
-var _tween: Tween
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+var _target_phase: PhaseConfig
+var _start_light_color: Color
+var _start_light_energy: float
+var _start_ambient_color: Color
+var _start_ambient_energy: float
+var _start_background_tint: Color
 
 
 func apply_phase(_phase_index: int, phase: PhaseConfig) -> void:
-	if _tween:
-		_tween.kill()
 	var environment: Environment = world_environment.environment
-	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	_tween.tween_property(key_light, "light_color", phase.light_color, transition_time)
-	_tween.tween_property(key_light, "light_energy", phase.light_energy, transition_time)
-	_tween.tween_property(environment, "ambient_light_color", phase.ambient_color, transition_time)
-	_tween.tween_property(environment, "ambient_light_energy", phase.ambient_energy, transition_time)
-	_tween.tween_property(background_tint, "color", phase.background_tint, transition_time)
+	_start_light_color = key_light.light_color
+	_start_light_energy = key_light.light_energy
+	_start_ambient_color = environment.ambient_light_color
+	_start_ambient_energy = environment.ambient_light_energy
+	_start_background_tint = background_tint.color
+	_target_phase = phase
+	animation_player.stop()
+	animation_player.play(&"phase_fade")
+	animation_player.advance(0)

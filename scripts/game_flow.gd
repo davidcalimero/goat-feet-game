@@ -3,22 +3,22 @@ extends Node
 
 ## Runs the game using the symbol target and roll limit from each phase's config.
 ## UI: call roll() from the roll button and start_game() to restart; listen to the signals below.
-## Pacts: between phases the flow enters PACT_SHOP and emits pact_shop_opened.
-## The pact shop calls close_pact_shop() when the player is done.
+## Pacts: every phase except the very first one offers new pacts from pact_book.
+## Active pacts change the phase until its first roll, and are applied to rolls and scoring.
 ## Lives: every life_loss_symbol that lands (roll or reroll) costs a life; the run is lost at 0 lives.
 
-enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, PACT_SHOP, BEGIN_NEW_PHASE, WON, LOST, REVIEWING_ROLL }
+enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, BEGIN_NEW_PHASE, WON, LOST, REVIEWING_ROLL }
 
 signal state_changed(state: State)
 signal phase_started(phase_index: int, phase: PhaseConfig)
 signal progress_changed(collected: int, required: int, rolls_left: int)
 signal phase_completed(phase_index: int)
-signal pact_shop_opened(next_phase_index: int)
 signal game_won
 signal game_lost(phase_index: int)
 signal life_lost(die_index: int, lives_remaining: int)
 
 @export var dice_table: DiceTable
+@export var pact_book: PactBook
 @export var phases: Array[PhaseConfig] = []
 @export var start_on_ready: bool = true
 ## Each die showing the phase symbol counts this many times toward the objective.
@@ -37,12 +37,23 @@ var collected: int = 0
 var rolls_left: int = 0
 var rerolls_left: int = 0
 var lives: int = 0
+var _upkeep_taken: int = 0
+## Symbols needed this phase, after pacts.
+var required_count: int = 0
+## True once the current phase has been rolled; pacts are locked from then on.
+var phase_rolled: bool = false
+var _base_dice_count: int = 0
+var _rerolls_at_phase_start: int = 0
+var _pacts_unlocked: bool = false
 var _pending_results: PackedStringArray = []
 var _rerolled_index: int = -1
 
 
 func _ready() -> void:
 	dice_table.roll_finished.connect(_on_roll_finished)
+	_base_dice_count = dice_table.dice_count
+	if pact_book:
+		pact_book.changed.connect(_on_pacts_changed)
 	if start_on_ready:
 		start_game.call_deferred()
 
@@ -84,6 +95,7 @@ func roll() -> bool:
 	if not can_roll() or not dice_table.roll_dice():
 		return false
 	rolls_left -= 1
+	phase_rolled = true
 	_rerolled_index = -1
 	_set_state(State.ROLLING)
 	return true
@@ -104,18 +116,7 @@ func keep_roll() -> void:
 
 
 func ready_new_phase() -> void:
-	if state != State.END_PHASE && state != State.PACT_SHOP:
-		return
-	_start_phase(phase_index + 1)
-
-func enter_pact_shop() -> void:
 	if state != State.END_PHASE:
-		return
-	_set_state(State.PACT_SHOP)
-	pact_shop_opened.emit(phase_index + 1)
-
-func close_pact_shop() -> void:
-	if state != State.PACT_SHOP:
 		return
 	_start_phase(phase_index + 1)
 
@@ -123,6 +124,7 @@ func close_pact_shop() -> void:
 func _start_run() -> void:
 	rerolls_left = rerolls_per_run
 	lives = starting_lives
+	_upkeep_taken = 0
 	_start_phase(0)
 
 
@@ -130,11 +132,48 @@ func _start_phase(index: int) -> void:
 	_pending_results = PackedStringArray()
 	phase_index = index
 	collected = 0
-	var phase: PhaseConfig = current_phase()
-	rolls_left = phase.max_rolls
-	phase_started.emit(phase_index, phase)
-	progress_changed.emit(collected, phase.required_count, rolls_left)
+	phase_rolled = false
+	_rerolls_at_phase_start = rerolls_left
+	if pact_book:
+		if _pacts_unlocked:
+			pact_book.roll_offers()
+		else:
+			pact_book.clear_offers()
+	_pacts_unlocked = true
+	phase_started.emit(phase_index, current_phase())
+	_apply_pacts()
+	if lives <= 0:
+		_lose()
+		return
 	_set_state(State.AWAITING_ROLL)
+
+
+func _apply_pacts() -> void:
+	var phase: PhaseConfig = current_phase()
+	required_count = maxi(1, phase.required_count + _pact_total(&"required_change"))
+	rolls_left = maxi(1, phase.max_rolls + _pact_total(&"extra_rolls"))
+	rerolls_left = maxi(0, _rerolls_at_phase_start + _pact_total(&"rerolls_per_phase"))
+	dice_table.dice_count = _base_dice_count + _pact_total(&"extra_dice")
+	_sync_upkeep_lives()
+	progress_changed.emit(collected, required_count, rolls_left)
+
+
+## Active pacts hold upkeep_lives; switching them off gives those lives back.
+func _sync_upkeep_lives() -> void:
+	lives += _upkeep_taken
+	_upkeep_taken = maxi(0, _pact_total(&"upkeep_lives"))
+	lives -= _upkeep_taken
+
+
+func _on_pacts_changed() -> void:
+	if state == State.AWAITING_ROLL and not phase_rolled:
+		_apply_pacts()
+		if lives <= 0:
+			_lose()
+
+
+func _pact_total(property: StringName) -> int:
+	return roundi(pact_book.total(property)) if pact_book else 0
 
 
 func _on_roll_finished(results: PackedStringArray) -> void:
@@ -161,15 +200,33 @@ func _lose_life(die_index: int) -> void:
 		return
 	lives = maxi(0, lives - 1)
 	life_lost.emit(die_index, lives)
-	progress_changed.emit(collected, current_phase().required_count, rolls_left)
+	progress_changed.emit(collected, required_count, rolls_left)
 
 
 func _score_roll() -> void:
 	var phase: PhaseConfig = current_phase()
-	collected += floori(_pending_results.count(phase.symbol) * dice_multiplier)
+	var phase_symbol_count: int = _pending_results.count(phase.symbol)
+	var collected_multiplier: float = dice_multiplier
+	var collected_bonus: int = 0
+	var doomed: bool = false
+	if pact_book:
+		collected_multiplier = maxf(0.0, collected_multiplier + pact_book.total(&"multiplier_bonus"))
+		for pact: PactConfig in pact_book.active:
+			collected_bonus += pact.collected_bonus(_pending_results, phase.symbol)
+			doomed = doomed or pact.dooms(_pending_results)
+	if pact_book:
+		for pact: PactConfig in pact_book.active:
+			lives += pact.lives_bonus(_pending_results)
+	if doomed:
+		lives = 0
+	collected = maxi(0, collected + floori(phase_symbol_count * collected_multiplier) + collected_bonus)
 	_pending_results = PackedStringArray()
-	progress_changed.emit(collected, phase.required_count, rolls_left)
-	if collected >= phase.required_count:
+	if lives > 0 and collected >= required_count:
+		lives = maxi(1, lives + _pact_total(&"phase_clear_lives"))
+	progress_changed.emit(collected, required_count, rolls_left)
+	if lives <= 0:
+		_lose()
+	elif collected >= required_count:
 		phase_completed.emit(phase_index)
 		if phase_index == phases.size() - 1:
 			_set_state(State.WON)
@@ -185,7 +242,7 @@ func _score_roll() -> void:
 func _lose() -> void:
 	lives = maxi(0, lives)
 	_pending_results = PackedStringArray()
-	progress_changed.emit(collected, current_phase().required_count, rolls_left)
+	progress_changed.emit(collected, required_count, rolls_left)
 	_set_state(State.LOST)
 	game_lost.emit(phase_index)
 

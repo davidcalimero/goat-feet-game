@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PactConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/pact_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Dagger Oath"
+lore = "Two blades crossed seal the oath."
+sequence = PackedStringArray("dagger", "dagger")
+sequence_value = 3
+upkeep_lives = 1

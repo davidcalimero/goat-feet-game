@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pact_card.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.32, 0.12, 0.06, 0.12)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.12, 0.07, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.45, 0.1, 0.05, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.08, 0.04, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="active"]
+bg_color = Color(0.6, 0.05, 0.03, 0.28)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.03, 0.02, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[sub_resource type="LabelSettings" id="title"]
+font_size = 18
+font_color = Color(0.22, 0.06, 0.03, 1)
+
+[node name="PactCard" type="Button"]
+custom_minimum_size = Vector2(0, 92)
+theme_override_styles/focus = SubResource("focus")
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("hover")
+script = ExtResource("1")
+active_style = SubResource("active")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Content"]
+layout_mode = 2
+text = "Pact"
+label_settings = SubResource("title")
+
+[node name="Blessing" type="RichTextLabel" parent="Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.1, 0.3, 0.07, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "Blessing"
+fit_content = true
+scroll_active = false
+
+[node name="Curse" type="RichTextLabel" parent="Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.55, 0.04, 0.02, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "Curse"
+fit_content = true
+scroll_active = false

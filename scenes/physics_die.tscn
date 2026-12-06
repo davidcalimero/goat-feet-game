@@ -19,6 +19,7 @@ friction = 0.25
 bounce = 0.2
 
 [sub_resource type="StandardMaterial3D" id="die_material"]
+resource_local_to_scene = true
 albedo_texture = ExtResource("3")
 roughness = 0.8
 texture_filter = 5
@@ -41,6 +42,22 @@ stream_1/stream = ExtResource("table_hit_2")
 stream_2/stream = ExtResource("table_hit_3")
 stream_3/stream = ExtResource("table_hit_4")
 
+[sub_resource type="Animation" id="Animation_life_loss_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:material_override:albedo_color")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="Animation_life_loss"]
+resource_name = "life_lost"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:material_override:albedo_color")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.08, 0.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 0.18, 0.14, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_life_loss"]
+_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss")}
+
 [node name="PhysicsDie" type="RigidBody3D" unique_id=531045368]
 physics_material_override = SubResource("dice_physics")
 continuous_cd = true
@@ -56,6 +73,9 @@ shape = ExtResource("4")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1672421309]
 material_override = SubResource("die_material")
 mesh = ExtResource("2")
+
+[node name="LifeLossAnimation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_life_loss")
 
 [node name="ImpactAudio" type="Node" parent="." unique_id=1280529534]
 script = ExtResource("5")

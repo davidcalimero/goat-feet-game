@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PactConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/pact_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Vigil of Suns"
+lore = "Three dawns in one throw, and death waits a while."
+sequence = PackedStringArray("sun", "sun", "sun")
+sequence_lives = 2
+extra_rolls = -1

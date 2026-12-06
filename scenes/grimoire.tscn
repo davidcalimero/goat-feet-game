@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grimoire.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/pact_card.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="3"]
+
+[sub_resource type="LabelSettings" id="title"]
+font_size = 26
+font_color = Color(0.38, 0.03, 0.02, 1)
+
+[sub_resource type="LabelSettings" id="hint"]
+font_size = 15
+font_color = Color(0.22, 0.09, 0.05, 1)
+
+[sub_resource type="Animation" id="Animation_offers_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("OffersPage:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [25.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("OffersPage:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.0]}
+
+[sub_resource type="Animation" id="Animation_offers_slide_in"]
+resource_name = "slide_in"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/path = NodePath("OffersPage:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [-425.0, 25.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("OffersPage:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [0.0, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_offers_slide"]
+_data = {&"RESET": SubResource("Animation_offers_reset"), &"slide_in": SubResource("Animation_offers_slide_in")}
+
+[sub_resource type="Animation" id="Animation_pacts_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("PactsPage:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [865.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("PactsPage:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.0]}
+
+[sub_resource type="Animation" id="Animation_pacts_slide_in"]
+resource_name = "slide_in"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/path = NodePath("PactsPage:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [1315.0, 865.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("PactsPage:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [0.0, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pacts_slide"]
+_data = {&"RESET": SubResource("Animation_pacts_reset"), &"slide_in": SubResource("Animation_pacts_slide_in")}
+
+[node name="Grimoire" type="Control"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+card_scene = ExtResource("2")
+
+[node name="OffersPage" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 95.0
+offset_right = 415.0
+offset_bottom = 615.0
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="OffersPage"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 40.0
+offset_right = 360.0
+offset_bottom = 76.0
+text = "The Grimoire"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="OffersPage"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 360.0
+offset_bottom = 100.0
+text = "Bind one pact with the Lady"
+label_settings = SubResource("hint")
+horizontal_alignment = 1
+
+[node name="Offers" type="VBoxContainer" parent="OffersPage"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 112.0
+offset_right = 352.0
+offset_bottom = 480.0
+theme_override_constants/separation = 10
+
+[node name="PactsPage" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 865.0
+offset_top = 95.0
+offset_right = 1255.0
+offset_bottom = 615.0
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="PactsPage"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 40.0
+offset_right = 360.0
+offset_bottom = 76.0
+text = "Your Pacts"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="PactsPage"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 78.0
+offset_right = 360.0
+offset_bottom = 100.0
+text = "Active 0/2"
+label_settings = SubResource("hint")
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="PactsPage"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 112.0
+offset_right = 352.0
+offset_bottom = 480.0
+horizontal_scroll_mode = 0
+
+[node name="Owned" type="VBoxContainer" parent="PactsPage/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="OffersSlide" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_offers_slide")
+
+[node name="PactsSlide" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_pacts_slide")
+
+[connection signal="animation_finished" from="OffersSlide" to="." method="_on_offers_slide_finished"]
+[connection signal="animation_finished" from="PactsSlide" to="." method="_on_pacts_slide_finished"]
