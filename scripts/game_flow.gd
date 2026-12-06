@@ -72,6 +72,7 @@ func is_end_phase() -> bool:
 func start_game() -> void:
 	if state == State.ROLLING or state == State.LOST:
 		return
+	dice_table.clear_dice()
 	_start_run()
 
 
@@ -97,7 +98,6 @@ func ready_new_phase() -> void:
 
 
 func _start_run() -> void:
-	dice_table.clear_dice()
 	lives = starting_lives
 	_upkeep_taken = 0
 	_pacts_unlocked = false
