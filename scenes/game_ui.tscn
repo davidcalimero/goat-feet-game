@@ -57,12 +57,6 @@ shadow_size = 11
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.75)
 
-[sub_resource type="LabelSettings" id="LabelSettings_03qfs"]
-font_size = 34
-font_color = Color(0.82, 0.045, 0.075, 1)
-outline_size = 3
-outline_color = Color(0.08, 0, 0, 1)
-
 [sub_resource type="Theme" id="Theme_o3bws"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_t128b"]
@@ -84,18 +78,12 @@ resource_local_to_scene = true
 shader = SubResource("Shader_life_vignette")
 shader_parameter/pulse = 0.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_ygkmv"]
-font_size = 34
-font_color = Color(1, 0.16, 0.12, 1)
-outline_size = 3
-outline_color = Color(0.08, 0, 0, 1)
-
 [sub_resource type="Animation" id="Animation_life_loss_reset"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
+tracks/0/path = NodePath("Lives/Hearts:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -107,7 +95,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
+tracks/1/path = NodePath("Lives/Hearts:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -131,34 +119,10 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("LifeLossPopup:position:y")
+tracks/3/path = NodePath("LifeVignette:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [340.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("LifeLossPopup:modulate:a")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("LifeVignette:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -167,11 +131,11 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id="Animation_life_loss"]
 resource_name = "life_lost"
-length = 0.65
+length = 0.44
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Stats/Lives/Hearts:position:x")
+tracks/0/path = NodePath("Lives/Hearts:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -183,7 +147,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Stats/Lives/Hearts:modulate")
+tracks/1/path = NodePath("Lives/Hearts:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -207,34 +171,10 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("LifeLossPopup:position:y")
+tracks/3/path = NodePath("LifeVignette:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.65),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [340.0, 286.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("LifeLossPopup:modulate:a")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.65),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.0, 0.0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("LifeVignette:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.44),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -591,10 +531,11 @@ horizontal_alignment = 1
 uppercase = true
 metadata/_edit_lock_ = true
 
-[node name="Grimoire" parent="." unique_id=1961137238 node_paths=PackedStringArray("game_ui", "phases_panel") instance=ExtResource("11_gft30")]
+[node name="Grimoire" parent="." unique_id=1961137238 node_paths=PackedStringArray("game_ui", "phases_panel", "blocking_panel") instance=ExtResource("11_gft30")]
 layout_mode = 1
 game_ui = NodePath("..")
 phases_panel = NodePath("../Phases")
+blocking_panel = NodePath("../Restart")
 
 [node name="MessageEnd" type="Panel" parent="." unique_id=935918648]
 visible = false
@@ -786,28 +727,28 @@ label_settings = SubResource("LabelSettings_sjwyb")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Lives" type="Control" parent="Stats" unique_id=2137893521]
+[node name="Lives" type="Control" parent="." unique_id=2137893521]
+visible = false
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 512.0
+offset_left = 26.0
 offset_top = 26.0
-offset_right = 775.0
+offset_right = 289.0
 offset_bottom = 143.0
-grow_horizontal = 2
 mouse_filter = 2
 
-[node name="Hearts" type="Label" parent="Stats/Lives" unique_id=1426466211]
+[node name="Hearts" type="RichTextLabel" parent="Lives" unique_id=1426466211]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "♥ ♥ ♥"
-label_settings = SubResource("LabelSettings_03qfs")
-horizontal_alignment = 1
+mouse_filter = 2
+bbcode_enabled = true
+text = "[img=34x34]res://assets/symbols/heart.png[/img] [img=34x34]res://assets/symbols/heart.png[/img] [img=34x34]res://assets/symbols/heart.png[/img]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RollButton" type="Button" parent="." unique_id=824967392]
 self_modulate = Color(1, 0, 0, 1)
@@ -887,16 +828,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="LifeLossPopup" type="Label" parent="." unique_id=1669616563]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 1171.0
-offset_top = 340.0
-offset_right = 1243.0
-offset_bottom = 388.0
-label_settings = SubResource("LabelSettings_ygkmv")
-horizontal_alignment = 1
 
 [node name="LifeLossAnimation" type="AnimationPlayer" parent="." unique_id=1851335711]
 libraries/ = SubResource("AnimationLibrary_2ie6c")

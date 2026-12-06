@@ -1,5 +1,9 @@
 extends Control
 
+const HEART_TEXTURE: Texture2D = preload("res://assets/symbols/heart.png")
+const EMPTY_HEART_TEXTURE: Texture2D = preload("res://assets/symbols/heart_empty.png")
+const HEART_SIZE: int = 34
+
 @onready var roll_button = $RollButton
 @onready var dice_table =  get_parent()
 @onready var dialogue_label: Label = $DialogueBox/Label
@@ -17,10 +21,10 @@ extends Control
 @onready var ui_to_collect = $Stats/ToCollect
 @onready var ui_rolls = $Stats/Rolls
 @onready var ui_image_phase = $Stats/PhaseImage
-@onready var ui_lives: Label = $Stats/Lives/Hearts
+@onready var ui_lives_container: Control = $Lives
+@onready var ui_lives: RichTextLabel = $Lives/Hearts
 
 @onready var life_loss_animation: AnimationPlayer = $LifeLossAnimation
-@onready var life_loss_popup: Label = $LifeLossPopup
 @onready var life_loss_audio: AudioStreamPlayer = $LifeLossSound
 @onready var heartbeat_audio: AudioStreamPlayer = $HeartbeatSound
 
@@ -38,7 +42,6 @@ extends Control
 var waiting_results = false
 var is_new_phase = true
 var is_restarting = false
-var _pending_life_popup_count: int = 0
 
 func _ready():
 	restart_button.pressed.connect(_restarting)
@@ -46,6 +49,8 @@ func _ready():
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
 	game_flow.life_lost.connect(_on_life_lost)
+	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
+	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
 	heartbeat_audio.stream = _make_heartbeat_stream()
 	for index: int in display_symbols.size():
 		var icon: TextureRect = display_symbols[index]
@@ -102,6 +107,12 @@ func _on_dice_table_roll_started() -> void:
 	displayResults.visible = false
 	message_end_panel.visible = false
 	ui_stats.visible = true
+	ui_lives_container.visible = true
+
+
+func _on_phases_visibility_changed() -> void:
+	if phases_panel.visible:
+		ui_lives_container.visible = true
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
@@ -126,9 +137,12 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = false
 		ui_stats.visible = false
+		ui_lives_container.visible = false
 	elif state == GameFlow.State.LOST:
 		message_end_panel.visible = true
-		ui_stats.visible = false
+		if not life_loss_animation.is_playing():
+			ui_stats.hide()
+			ui_lives_container.hide()
 		if game_flow.lives <= 0:
 			message_end_text.text = "The rope tightens... \nYou remain here with me."
 		else:
@@ -165,30 +179,31 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	ui_rolls.text = "%d\nrolls left!"% [rolls_left]
 	
 	var heart_count: int = maxi(game_flow.starting_lives, game_flow.lives)
-	var hearts: String = ""
+	ui_lives.clear()
 	for heart_index: int in heart_count:
 		if heart_index > 0:
-			hearts += "\n" if heart_index % 5 == 0 else " "
-		hearts += "♥" if heart_index < game_flow.lives else "♡"
-	ui_lives.text = hearts
+			if heart_index % 5 == 0:
+				ui_lives.newline()
+			else:
+				ui_lives.add_text(" ")
+		var heart: Texture2D = HEART_TEXTURE if heart_index < game_flow.lives else EMPTY_HEART_TEXTURE
+		ui_lives.add_image(heart, HEART_SIZE, HEART_SIZE)
 
 func _on_life_lost(die_index: int, lives_remaining: int) -> void:
 	var die: PhysicsDie = game_flow.dice_table.dice[die_index]
 	die.flash_life_loss()
-	_pending_life_popup_count += 1
-	if _pending_life_popup_count == 1:
-		call_deferred("_show_pending_life_loss_popup")
+	life_loss_animation.stop()
+	life_loss_animation.play(&"life_lost")
 	life_loss_audio.pitch_scale = randf_range(0.78, 0.92)
 	life_loss_audio.play()
 	if lives_remaining == 1:
 		heartbeat_audio.play()
 
 
-func _show_pending_life_loss_popup() -> void:
-	life_loss_popup.text = "-%d" % _pending_life_popup_count
-	_pending_life_popup_count = 0
-	life_loss_animation.stop()
-	life_loss_animation.play(&"life_lost")
+func _on_life_loss_animation_finished(_animation: StringName) -> void:
+	if game_flow.state == GameFlow.State.LOST:
+		ui_stats.hide()
+		ui_lives_container.hide()
 
 
 func _make_heartbeat_stream() -> AudioStreamWAV:
