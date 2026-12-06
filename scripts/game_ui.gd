@@ -109,8 +109,9 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		roll_button.text = "Keep Roll"
 		displayMessage.text = "Click a result icon to reroll (%d left)." % game_flow.rerolls_left
 		displayMessage.label_settings.font_color = game_flow.current_phase().light_color
-	elif game_flow.State.AWAITING_ROLL and is_new_phase:
-		_message_new_phase()
+	elif state == GameFlow.State.AWAITING_ROLL:
+		if is_new_phase:
+			_message_new_phase()
 		roll_button.text = "Roll Dice"
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = false
