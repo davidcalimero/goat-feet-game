@@ -5,7 +5,6 @@ const EMPTY_HEART_TEXTURE: Texture2D = preload("res://assets/symbols/heart_empty
 const HEART_SIZE: int = 34
 
 @onready var roll_button = $RollButton
-@onready var dice_table =  get_parent()
 @onready var dialogue_label: Label = $DialogueBox/Label
 
 @onready var displayResults = $DisplayResults
@@ -27,6 +26,7 @@ const HEART_SIZE: int = 34
 @onready var life_loss_animation: AnimationPlayer = $LifeLossAnimation
 @onready var life_loss_audio: AudioStreamPlayer = $LifeLossSound
 @onready var heartbeat_audio: AudioStreamPlayer = $HeartbeatSound
+@onready var collection_audio: AudioStreamPlayer = $CollectionSound
 
 @onready var message_end_panel = $MessageEnd
 @onready var message_end_text = $MessageEnd/message
@@ -38,7 +38,6 @@ const HEART_SIZE: int = 34
 @export var image_symbols : Array[Texture2D]
 @export var meaning_symbols : Array[String]
 
-var waiting_results = false
 var is_new_phase = true
 var is_restarting = false
 
@@ -48,14 +47,9 @@ func _ready():
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
 	game_flow.life_lost.connect(_on_life_lost)
+	game_flow.collection_rolled.connect(_on_collection_rolled)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
-	heartbeat_audio.stream = _make_heartbeat_stream()
-	#for index: int in display_symbols.size():
-		#var icon: TextureRect = display_symbols[index]
-		#icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		#var slot: Control = icon.get_parent()
-		#slot.gui_input.connect(_on_die_slot_input.bind(index))
 
 func _restarting():
 	restart_panel.visible = false
@@ -71,37 +65,16 @@ func _button_pressed():
 		roll_button.text = "Roll Dice"
 		game_flow.ready_new_phase()
 		_message_new_phase()
-	elif game_flow.state == GameFlow.State.REVIEWING_ROLL:
-		game_flow.keep_roll()
 	else:
 		phases_panel.visible = false
 		game_flow.roll()
 
 
-func _on_die_slot_input(event: InputEvent, index: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if game_flow.reroll_die(index):
-			accept_event()
-
-
-func _on_dice_table_roll_finished(results: PackedStringArray) -> void:
-	var list = dice_table.results
-	print("-----------------")
-	#for i : int in range (0, display_symbols.size()):
-		#display_symbols[i].get_parent().visible = i < list.size()
-	#$DisplayResults/ExtraRow.visible = list.size() > 5
-	#for i : int in range (0, list.size()):
-		#for x : int in range(0, 6) :
-			#if meaning_symbols[x] == list[i] :
-				##print(meaning_symbols[x], " ", list[i])
-				#display_symbols[i].texture = image_symbols[x]
-				##print(display_symbols[i].texture.resource_name)
-				#break
+func _on_dice_table_roll_finished(_results: PackedStringArray) -> void:
 	displayResults.visible = true
 
 
 func _on_dice_table_roll_started() -> void:
-	waiting_results = true
 	roll_button.visible = false
 	displayResults.visible = false
 	message_end_panel.visible = false
@@ -115,20 +88,12 @@ func _on_phases_visibility_changed() -> void:
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
-	var reviewing: bool = state == GameFlow.State.REVIEWING_ROLL
-	roll_button.visible = game_flow.can_roll() or reviewing
-	#for icon: TextureRect in display_symbols:
-		#var slot: Control = icon.get_parent()
-		#slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if reviewing else Control.CURSOR_ARROW
-	
+	roll_button.visible = game_flow.can_roll()
+
 	if state == GameFlow.State.END_PHASE:
 		print("Message box, collected and do you want to enter pact shop?")
 		roll_button.visible = true
 		roll_button.text = "Next Phase"
-	elif reviewing:
-		roll_button.text = "Keep Roll"
-		displayMessage.text = "Click a result icon to reroll (%d left)." % game_flow.rerolls_left
-		displayMessage.label_settings.font_color = game_flow.current_phase().light_color
 	elif state == GameFlow.State.AWAITING_ROLL:
 		if is_new_phase:
 			_message_new_phase()
@@ -188,6 +153,12 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 		var heart: Texture2D = HEART_TEXTURE if heart_index < game_flow.lives else EMPTY_HEART_TEXTURE
 		ui_lives.add_image(heart, HEART_SIZE, HEART_SIZE)
 
+func _on_collection_rolled(die_index: int) -> void:
+	game_flow.dice_table.dice[die_index].flash_collection()
+	if not collection_audio.playing:
+		collection_audio.play()
+
+
 func _on_life_lost(die_index: int, lives_remaining: int) -> void:
 	var die: PhysicsDie = game_flow.dice_table.dice[die_index]
 	die.flash_life_loss()
@@ -203,31 +174,6 @@ func _on_life_loss_animation_finished(_animation: StringName) -> void:
 	if game_flow.state == GameFlow.State.LOST:
 		ui_stats.hide()
 		ui_lives_container.hide()
-
-
-func _make_heartbeat_stream() -> AudioStreamWAV:
-	const SAMPLE_RATE: int = 22050
-	const DURATION: float = 0.62
-	var sample_count: int = int(SAMPLE_RATE * DURATION)
-	var samples: PackedByteArray = PackedByteArray()
-	samples.resize(sample_count * 2)
-	for sample_index: int in sample_count:
-		var time: float = float(sample_index) / SAMPLE_RATE
-		var value: float = 0.0
-		for beat_start: float in [0.0, 0.22]:
-			var beat_time: float = time - beat_start
-			if beat_time >= 0.0 and beat_time < 0.14:
-				var progress: float = beat_time / 0.14
-				var envelope: float = pow(1.0 - progress, 2.0)
-				var frequency: float = lerpf(68.0, 46.0, progress)
-				value += sin(TAU * frequency * beat_time) * envelope * 0.42
-		samples.encode_s16(sample_index * 2, clampi(roundi(value * 32767.0), -32768, 32767))
-	var stream: AudioStreamWAV = AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = SAMPLE_RATE
-	stream.stereo = false
-	stream.data = samples
-	return stream
 
 
 func _message_new_phase() -> void :

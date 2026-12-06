@@ -15,6 +15,8 @@
 [ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="12_5cav0"]
 [ext_resource type="Texture2D" uid="uid://dnxodyfgryu27" path="res://assets/UI/dice.png" id="13_1wmkm"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="14_qctl6"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
 font = ExtResource("10_5wda3")
@@ -669,4 +671,9 @@ volume_db = -15.0
 max_polyphony = 5
 
 [node name="HeartbeatSound" type="AudioStreamPlayer" parent="." unique_id=575732641]
+stream = ExtResource("16_heartbeat")
 volume_db = -12.0
+
+[node name="CollectionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_collection")
+volume_db = 0.0

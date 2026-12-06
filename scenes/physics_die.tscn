@@ -55,8 +55,15 @@ tracks/0/type = "value"
 tracks/0/path = NodePath("Body:material_override:albedo_color")
 tracks/0/keys = {"times": PackedFloat32Array(0, 0.08, 0.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 0.18, 0.14, 1), Color(1, 1, 1, 1)]}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_life_loss"]
-_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss")}
+[sub_resource type="Animation" id="Animation_collection"]
+resource_name = "collected"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:material_override:albedo_color")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.08, 0.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(0.35, 1, 0.55, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_feedback"]
+_data = {&"RESET": SubResource("Animation_life_loss_reset"), &"life_lost": SubResource("Animation_life_loss"), &"collected": SubResource("Animation_collection")}
 
 [node name="PhysicsDie" type="RigidBody3D" unique_id=531045368]
 physics_material_override = SubResource("dice_physics")
@@ -74,8 +81,8 @@ shape = ExtResource("4")
 material_override = SubResource("die_material")
 mesh = ExtResource("2")
 
-[node name="LifeLossAnimation" type="AnimationPlayer" parent="."]
-libraries/ = SubResource("AnimationLibrary_life_loss")
+[node name="FeedbackAnimation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_feedback")
 
 [node name="ImpactAudio" type="Node" parent="." unique_id=1280529534]
 script = ExtResource("5")

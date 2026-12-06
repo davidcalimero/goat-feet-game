@@ -4,7 +4,7 @@ extends RigidBody3D
 const FACE_NAMES: Array[String] = ["sun", "moon", "chalice", "dagger", "tree_with_rope", "eye"]
 
 @onready var impact_audio: DieImpactAudio = $ImpactAudio
-@onready var life_loss_animation: AnimationPlayer = $LifeLossAnimation
+@onready var feedback_animation: AnimationPlayer = $FeedbackAnimation
 
 
 func top_face_name() -> String:
@@ -35,5 +35,10 @@ func throw(start: Transform3D, velocity: Vector3, spin: Vector3) -> void:
 
 
 func flash_life_loss() -> void:
-	life_loss_animation.stop()
-	life_loss_animation.play(&"life_lost")
+	feedback_animation.stop()
+	feedback_animation.play(&"life_lost")
+
+
+func flash_collection() -> void:
+	feedback_animation.stop()
+	feedback_animation.play(&"collected")

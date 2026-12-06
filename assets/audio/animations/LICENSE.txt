@@ -1,4 +1,4 @@
-All three sound effects are licensed under CC0 1.0 Universal:
+All sound effects listed below are licensed under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
 
 contract_sign.wav
@@ -15,3 +15,13 @@ loss_shriek.wav
   "Horror shrieks woman" by AderuMoro
   https://freesound.org/people/AderuMoro/sounds/320740/
   Trimmed, filtered, pitched down and given a short echo.
+
+collection_ritual_drum.wav
+  "Frame drum_oneshot_RAW_14.wav" by cabled_mess
+  https://freesound.org/people/cabled_mess/sounds/345634/
+  Preview excerpted, filtered and leveled.
+
+heartbeat.wav
+  "Heartbeat sounds" (heartbeat_fast_0.wav) by bart
+  https://opengameart.org/content/heartbeat-sounds
+  Converted to 16-bit PCM WAV.

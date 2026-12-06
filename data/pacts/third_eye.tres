@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 title = "Third Eye"
-lore = "See again what fate has shown you."
-rerolls_per_phase = 1
+lore = "Fate grants you one more throw."
+extra_rolls = 1
 sequence = PackedStringArray("eye", "eye")
 sequence_value = -2

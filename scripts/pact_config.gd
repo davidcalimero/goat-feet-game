@@ -14,25 +14,24 @@ const ICON_SIZE: int = 24
 @export_group("Run")
 @export_range(-4, 4) var extra_dice: int = 0
 @export_range(-5, 5) var extra_rolls: int = 0
-@export_range(-3, 3) var rerolls_per_phase: int = 0
 ## Change to the number of symbols each phase needs. Negative is a blessing.
 @export_range(-10, 10) var required_change: int = 0
 ## Added to the multiplier for collected from phase symbols, before flat Collected bonuses.
 @export_range(-2.0, 2.0, 0.05) var multiplier_bonus: float = 0.0
 
 @export_group("Collected")
-## Added to collected on every kept roll.
+## Added to collected on every roll.
 @export_range(-5, 5) var per_roll: int = 0
-## Added to collected when a kept roll has no phase symbol at all.
+## Added to collected when a roll has no phase symbol at all.
 @export_range(-5, 5) var empty_roll: int = 0
 ## Each die showing this symbol adds symbol_value to collected (negative takes it away).
 @export_enum("none", "sun", "moon", "chalice", "dagger", "tree_with_rope", "eye") var symbol: String = "none"
 @export_range(-5, 5) var symbol_value: int = 0
-## When a kept roll shows all of these symbols (in any dice), sequence_value is added to collected once.
+## When a roll shows all of these symbols (in any dice), sequence_value is added to collected once.
 ## Repeat a symbol to require it more than once, e.g. ["dagger", "dagger"].
 @export var sequence: PackedStringArray = []
 @export_range(-10, 10) var sequence_value: int = 0
-## When a kept roll shows all of these symbols, the run is lost on the spot.
+## When a roll shows all of these symbols, the run is lost on the spot.
 @export var doom_sequence: PackedStringArray = []
 
 @export_group("Lives")
@@ -47,7 +46,7 @@ const ICON_SIZE: int = 24
 @export_range(-5, 5) var sequence_lives: int = 0
 
 
-## How much this pact adds to (or takes from) collected for one kept roll.
+## How much this pact adds to (or takes from) collected for one roll.
 func collected_bonus(results: PackedStringArray, phase_symbol: String) -> int:
 	var bonus: int = per_roll
 	if empty_roll != 0 and not results.has(phase_symbol):
@@ -59,7 +58,7 @@ func collected_bonus(results: PackedStringArray, phase_symbol: String) -> int:
 	return bonus
 
 
-## How many lives this pact gives (or takes) for one kept roll.
+## How many lives this pact gives (or takes) for one roll.
 func lives_bonus(results: PackedStringArray) -> int:
 	var bonus: int = 0
 	if life_symbol != "none":
@@ -98,17 +97,15 @@ func _describe(good: bool) -> PackedStringArray:
 		lines.append("%+d %s" % [extra_dice, "die" if absi(extra_dice) == 1 else "dice"])
 	if extra_rolls != 0 and (extra_rolls > 0) == good:
 		lines.append("%+d %s per phase" % [extra_rolls, "roll" if absi(extra_rolls) == 1 else "rolls"])
-	if rerolls_per_phase != 0 and (rerolls_per_phase > 0) == good:
-		lines.append("%+d %s per phase" % [rerolls_per_phase, "reroll" if absi(rerolls_per_phase) == 1 else "rerolls"])
 	if required_change != 0 and (required_change < 0) == good:
 		lines.append("Collected target: %+d" % required_change)
 	if not is_zero_approx(multiplier_bonus) and (multiplier_bonus > 0.0) == good:
 		var change: String = String.num(multiplier_bonus, 2)
 		if multiplier_bonus > 0.0:
 			change = "+" + change
-		lines.append("Collected multiplier: %s (×%s from ×1)" % [change, String.num(maxf(0.0, 1.0 + multiplier_bonus), 2)])
+		lines.append("Collected multiplier: %s (×%s fr jom ×1)" % [change, String.num(maxf(0.0, 1.0 + multiplier_bonus), 2)])
 	if per_roll != 0 and (per_roll > 0) == good:
-		lines.append("Collected: %+d per kept roll" % per_roll)
+		lines.append("Collected: %+d per roll" % per_roll)
 	if empty_roll != 0 and (empty_roll > 0) == good:
 		lines.append("Collected: %+d if no phase symbol" % empty_roll)
 	if symbol != "none" and symbol_value != 0 and (symbol_value > 0) == good:

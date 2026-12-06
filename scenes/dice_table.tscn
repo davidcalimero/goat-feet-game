@@ -1040,7 +1040,7 @@ texture = ExtResource("4")
 expand_mode = 1
 
 [node name="Lady" type="Sprite2D" parent="BackgroundLayer" unique_id=599045783]
-position = Vector2(640, 166)
+position = Vector2(640, 145)
 scale = Vector2(1.35, 1.35)
 texture = ExtResource("3")
 
@@ -1164,7 +1164,6 @@ script = ExtResource("7")
 dice_table = NodePath("..")
 pact_book = NodePath("../PactBook")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
-rerolls_per_run = 0
 starting_lives = 5
 
 [node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
