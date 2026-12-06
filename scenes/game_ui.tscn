@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="6_ygkmv"]
 [ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_2ie6c"]
 [ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="8_0c6bq"]
+[ext_resource type="Theme" path="res://assets/UI/button_theme.tres" id="30_button_theme"]
 [ext_resource type="Texture2D" uid="uid://curufmnu8kxmi" path="res://assets/UI/speech.png" id="8_upmhx"]
 [ext_resource type="FontFile" uid="uid://eikn7iauuf4p" path="res://assets/Fonts/CSRiseHalfpixel-Top_demo-BF6ac21b9b63856.otf" id="10_5wda3"]
 [ext_resource type="Texture2D" uid="uid://tug2wrai4f6v" path="res://assets/UI/darkside.png" id="11_348yl"]
@@ -647,36 +648,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 bbcode_enabled = true
-text = "[img=34x34]res://assets/symbols/heart.png[/img] [img=34x34]res://assets/symbols/heart.png[/img] [img=34x34]res://assets/symbols/heart.png[/img]"
+text = "[img=34x34]res://assets/UI/heart.png[/img] [img=34x34]res://assets/UI/heart.png[/img] [img=34x34]res://assets/UI/heart.png[/img]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
 [node name="RollButton" type="Button" parent="." unique_id=824967392]
-self_modulate = Color(1, 0, 0, 1)
 layout_mode = 0
-offset_left = 565.0
+offset_left = 538.0
 offset_top = 620.0
-offset_right = 769.0
+offset_right = 742.0
 offset_bottom = 689.0
+theme = ExtResource("30_button_theme")
 text = "Roll Dice"
-
-[node name="TextureRect" type="TextureRect" parent="RollButton" unique_id=1108775194]
-self_modulate = Color(0.56, 0, 0.01866665, 1)
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -12.0
-offset_top = -1.0
-offset_right = 6.0
-offset_bottom = -1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("8_0c6bq")
-expand_mode = 1
-stretch_mode = 1
 
 [node name="Restart" type="Panel" parent="." unique_id=1048847510]
 visible = false
@@ -715,6 +699,7 @@ offset_left = 470.0
 offset_top = 373.0
 offset_right = 781.0
 offset_bottom = 442.0
+theme = ExtResource("30_button_theme")
 text = "YES!!!!"
 icon_alignment = 1
 expand_icon = true

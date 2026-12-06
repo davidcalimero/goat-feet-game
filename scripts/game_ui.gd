@@ -1,7 +1,7 @@
 extends Control
 
-const HEART_TEXTURE: Texture2D = preload("res://assets/symbols/heart.png")
-const EMPTY_HEART_TEXTURE: Texture2D = preload("res://assets/symbols/heart_empty.png")
+const HEART_TEXTURE: Texture2D = preload("res://assets/UI/heart.png")
+const EMPTY_HEART_TEXTURE: Texture2D = preload("res://assets/UI/heart_empty.png")
 const HEART_SIZE: int = 34
 
 @onready var roll_button = $RollButton

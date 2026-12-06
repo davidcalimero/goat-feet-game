@@ -18,6 +18,7 @@ extends Control
 @onready var pacts_slide: AnimationPlayer = $PactsSlide
 
 var pact_book: PactBook
+var _game_flow: GameFlow
 var _open: bool = false
 var _offers_open: bool = false
 
@@ -27,18 +28,24 @@ func _ready() -> void:
 
 
 func _bind() -> void:
-	var game_flow: GameFlow = game_ui.get("game_flow")
-	pact_book = game_flow.pact_book
+	_game_flow = game_ui.get("game_flow")
+	pact_book = _game_flow.pact_book
 	pact_book.changed.connect(_refresh, CONNECT_DEFERRED)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
+	_game_flow.phase_started.connect(_on_phase_started)
 	if blocking_panel:
 		blocking_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	_refresh()
 	_on_phases_visibility_changed()
 
 
+func _on_phase_started(_index: int, _phase: PhaseConfig) -> void:
+	_on_phases_visibility_changed()
+
+
 func _on_phases_visibility_changed() -> void:
-	var want: bool = phases_panel.visible and not (blocking_panel and blocking_panel.visible)
+	var first_phase: bool = _game_flow.phase_index <= 0
+	var want: bool = phases_panel.visible and not first_phase and not (blocking_panel and blocking_panel.visible)
 	if _open == want:
 		return
 	_open = want

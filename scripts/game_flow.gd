@@ -100,6 +100,7 @@ func _start_run() -> void:
 	dice_table.clear_dice()
 	lives = starting_lives
 	_upkeep_taken = 0
+	_pacts_unlocked = false
 	_start_phase(0)
 
 

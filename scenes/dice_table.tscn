@@ -59,84 +59,6 @@ bounce = 0.2
 albedo_color = Color(1.3, 1.6, 1.8, 1)
 albedo_texture = ExtResource("17")
 
-[sub_resource type="AtlasTexture" id="pentagram_0"]
-atlas = ExtResource("20")
-region = Rect2(0, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_1"]
-atlas = ExtResource("20")
-region = Rect2(512, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_2"]
-atlas = ExtResource("20")
-region = Rect2(1024, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_3"]
-atlas = ExtResource("20")
-region = Rect2(1536, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_4"]
-atlas = ExtResource("20")
-region = Rect2(2048, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_5"]
-atlas = ExtResource("20")
-region = Rect2(2560, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_6"]
-atlas = ExtResource("20")
-region = Rect2(3072, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_7"]
-atlas = ExtResource("20")
-region = Rect2(3584, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_8"]
-atlas = ExtResource("20")
-region = Rect2(4096, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="pentagram_9"]
-atlas = ExtResource("20")
-region = Rect2(4608, 0, 512, 512)
-
-[sub_resource type="SpriteFrames" id="pentagram_frames"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("pentagram_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("pentagram_9")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 6.0
-}]
-
 [sub_resource type="WorldBoundaryShape3D" id="table_shape"]
 
 [sub_resource type="PhysicsMaterial" id="wall_physics"]
@@ -1053,14 +975,13 @@ cast_shadow = 0
 mesh = ExtResource("19")
 surface_material_override/0 = SubResource("table_material")
 
-[node name="Pentagram" type="AnimatedSprite3D" parent="Table" unique_id=1953601817]
+[node name="Pentagram" type="Sprite3D" parent="Table" unique_id=1953601817]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.36, 0.005, -0.51)
 cast_shadow = 0
 modulate = Color(1.3, 1.6, 1.8, 1)
-pixel_size = 0.01155
+pixel_size = 0.0185
 shaded = true
-sprite_frames = SubResource("pentagram_frames")
-autoplay = "default"
+texture = ExtResource("20")
 
 [node name="Floor" type="CollisionShape3D" parent="Table" unique_id=562963457]
 shape = SubResource("table_shape")
