@@ -18,6 +18,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" path="res://assets/table/pentagram.png" id="20"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
+[ext_resource type="AudioStream" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -349,6 +351,36 @@ tracks/12/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0)]
 }
+tracks/13/type = "audio"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("LossAttack/WhooshSound")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("25")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/13/use_blend = false
+tracks/14/type = "audio"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("LossAttack/ShriekSound")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("26")
+}],
+"times": PackedFloat32Array(0.65)
+}
+tracks/14/use_blend = false
 
 [sub_resource type="Animation" id="button_reveal"]
 resource_name = "button_reveal"
@@ -645,6 +677,12 @@ mouse_filter = 2
 texture = ExtResource("16")
 expand_mode = 1
 flip_h = true
+
+[node name="WhooshSound" type="AudioStreamPlayer" parent="LossAttack"]
+volume_db = -7.0
+
+[node name="ShriekSound" type="AudioStreamPlayer" parent="LossAttack"]
+volume_db = -6.0
 
 [node name="ThemeMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("21")

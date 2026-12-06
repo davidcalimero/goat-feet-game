@@ -1,0 +1,12 @@
+Both sound effects are licensed under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+loss_whoosh.wav
+  "Horror Impact Whoosh - Dark Cinematic Transition" by TommasoMotteran
+  https://freesound.org/people/TommasoMotteran/sounds/850424/
+  Trimmed, leveled and faded.
+
+loss_shriek.wav
+  "Horror shrieks woman" by AderuMoro
+  https://freesound.org/people/AderuMoro/sounds/320740/
+  Trimmed, filtered, pitched down and given a short echo.
