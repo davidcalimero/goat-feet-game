@@ -235,6 +235,34 @@ tracks/2/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_messages"]
 _data = {&"RESET": SubResource("Animation_message_reset"), &"message_in": SubResource("Animation_message_in"), &"message_out": SubResource("Animation_message_out")}
 
+[sub_resource type="Animation" id="Animation_collected_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Stats/Collected:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Stats/Collected:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Stats/PhaseImage:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="Animation" id="Animation_collected"]
+resource_name = "collected"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/path = NodePath("Stats/Collected:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.12, 0.3, 0.55), "transitions": PackedFloat32Array(0.5, 2, 1, 1), "update": 0, "values": [Vector2(1, 1), Vector2(1.55, 1.55), Vector2(0.92, 0.92), Vector2(1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Stats/Collected:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.12, 0.55), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(2.2, 2, 1.6, 1), Color(1, 1, 1, 1)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Stats/PhaseImage:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.12, 0.55), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1.9, 1.7, 1.4, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_collected"]
+_data = {&"RESET": SubResource("Animation_collected_reset"), &"collected": SubResource("Animation_collected")}
+
 [node name="GameUI" type="Control" unique_id=197614706]
 propagate_maximum_size = true
 layout_mode = 3
@@ -309,6 +337,9 @@ text = "Collected 3 Suns!!!"
 label_settings = SubResource("LabelSettings_ncggm")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CollectedAnimation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_collected")
 
 [node name="MessageAnimation" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_messages")
@@ -527,6 +558,7 @@ offset_top = 237.59071
 offset_right = 1143.0
 offset_bottom = 354.5907
 grow_horizontal = 0
+pivot_offset = Vector2(225, 58)
 text = "5"
 label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2

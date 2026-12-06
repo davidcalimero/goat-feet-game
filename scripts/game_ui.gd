@@ -22,6 +22,7 @@ const HEART_SIZE: int = 34
 @onready var ui_barra = $Stats/Barra
 @onready var ui_rolls = $Stats/Rolls
 @onready var ui_image_phase = $Stats/PhaseImage
+@onready var collected_animation: AnimationPlayer = $CollectedAnimation
 @onready var ui_lives_container: Control = $Lives
 @onready var ui_lives: RichTextLabel = $Lives/Hearts
 
@@ -41,6 +42,7 @@ const HEART_SIZE: int = 34
 @export var meaning_symbols : Array[String]
 
 var is_new_phase = true
+var _shown_collected: int = 0
 var is_restarting = false
 
 func _ready():
@@ -144,6 +146,10 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	if collected == 0: ui_collected.text ="" 
 	else: ui_collected.text = "%d" % [collected]
 	ui_collected.label_settings.font_color = game_flow.current_phase().light_color
+	if collected > _shown_collected:
+		collected_animation.stop()
+		collected_animation.play(&"collected")
+	_shown_collected = collected
 	ui_collected.text = "%d" % [collected]
 	ui_total.label_settings.font_color = game_flow.current_phase().light_color
 	ui_total.text = "%d" % [required]
