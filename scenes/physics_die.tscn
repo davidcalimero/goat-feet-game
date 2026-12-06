@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c86o0u011ix6u" path="res://scripts/physics_die.gd" id="1"]
 [ext_resource type="ArrayMesh" uid="uid://dnkw3dowcxlh8" path="res://assets/dice/die_uv.obj" id="2"]
-[ext_resource type="Texture2D" uid="uid://d1tsp5wabhnoa" path="res://assets/dice/dice_net.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://deysosl6snvi6" path="res://assets/dice/dice_net.png" id="3"]
 [ext_resource type="Shape3D" path="res://assets/dice/die_collision.tres" id="4"]
 [ext_resource type="Script" uid="uid://b5nyp6nkylgtw" path="res://scripts/die_impact_audio.gd" id="5"]
 [ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_1.wav" id="dice_hit_1"]
