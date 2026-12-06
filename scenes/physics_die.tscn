@@ -5,7 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://d1tsp5wabhnoa" path="res://assets/dice/dice_net.png" id="3"]
 [ext_resource type="Shape3D" path="res://assets/dice/die_collision.tres" id="4"]
 [ext_resource type="Script" uid="uid://b5nyp6nkylgtw" path="res://scripts/die_impact_audio.gd" id="5"]
-[ext_resource type="AudioStream" uid="uid://cjgcanokdxf4f" path="res://assets/audio/Dice.wav" id="6_upfy8"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_1.wav" id="dice_hit_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_2.wav" id="dice_hit_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_3.wav" id="dice_hit_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/dice_hit_4.wav" id="dice_hit_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/table_hit_1.wav" id="table_hit_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/table_hit_2.wav" id="table_hit_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/table_hit_3.wav" id="table_hit_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/impacts/table_hit_4.wav" id="table_hit_4"]
 
 [sub_resource type="PhysicsMaterial" id="dice_physics"]
 friction = 0.25
@@ -15,6 +22,24 @@ bounce = 0.2
 albedo_texture = ExtResource("3")
 roughness = 0.8
 texture_filter = 5
+
+[sub_resource type="AudioStreamRandomizer" id="dice_hits"]
+random_pitch = 1.05
+random_volume_offset_db = 2.0
+streams_count = 4
+stream_0/stream = ExtResource("dice_hit_1")
+stream_1/stream = ExtResource("dice_hit_2")
+stream_2/stream = ExtResource("dice_hit_3")
+stream_3/stream = ExtResource("dice_hit_4")
+
+[sub_resource type="AudioStreamRandomizer" id="table_hits"]
+random_pitch = 1.05
+random_volume_offset_db = 2.0
+streams_count = 4
+stream_0/stream = ExtResource("table_hit_1")
+stream_1/stream = ExtResource("table_hit_2")
+stream_2/stream = ExtResource("table_hit_3")
+stream_3/stream = ExtResource("table_hit_4")
 
 [node name="PhysicsDie" type="RigidBody3D" unique_id=531045368]
 physics_material_override = SubResource("dice_physics")
@@ -34,11 +59,14 @@ mesh = ExtResource("2")
 
 [node name="ImpactAudio" type="Node" parent="." unique_id=1280529534]
 script = ExtResource("5")
-dice_impact_stream = ExtResource("6_upfy8")
-table_impact_stream = ExtResource("6_upfy8")
+dice_impact_stream = SubResource("dice_hits")
+table_impact_stream = SubResource("table_hits")
 
 [node name="DiceImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=7554785]
+volume_db = -6.0
+unit_size = 20.0
 max_polyphony = 8
 
 [node name="TableImpactSound" type="AudioStreamPlayer3D" parent="ImpactAudio" unique_id=767605042]
+unit_size = 20.0
 max_polyphony = 8
