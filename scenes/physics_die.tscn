@@ -19,16 +19,35 @@
 friction = 0.25
 bounce = 0.2
 
+[sub_resource type="FastNoiseLite" id="dice_grain_noise"]
+noise_type = 3
+frequency = 0.09
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="dice_grain_normal"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 3.0
+noise = SubResource("dice_grain_noise")
+
 [sub_resource type="StandardMaterial3D" id="die_material"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("3")
-roughness = 0.8
+metallic_specular = 0.42
+roughness = 0.45
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = SubResource("dice_grain_normal")
 texture_filter = 5
 
 [sub_resource type="ShaderMaterial" id="burn_material"]
 resource_local_to_scene = true
 shader = ExtResource("burn_shader")
 shader_parameter/die_texture = ExtResource("3")
+shader_parameter/die_normal = SubResource("dice_grain_normal")
+shader_parameter/die_roughness = 0.45
 
 [sub_resource type="Gradient" id="ash_colors"]
 offsets = PackedFloat32Array(0, 0.18, 0.45, 1)

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-title = "Black Communion"
+title = "Dark Communion"
 lore = "Drink from her cup and live a little longer."
 life_symbol = "chalice"
 life_symbol_value = 1

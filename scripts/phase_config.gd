@@ -8,9 +8,11 @@ extends Resource
 @export_range(1, 20) var max_rolls: int = 5
 
 @export_group("Mood")
+## Base color for the candlelight, flame sprites and UI.
 @export var light_color: Color = Color(1, 0.85, 0.7)
-@export_range(0.0, 4.0) var light_energy: float = 1.5
+## Candle brightness before flicker and per-candle strength are applied.
+@export_range(0.0, 4.0, 0.01) var light_energy: float = 1.5
 @export var ambient_color: Color = Color(0.7, 0.55, 0.5)
-@export_range(0.0, 2.0) var ambient_energy: float = 0.5
-## Tint applied to the 2D background, lady and table art.
+@export_range(0.0, 2.0, 0.01) var ambient_energy: float = 0.5
+## Tint for the background and the lady.
 @export var background_tint: Color = Color.WHITE

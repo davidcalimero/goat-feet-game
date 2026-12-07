@@ -17,6 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://ch38bkjjxyby6" path="res://assets/table/table.png" id="17"]
 [ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
+[ext_resource type="Texture2D" path="res://assets/table/book_stack.png" id="book_stack"]
+[ext_resource type="Texture2D" path="res://assets/table/ritual_book.png" id="ritual_book"]
+[ext_resource type="Texture2D" path="res://assets/table/goat_skull.png" id="goat_skull"]
+[ext_resource type="Texture2D" path="res://assets/table/small_skull.png" id="small_skull"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
 [ext_resource type="AudioStream" path="res://assets/audio/lady_giggle.wav" id="lady_giggle"]
 [ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="22"]
@@ -53,16 +58,35 @@ blend_mode = 1
 background_mode = 3
 background_canvas_max_layer = -1
 ambient_light_source = 2
-ambient_light_color = Color(0.8, 0.68, 0.53, 1)
-ambient_light_energy = 0.5
+ambient_light_color = Color(0.82, 0.78, 0.73, 1)
+ambient_light_energy = 0.32
+reflected_light_source = 2
 
 [sub_resource type="PhysicsMaterial" id="table_physics"]
 friction = 1.5
 bounce = 0.2
 
+[sub_resource type="FastNoiseLite" id="table_grain_noise"]
+noise_type = 3
+frequency = 0.05
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="table_grain_normal"]
+width = 1024
+height = 128
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("table_grain_noise")
+
 [sub_resource type="StandardMaterial3D" id="table_material"]
 albedo_color = Color(1.3, 1.6, 1.8, 1)
 albedo_texture = ExtResource("17")
+metallic_specular = 0.28
+roughness = 0.7
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = SubResource("table_grain_normal")
 
 [sub_resource type="WorldBoundaryShape3D" id="table_shape"]
 
@@ -1053,19 +1077,6 @@ transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 14.52
 current = true
 fov = 30.0
 
-[node name="KeyLight" type="SpotLight3D" parent="." unique_id=1161850719]
-transform = Transform3D(0.85172695, 0.38008595, -0.3606881, 0, 0.68835455, 0.72537434, 0.5239859, -0.61782086, 0.5862901, -4, 8, 6)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 0.25
-shadow_enabled = true
-shadow_bias = 0.3
-shadow_normal_bias = 2.0
-shadow_reverse_cull_face = true
-spot_range = 40.0
-spot_attenuation = 0.0
-spot_angle = 60.0
-spot_angle_attenuation = 8.0
-
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=318429599]
 layer = -1
 
@@ -1106,6 +1117,73 @@ modulate = Color(1.3, 1.6, 1.8, 1)
 pixel_size = 0.0185
 shaded = true
 texture = ExtResource("20")
+
+[node name="Decor" type="Node3D" parent="Table"]
+
+[node name="LeftCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
+position = Vector3(-4.65, 0, -3.48)
+
+[node name="SmallCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
+position = Vector3(-6.93, 0, 1.75)
+scale = Vector3(0.74, 0.74, 0.74)
+mood_strength = 0.75
+
+[node name="RightCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
+position = Vector3(4.1, 0, -3.48)
+
+[node name="RimCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
+position = Vector3(6.95, 0, 1.57)
+scale = Vector3(0.84, 0.84, 0.84)
+mood_strength = 0.8
+
+[node name="AnimationPlayer" parent="Table/Decor/SmallCandle" index="3"]
+speed_scale = 0.87
+
+[node name="AnimationPlayer" parent="Table/Decor/RightCandle" index="3"]
+speed_scale = 1.13
+
+[node name="AnimationPlayer" parent="Table/Decor/RimCandle" index="3"]
+speed_scale = 0.94
+
+[node name="BookStack" type="Sprite3D" parent="Table/Decor"]
+position = Vector3(-7.2, 0.296, -1.7)
+rotation = Vector3(-0.872665, 0, 0)
+cast_shadow = 2
+pixel_size = 0.0243
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("book_stack")
+
+[node name="RitualBook" type="Sprite3D" parent="Table/Decor"]
+position = Vector3(7.15, 0.234, -1.52)
+rotation = Vector3(-0.872665, 0, 0)
+cast_shadow = 2
+pixel_size = 0.0243
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("ritual_book")
+
+[node name="GoatSkull" type="Sprite3D" parent="Table/Decor"]
+position = Vector3(7.2, 0.521, 0.42)
+rotation = Vector3(-0.715585, 0, 0)
+cast_shadow = 2
+pixel_size = 0.0243
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("goat_skull")
+
+[node name="SmallSkull" type="Sprite3D" parent="Table/Decor"]
+position = Vector3(-7.35, 0.346, 0.8)
+rotation = Vector3(-0.715585, 0, 0)
+cast_shadow = 2
+pixel_size = 0.0257
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("small_skull")
 
 [node name="Floor" type="CollisionShape3D" parent="Table" unique_id=562963457]
 shape = SubResource("table_shape")
@@ -1216,9 +1294,9 @@ pact_book = NodePath("../PactBook")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
 starting_lives = 5
 
-[node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("key_light", "world_environment", "background_tint")]
+[node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("candles", "world_environment", "background_tint")]
 script = ExtResource("8")
-key_light = NodePath("../KeyLight")
+candles = Array[NodePath]([NodePath("../Table/Decor/LeftCandle"), NodePath("../Table/Decor/SmallCandle"), NodePath("../Table/Decor/RightCandle"), NodePath("../Table/Decor/RimCandle")])
 world_environment = NodePath("../Environment")
 background_tint = NodePath("../BackgroundLayer/BackgroundTint")
 

@@ -1,6 +1,8 @@
 shader_type spatial;
 
 uniform sampler2D die_texture : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D die_normal : hint_normal, filter_linear_mipmap_anisotropic;
+uniform float die_roughness : hint_range(0.0, 1.0) = 0.45;
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 die_position;
@@ -35,7 +37,10 @@ void fragment() {
 	}
 	float charred = smoothstep(0.025, 0.23, edge);
 	ALBEDO = texture(die_texture, UV).rgb * mix(vec3(0.09, 0.055, 0.045), vec3(1.0), charred);
-	ROUGHNESS = 0.8;
+	NORMAL_MAP = texture(die_normal, UV).rgb;
+	NORMAL_MAP_DEPTH = 0.32;
+	ROUGHNESS = mix(0.9, die_roughness, charred);
+	SPECULAR = 0.42;
 	float ember = (1.0 - smoothstep(0.0, 0.11, edge)) * mix(0.55, 1.4, grain);
 	EMISSION = mix(vec3(0.95, 0.08, 0.009), vec3(1.0, 0.56, 0.11), ember * 0.65) * ember;
 }
