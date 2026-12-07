@@ -6,5 +6,5 @@
 script = ExtResource("1")
 title = "The Lady's Kiss"
 lore = "Her favour is sweet; her price is a finger."
-multiplier_bonus = 0.5
+required_change = -2
 extra_dice = -1

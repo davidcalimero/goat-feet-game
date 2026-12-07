@@ -7,4 +7,4 @@ script = ExtResource("1")
 title = "Pale Sun's Mercy"
 lore = "A little light every dawn, but a weaker sun."
 per_roll = 1
-multiplier_bonus = -0.5
+extra_rolls = -1

@@ -2,11 +2,13 @@ class_name GameFlow
 extends Node
 
 ## Runs the game using the symbol target and roll limit from each phase's config.
-## UI: call roll() from the roll button and start_game() to restart; listen to the signals below.
+## UI: call roll() from the roll button and start_game() to restart (this clears all pacts);
+## listen to the signals below.
 ## Pacts: every phase except the very first one of a fresh run offers new pacts from pact_book.
 ## After a loss the retry run offers pacts straight away.
 ## Active pacts change the phase until its first roll, and are applied to rolls and scoring.
-## Lives: every life_loss_symbol that lands costs a life; the run is lost at 0 lives.
+## Lives: reset to starting_lives at the start of every phase; every life_loss_symbol that lands
+## costs a life, and the run is lost at 0 lives.
 
 enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, WON, LOST }
 enum RomNumber { I, II, III, IV, V, VI}
@@ -26,8 +28,6 @@ signal pact_triggered(pact: PactConfig, effects: int)
 @export var pact_book: PactBook
 @export var phases: Array[PhaseConfig] = []
 @export var start_on_ready: bool = true
-## Each die showing the phase symbol counts this many times toward the objective.
-@export_range(1.0, 5.0, 0.1) var dice_multiplier: float = 1.0
 @export_range(1, 10, 1, "or_greater") var starting_lives: int = 3
 ## Each die that lands on this symbol costs one life.
 @export_enum("sun", "moon", "chalice", "dagger", "tree_with_rope", "eye") var life_loss_symbol: String = "tree_with_rope"
@@ -78,6 +78,8 @@ func start_game() -> void:
 	if state == State.ROLLING or state == State.LOST:
 		return
 	dice_table.clear_dice()
+	if pact_book:
+		pact_book.reset()
 	_start_run()
 
 
@@ -103,8 +105,6 @@ func ready_new_phase() -> void:
 
 
 func _start_run(pacts_unlocked: bool = false) -> void:
-	lives = starting_lives
-	_upkeep_taken = 0
 	_pacts_unlocked = pacts_unlocked
 	_start_phase(0)
 
@@ -112,6 +112,8 @@ func _start_run(pacts_unlocked: bool = false) -> void:
 func _start_phase(index: int) -> void:
 	phase_index = index
 	collected = 0
+	lives = starting_lives
+	_upkeep_taken = 0
 	phase_rolled = false
 	pacts_available = _pacts_unlocked
 	if pact_book:
@@ -188,11 +190,9 @@ func _lose_life(die_index: int) -> void:
 func _score_roll(results: PackedStringArray) -> void:
 	var phase: PhaseConfig = current_phase()
 	var phase_symbol_count: int = results.count(phase.symbol)
-	var collected_multiplier: float = dice_multiplier
 	var collected_bonus: int = 0
 	var doomed: bool = false
 	if pact_book:
-		collected_multiplier = maxf(0.0, collected_multiplier + pact_book.total(&"multiplier_bonus"))
 		for pact: PactConfig in pact_book.active:
 			collected_bonus += pact.collected_bonus(results, phase.symbol)
 			doomed = doomed or pact.dooms(results)
@@ -201,13 +201,10 @@ func _score_roll(results: PackedStringArray) -> void:
 			lives += pact.lives_bonus(results)
 	if doomed:
 		lives = 0
-	collected = maxi(0, collected + floori(phase_symbol_count * collected_multiplier) + collected_bonus)
-	if lives > 0 and collected >= required_count:
-		lives = maxi(1, lives + _pact_total(&"phase_clear_lives"))
+	collected = maxi(0, collected + phase_symbol_count + collected_bonus)
 	if pact_book:
-		var phase_cleared: bool = lives > 0 and collected >= required_count
 		for pact: PactConfig in pact_book.active:
-			_report_pact(pact, pact.roll_effects(results, phase.symbol, phase_cleared))
+			_report_pact(pact, pact.roll_effects(results, phase.symbol))
 	progress_changed.emit(collected, required_count, rolls_left)
 	if lives <= 0:
 		_lose()

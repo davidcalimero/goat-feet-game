@@ -30,6 +30,14 @@ func roll_offers() -> void:
 	changed.emit()
 
 
+## Forgets every owned, active and offered pact, for a brand-new game.
+func reset() -> void:
+	owned.clear()
+	active.clear()
+	offers.clear()
+	changed.emit()
+
+
 func clear_offers() -> void:
 	offers.clear()
 	changed.emit()

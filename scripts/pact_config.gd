@@ -17,8 +17,6 @@ enum Effect { NONE = 0, BLESSING = 1, CURSE = 2 }
 @export_range(-5, 5) var extra_rolls: int = 0
 ## Change to the number of symbols each phase needs. Negative is a blessing.
 @export_range(-10, 10) var required_change: int = 0
-## Added to the multiplier for collected from phase symbols, before flat Collected bonuses.
-@export_range(-2.0, 2.0, 0.05) var multiplier_bonus: float = 0.0
 
 @export_group("Collected")
 ## Added to collected on every roll.
@@ -38,8 +36,6 @@ enum Effect { NONE = 0, BLESSING = 1, CURSE = 2 }
 @export_group("Lives")
 ## Lives taken once while this pact is active and given back when it's switched off.
 @export_range(0, 3) var upkeep_lives: int = 0
-## Lives gained (or lost) when a phase is completed.
-@export_range(-3, 3) var phase_clear_lives: int = 0
 ## Each die showing this symbol gives life_symbol_value lives (negative takes them).
 @export_enum("none", "sun", "moon", "chalice", "dagger", "tree_with_rope", "eye") var life_symbol: String = "none"
 @export_range(-3, 3) var life_symbol_value: int = 0
@@ -73,12 +69,10 @@ func dooms(results: PackedStringArray) -> bool:
 	return not doom_sequence.is_empty() and _contains(results, doom_sequence)
 
 
-func roll_effects(results: PackedStringArray, phase_symbol: String, phase_cleared: bool) -> int:
+func roll_effects(results: PackedStringArray, phase_symbol: String) -> int:
 	var effects: int = _effect(per_roll)
 	if not results.has(phase_symbol):
 		effects |= _effect(empty_roll)
-	else:
-		effects |= _effect(multiplier_bonus)
 	if symbol != "none" and results.has(symbol):
 		effects |= _effect(symbol_value)
 	if not sequence.is_empty() and _contains(results, sequence):
@@ -87,8 +81,6 @@ func roll_effects(results: PackedStringArray, phase_symbol: String, phase_cleare
 		effects |= _effect(life_symbol_value)
 	if dooms(results):
 		effects |= Effect.CURSE
-	if phase_cleared:
-		effects |= _effect(phase_clear_lives)
 	return effects
 
 
@@ -132,8 +124,6 @@ func _describe(good: bool) -> PackedStringArray:
 		lines.append("%+d %s per phase" % [extra_rolls, "roll" if absi(extra_rolls) == 1 else "rolls"])
 	if required_change != 0 and (required_change < 0) == good:
 		lines.append("%+d target" % required_change)
-	if not is_zero_approx(multiplier_bonus) and (multiplier_bonus > 0.0) == good:
-		lines.append("×%s collected" % String.num(maxf(0.0, 1.0 + multiplier_bonus), 2))
 	if per_roll != 0 and (per_roll > 0) == good:
 		lines.append("%+d collected per roll" % per_roll)
 	if empty_roll != 0 and (empty_roll > 0) == good:
@@ -144,8 +134,6 @@ func _describe(good: bool) -> PackedStringArray:
 		lines.append("%+d collected on %s" % [sequence_value, _icons(sequence)])
 	if upkeep_lives > 0 and not good:
 		lines.append("%s while active" % _lives(-upkeep_lives))
-	if phase_clear_lives != 0 and (phase_clear_lives > 0) == good:
-		lines.append("%s per phase completed" % _lives(phase_clear_lives))
 	if life_symbol != "none" and life_symbol_value != 0 and (life_symbol_value > 0) == good:
 		lines.append("%s per %s" % [_lives(life_symbol_value), icon(life_symbol)])
 	if not sequence.is_empty() and sequence_lives != 0 and (sequence_lives > 0) == good:
