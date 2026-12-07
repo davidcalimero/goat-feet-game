@@ -139,6 +139,11 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		message_end_text.label_settings.font_color = Color.SALMON
 
 
+## Second line of the loss speech, shown by the loss_message animation after the first one fades.
+func show_restart_message() -> void:
+	message_end_text.text = "Let's start again."
+
+
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
 	if collected == 0 and not game_flow.phase_rolled:
 		_hide_results()

@@ -19,7 +19,6 @@ extends Control
 @onready var pacts_scroll: ScrollContainer = $PactsPage/Scroll
 @onready var scroll_top_fade: TextureRect = $PactsPage/ScrollTopFade
 @onready var scroll_bottom_fade: TextureRect = $PactsPage/ScrollBottomFade
-@onready var scroll_hint: Label = $PactsPage/ScrollHint
 
 var pact_book: PactBook
 var _game_flow: GameFlow
@@ -108,7 +107,6 @@ func _update_scroll_cues() -> void:
 	var can_scroll_down: bool = scrollbar.value + scrollbar.page < scrollbar.max_value - 1.0
 	scroll_top_fade.visible = can_scroll_up
 	scroll_bottom_fade.visible = can_scroll_down
-	scroll_hint.visible = can_scroll_up or can_scroll_down
 
 
 func _fill(list: VBoxContainer, pacts: Array[PactConfig], owned: bool) -> void:

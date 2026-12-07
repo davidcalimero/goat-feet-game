@@ -189,19 +189,6 @@ texture = SubResource("scroll_fade_texture")
 expand_mode = 1
 flip_v = true
 
-[node name="ScrollHint" type="Label" parent="PactsPage"]
-visible = false
-layout_mode = 0
-offset_left = 38.0
-offset_top = 468.0
-offset_right = 352.0
-offset_bottom = 492.0
-mouse_filter = 2
-text = "Swipe or scroll for more"
-label_settings = SubResource("hint")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="OffersSlide" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_offers_slide")
 
