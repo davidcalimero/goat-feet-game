@@ -9,7 +9,7 @@ signal changed
 ## Every pact that can be offered. Add or tweak .tres files in data/pacts/.
 @export var pool: Array[PactConfig] = []
 @export_range(1, 6) var offer_count: int = 3
-@export_range(1, 4) var max_active: int = 2
+@export_range(1, 5) var max_active: int = 2
 
 var owned: Array[PactConfig] = []
 var active: Array[PactConfig] = []

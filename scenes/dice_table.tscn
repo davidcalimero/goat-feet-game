@@ -50,6 +50,23 @@
 [ext_resource type="Resource" path="res://data/pacts/widows_veil.tres" id="pact_widows_veil"]
 [ext_resource type="Resource" path="res://data/pacts/witchs_tithe.tres" id="pact_witchs_tithe"]
 [ext_resource type="Texture2D" uid="uid://culuu7kqhb8sb" path="res://assets/lady_eyes_glow.png" id="lady_eyes_glow"]
+[ext_resource type="AudioStream" uid="uid://1prkb5sjw0bu" path="res://assets/audio/ambience/candle_loop.wav" id="candle_loop"]
+[ext_resource type="AudioStream" uid="uid://p8cuy7k65d8y" path="res://assets/audio/ambience/whisper_1.wav" id="whisper_1"]
+[ext_resource type="AudioStream" uid="uid://c74k7f8yhsbbf" path="res://assets/audio/ambience/whisper_2.wav" id="whisper_2"]
+[ext_resource type="AudioStream" uid="uid://ctksnwvwpcrds" path="res://assets/audio/ambience/whisper_3.wav" id="whisper_3"]
+[ext_resource type="AudioStream" uid="uid://c4iutmdjno8pd" path="res://assets/audio/ambience/whisper_4.wav" id="whisper_4"]
+[ext_resource type="AudioStream" uid="uid://boad2vpwa5gfw" path="res://assets/audio/ambience/whisper_5.wav" id="whisper_5"]
+[ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
+
+[sub_resource type="AudioStreamRandomizer" id="whispers"]
+random_pitch = 1.0
+random_volume_offset_db = 4.0
+streams_count = 5
+stream_0/stream = ExtResource("whisper_1")
+stream_1/stream = ExtResource("whisper_2")
+stream_2/stream = ExtResource("whisper_3")
+stream_3/stream = ExtResource("whisper_4")
+stream_4/stream = ExtResource("whisper_5")
 
 [sub_resource type="CanvasItemMaterial" id="eyes_glow_material"]
 blend_mode = 1
@@ -1392,6 +1409,20 @@ volume_db = -6.0
 stream = ExtResource("21")
 volume_db = -6.0
 autoplay = true
+
+[node name="CandleAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("candle_loop")
+volume_db = -11.0
+autoplay = true
+
+[node name="Whispers" type="AudioStreamPlayer" parent="."]
+stream = SubResource("whispers")
+volume_db = -12.0
+script = ExtResource("random_interval_sound")
+min_interval = 45.0
+max_interval = 100.0
+min_pitch = 0.9
+max_pitch = 1.02
 
 [node name="LossAnimation" type="AnimationPlayer" parent="." unique_id=695363036]
 libraries/ = SubResource("loss_library")

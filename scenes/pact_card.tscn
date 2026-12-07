@@ -46,6 +46,7 @@ font_color = Color(0.22, 0.06, 0.03, 1)
 
 [node name="PactCard" type="Button"]
 custom_minimum_size = Vector2(0, 92)
+mouse_filter = 1
 theme_override_styles/focus = SubResource("focus")
 theme_override_styles/normal = SubResource("normal")
 theme_override_styles/hover = SubResource("hover")

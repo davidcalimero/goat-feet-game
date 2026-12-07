@@ -8,6 +8,8 @@ const SYMBOLS: PackedStringArray = ["sun", "moon", "chalice", "dagger", "tree_wi
 const ICON_PATH: String = "res://assets/symbols/%s.png"
 const ICON_SIZE: int = 24
 
+enum Effect { NONE = 0, BLESSING = 1, CURSE = 2 }
+
 @export var title: String = "Nameless Pact"
 @export_multiline var lore: String = ""
 
@@ -70,6 +72,38 @@ func lives_bonus(results: PackedStringArray) -> int:
 
 func dooms(results: PackedStringArray) -> bool:
 	return not doom_sequence.is_empty() and _contains(results, doom_sequence)
+
+
+func roll_effects(results: PackedStringArray, phase_symbol: String, phase_cleared: bool) -> int:
+	var effects: int = _effect(per_roll)
+	if not results.has(phase_symbol):
+		effects |= _effect(empty_roll)
+	else:
+		effects |= _effect(multiplier_bonus)
+	if symbol != "none" and results.has(symbol):
+		effects |= _effect(symbol_value)
+	if not sequence.is_empty() and _contains(results, sequence):
+		effects |= _effect(sequence_value) | _effect(sequence_lives)
+	if life_symbol != "none" and results.has(life_symbol):
+		effects |= _effect(life_symbol_value)
+	if dooms(results):
+		effects |= Effect.CURSE
+	if phase_cleared:
+		effects |= _effect(phase_clear_lives)
+	return effects
+
+
+func phase_effects() -> int:
+	var effects: int = _effect(extra_dice) | _effect(extra_rolls)
+	return effects | _effect(-required_change) | _effect(-upkeep_lives)
+
+
+static func _effect(amount: float) -> int:
+	if amount > 0.0:
+		return Effect.BLESSING
+	if amount < 0.0:
+		return Effect.CURSE
+	return Effect.NONE
 
 
 func blessings() -> PackedStringArray:

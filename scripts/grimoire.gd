@@ -16,6 +16,10 @@ extends Control
 @onready var pacts_hint: Label = $PactsPage/Hint
 @onready var pacts_list: VBoxContainer = $PactsPage/Scroll/Owned
 @onready var pacts_slide: AnimationPlayer = $PactsSlide
+@onready var pacts_scroll: ScrollContainer = $PactsPage/Scroll
+@onready var scroll_top_fade: TextureRect = $PactsPage/ScrollTopFade
+@onready var scroll_bottom_fade: TextureRect = $PactsPage/ScrollBottomFade
+@onready var scroll_hint: Label = $PactsPage/ScrollHint
 
 var pact_book: PactBook
 var _game_flow: GameFlow
@@ -24,6 +28,9 @@ var _offers_open: bool = false
 
 
 func _ready() -> void:
+	var scrollbar: VScrollBar = pacts_scroll.get_v_scroll_bar()
+	scrollbar.value_changed.connect(_on_scroll_value_changed)
+	scrollbar.changed.connect(_update_scroll_cues)
 	_bind.call_deferred()
 
 
@@ -88,6 +95,20 @@ func _refresh() -> void:
 	else:
 		pacts_hint.text = "Active %d/%d - tap a pact to switch" % [pact_book.active.size(), pact_book.max_active]
 	_update_offers()
+	_update_scroll_cues.call_deferred()
+
+
+func _on_scroll_value_changed(_value: float) -> void:
+	_update_scroll_cues()
+
+
+func _update_scroll_cues() -> void:
+	var scrollbar: VScrollBar = pacts_scroll.get_v_scroll_bar()
+	var can_scroll_up: bool = scrollbar.value > scrollbar.min_value + 1.0
+	var can_scroll_down: bool = scrollbar.value + scrollbar.page < scrollbar.max_value - 1.0
+	scroll_top_fade.visible = can_scroll_up
+	scroll_bottom_fade.visible = can_scroll_down
+	scroll_hint.visible = can_scroll_up or can_scroll_down
 
 
 func _fill(list: VBoxContainer, pacts: Array[PactConfig], owned: bool) -> void:

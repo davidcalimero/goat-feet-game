@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://cayh1l8xu8426" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
 [ext_resource type="AudioStream" uid="uid://c034cor1ggmnc" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
 [ext_resource type="Theme" path="res://assets/UI/button_theme.tres" id="30_button_theme"]
+[ext_resource type="PackedScene" path="res://scenes/active_pacts.tscn" id="31_active_pacts"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
 font = ExtResource("10_5wda3")
@@ -763,6 +764,9 @@ text = "[img=34x34]res://assets/UI/heart.png[/img] [img=34x34]res://assets/UI/he
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="ActivePacts" parent="." instance=ExtResource("31_active_pacts")]
+layout_mode = 1
 
 [node name="RollButton" type="Button" parent="." unique_id=824967392]
 layout_mode = 0

@@ -53,6 +53,8 @@ func _ready():
 	game_flow.collection_rolled.connect(_on_collection_rolled)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
+	var pact_blockers: Array[Control] = [restart_panel, message_end_panel]
+	$ActivePacts.bind_flow(game_flow, $Grimoire, pact_blockers)
 
 func _restarting():
 	restart_panel.visible = false

@@ -16,6 +16,8 @@ The third-party sound effects listed below are released under [CC0 1.0 Universal
 - **Collection drum (`collection_ritual_drum.wav`):** [Frame drum_oneshot_RAW_14.wav](https://freesound.org/people/cabled_mess/sounds/345634/) by cabled_mess. Preview excerpted, filtered and leveled.
 - **Heartbeat (`heartbeat.wav`):** [Heartbeat sounds (`heartbeat_fast_0.wav`)](https://opengameart.org/content/heartbeat-sounds) by bart. Converted to 16-bit PCM WAV.
 - **Dice burn (`dice_burn.wav`):** [Fire.wav](https://freesound.org/people/danielpodlovics/sounds/530355/) by danielpodlovics. Preview converted to 16-bit PCM WAV and leveled.
+- **Candle ambience (`candle_loop.wav`):** [Fireplace Sound loop](https://opengameart.org/content/fireplace-sound-loop) by PagDev. Filtered, softened, leveled and crossfaded into a seamless loop.
+- **Whispers (`whisper_1.wav` to `whisper_5.wav`):** [Creepy incoherent chanting](https://opengameart.org/content/creepy-incoherent-chanting) by OwlishMedia. Clips turned into whispers by randomizing their phase, then filtered, panned, given a distant echo and leveled.
 
 ## Font credits
 

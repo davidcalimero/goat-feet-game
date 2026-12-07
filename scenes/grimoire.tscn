@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://scripts/grimoire.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/pact_card.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="3"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="4"]
+
+[sub_resource type="Theme" id="pixel_theme"]
+default_font = ExtResource("4")
 
 [sub_resource type="LabelSettings" id="title"]
 font_size = 26
@@ -11,6 +15,16 @@ font_color = Color(0.38, 0.03, 0.02, 1)
 [sub_resource type="LabelSettings" id="hint"]
 font_size = 15
 font_color = Color(0.22, 0.09, 0.05, 1)
+
+[sub_resource type="Gradient" id="scroll_fade"]
+colors = PackedColorArray(0.48, 0.36, 0.23, 0.9, 0.48, 0.36, 0.23, 0)
+
+[sub_resource type="GradientTexture2D" id="scroll_fade_texture"]
+gradient = SubResource("scroll_fade")
+width = 2
+height = 32
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
 
 [sub_resource type="Animation" id="Animation_offers_reset"]
 length = 0.001
@@ -65,6 +79,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = SubResource("pixel_theme")
 script = ExtResource("1")
 card_scene = ExtResource("2")
 
@@ -141,13 +156,51 @@ layout_mode = 0
 offset_left = 38.0
 offset_top = 112.0
 offset_right = 352.0
-offset_bottom = 480.0
+offset_bottom = 464.0
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+scroll_deadzone = 12
 
 [node name="Owned" type="VBoxContainer" parent="PactsPage/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
+
+[node name="ScrollTopFade" type="TextureRect" parent="PactsPage"]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 112.0
+offset_right = 352.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = SubResource("scroll_fade_texture")
+expand_mode = 1
+
+[node name="ScrollBottomFade" type="TextureRect" parent="PactsPage"]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 440.0
+offset_right = 352.0
+offset_bottom = 464.0
+mouse_filter = 2
+texture = SubResource("scroll_fade_texture")
+expand_mode = 1
+flip_v = true
+
+[node name="ScrollHint" type="Label" parent="PactsPage"]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 468.0
+offset_right = 352.0
+offset_bottom = 492.0
+mouse_filter = 2
+text = "Swipe or scroll for more"
+label_settings = SubResource("hint")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="OffersSlide" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_offers_slide")

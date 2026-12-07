@@ -19,6 +19,7 @@ signal game_won
 signal game_lost(phase_index: int)
 signal life_lost(die_index: int, lives_remaining: int)
 signal collection_rolled(die_index: int)
+signal pact_triggered(pact: PactConfig, effects: int)
 
 @export var dice_table: DiceTable
 @export var pact_book: PactBook
@@ -133,6 +134,9 @@ func _apply_pacts() -> void:
 	dice_table.dice_count = _base_dice_count + _pact_total(&"extra_dice")
 	_sync_upkeep_lives()
 	progress_changed.emit(collected, required_count, rolls_left)
+	if pact_book:
+		for pact: PactConfig in pact_book.active:
+			_report_pact(pact, pact.phase_effects())
 
 
 ## Active pacts hold upkeep_lives; switching them off gives those lives back.
@@ -198,6 +202,10 @@ func _score_roll(results: PackedStringArray) -> void:
 	collected = maxi(0, collected + floori(phase_symbol_count * collected_multiplier) + collected_bonus)
 	if lives > 0 and collected >= required_count:
 		lives = maxi(1, lives + _pact_total(&"phase_clear_lives"))
+	if pact_book:
+		var phase_cleared: bool = lives > 0 and collected >= required_count
+		for pact: PactConfig in pact_book.active:
+			_report_pact(pact, pact.roll_effects(results, phase.symbol, phase_cleared))
 	progress_changed.emit(collected, required_count, rolls_left)
 	if lives <= 0:
 		_lose()
@@ -212,6 +220,11 @@ func _score_roll(results: PackedStringArray) -> void:
 		_lose()
 	else:
 		_set_state(State.AWAITING_ROLL)
+
+
+func _report_pact(pact: PactConfig, effects: int) -> void:
+	if effects != PactConfig.Effect.NONE:
+		pact_triggered.emit(pact, effects)
 
 
 func _lose() -> void:
