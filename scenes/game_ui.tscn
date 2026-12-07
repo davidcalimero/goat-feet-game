@@ -518,21 +518,6 @@ text = "PHASE
 label_settings = SubResource("LabelSettings_o3bws")
 horizontal_alignment = 2
 
-[node name="Collected" type="Label" parent="Stats" unique_id=2004486459]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = 880.0
-offset_top = 237.59071
-offset_right = 1143.0
-offset_bottom = 354.5907
-grow_horizontal = 0
-pivot_offset = Vector2(225, 58)
-text = "5"
-label_settings = SubResource("LabelSettings_3huio")
-horizontal_alignment = 2
-
 [node name="Total" type="Label" parent="Stats" unique_id=1731614745]
 layout_mode = 1
 anchors_preset = 1
@@ -567,6 +552,21 @@ offset_bottom = 353.59076
 rotation = 2.108736
 scale = Vector2(0.5202466, 0.07999879)
 texture = ExtResource("8_0c6bq")
+
+[node name="Collected" type="Label" parent="Stats" unique_id=2004486459]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 880.0
+offset_top = 237.59071
+offset_right = 1143.0
+offset_bottom = 354.5907
+grow_horizontal = 0
+pivot_offset = Vector2(225, 58)
+text = "5"
+label_settings = SubResource("LabelSettings_3huio")
+horizontal_alignment = 2
 
 [node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
 self_modulate = Color(0, 0, 0, 1)
