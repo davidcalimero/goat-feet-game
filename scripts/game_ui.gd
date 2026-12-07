@@ -14,7 +14,8 @@ const HEART_SIZE: int = 34
 @onready var phases_title = $Phases/Phase
 @onready var phases_image = $Phases/Image
 
-@onready var ui_stats = $Stats
+@onready var grimoire: Grimoire = $Grimoire
+@onready var ui_stats: Control = $Stats
 @onready var ui_phases = $Stats/Phase
 @onready var ui_collected = $Stats/Collected
 @onready var ui_total = $Stats/Total
@@ -42,6 +43,7 @@ const HEART_SIZE: int = 34
 
 var is_new_phase = true
 var _shown_collected: int = 0
+var _show_stats: bool = false
 
 func _ready():
 	restart_button.pressed.connect(_restarting)
@@ -53,8 +55,10 @@ func _ready():
 	game_flow.collection_rolled.connect(_on_collection_rolled)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
+	grimoire.offers_page.visibility_changed.connect(_update_stats_visibility)
+	grimoire.pacts_page.visibility_changed.connect(_update_stats_visibility)
 	var pact_blockers: Array[Control] = [restart_panel, message_end_panel]
-	$ActivePacts.bind_flow(game_flow, $Grimoire, pact_blockers)
+	$ActivePacts.bind_flow(game_flow, grimoire, pact_blockers)
 
 func _restarting():
 	restart_panel.visible = false
@@ -97,8 +101,17 @@ func _on_dice_table_roll_started() -> void:
 	roll_button.visible = false
 	_hide_results()
 	message_end_panel.visible = false
-	ui_stats.visible = true
+	_set_stats_shown(true)
 	ui_lives_container.visible = true
+
+
+func _set_stats_shown(show_stats: bool) -> void:
+	_show_stats = show_stats
+	_update_stats_visibility()
+
+
+func _update_stats_visibility() -> void:
+	ui_stats.visible = _show_stats and not grimoire.has_visible_pages()
 
 
 func _hide_results() -> void:
@@ -123,14 +136,14 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		roll_button.text = "Roll Dice"
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = false
-		ui_stats.visible = false
+		_set_stats_shown(false)
 		ui_lives_container.visible = false
 	elif state == GameFlow.State.LOST:
 		message_animation.stop()
 		displayResults.hide()
 		message_end_panel.visible = true
 		if not life_loss_animation.is_playing():
-			ui_stats.hide()
+			_set_stats_shown(false)
 			ui_lives_container.hide()
 		if game_flow.lives <= 0:
 			message_end_text.text = "The rope tightens...\nYou remain here with me."
@@ -193,7 +206,7 @@ func _on_life_lost(_die_index: int, lives_remaining: int) -> void:
 
 func _on_life_loss_animation_finished(_animation: StringName) -> void:
 	if game_flow.state == GameFlow.State.LOST:
-		ui_stats.hide()
+		_set_stats_shown(false)
 		ui_lives_container.hide()
 
 

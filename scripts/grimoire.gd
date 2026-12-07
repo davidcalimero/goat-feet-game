@@ -33,6 +33,10 @@ func _ready() -> void:
 	_bind.call_deferred()
 
 
+func has_visible_pages() -> bool:
+	return offers_page.is_visible_in_tree() or pacts_page.is_visible_in_tree()
+
+
 func _bind() -> void:
 	_game_flow = game_ui.get("game_flow")
 	pact_book = _game_flow.pact_book

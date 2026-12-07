@@ -18,7 +18,7 @@
 [ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
-[ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://cqbrq3veyq2q7" path="res://assets/contract/contract.png" id="22"]
 [ext_resource type="Texture2D" uid="uid://di3m7icyqijs0" path="res://assets/contract/blood_signature.png" id="23"]
 [ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
@@ -777,7 +777,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(405, 760)]
+"values": [Vector2(340, 760)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -801,7 +801,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 86)]
+"values": [Vector2(0, 110)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -876,7 +876,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.6, 2),
 "transitions": PackedFloat32Array(1, 0.35, 1),
 "update": 0,
-"values": [Vector2(405, 760), Vector2(405, 760), Vector2(405, 105)]
+"values": [Vector2(340, 760), Vector2(340, 760), Vector2(340, 20)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -900,7 +900,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 86)]
+"values": [Vector2(0, 110)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -977,7 +977,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2(405, 105), Vector2(405, 760)]
+"values": [Vector2(340, 20), Vector2(340, 760)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -1001,7 +1001,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 1.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Vector2(250, 86), Vector2(0, 86)]
+"values": [Vector2(320, 110), Vector2(0, 110)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -1078,7 +1078,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.1, 1.4),
 "transitions": PackedFloat32Array(0.8, 1),
 "update": 0,
-"values": [Vector2(0, 86), Vector2(250, 86)]
+"values": [Vector2(0, 110), Vector2(320, 110)]
 }
 tracks/3/type = "audio"
 tracks/3/imported = false
@@ -1466,12 +1466,12 @@ color = Color(0.02, 0.005, 0.01, 0)
 
 [node name="Paper" type="Control" parent="WinContract/Screen" unique_id=603083782]
 anchors_preset = 0
-offset_left = 405.0
+offset_left = 340.0
 offset_top = 760.0
-offset_right = 875.0
-offset_bottom = 1293.0
+offset_right = 940.0
+offset_bottom = 1440.0
 rotation = 0.08
-pivot_offset = Vector2(235, 266)
+pivot_offset = Vector2(300, 340)
 mouse_filter = 2
 
 [node name="Parchment" type="TextureRect" parent="WinContract/Screen/Paper" unique_id=1019453167]
@@ -1483,14 +1483,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("22")
-expand_mode = 1
+stretch_mode = 2
 
 [node name="Title" type="Label" parent="WinContract/Screen/Paper" unique_id=461601948]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 420.0
-offset_bottom = 120.0
+offset_left = 115.0
+offset_top = 110.0
+offset_right = 485.0
+offset_bottom = 180.0
 text = "Covenant of the Cloven Hoof"
 label_settings = SubResource("contract_title")
 horizontal_alignment = 1
@@ -1500,10 +1500,10 @@ uppercase = true
 
 [node name="Body" type="Label" parent="WinContract/Screen/Paper" unique_id=570536980]
 layout_mode = 0
-offset_left = 60.0
-offset_top = 130.0
-offset_right = 410.0
-offset_bottom = 370.0
+offset_left = 125.0
+offset_top = 190.0
+offset_right = 475.0
+offset_bottom = 430.0
 text = "I, who cast the bones before Her and was found worthy, surrender my name, my blood and my shadow to the Lady of the Goat's Feet.
 
 I shall walk where Her hooves have walked, kneel where She kneels, and never again cross myself before the altars of men.
@@ -1516,10 +1516,10 @@ autowrap_mode = 3
 [node name="SignHint" type="Label" parent="WinContract/Screen/Paper" unique_id=359606494]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 117.0
-offset_top = 465.0
-offset_right = 353.0
-offset_bottom = 488.0
+offset_left = 182.0
+offset_top = 619.0
+offset_right = 418.0
+offset_bottom = 642.0
 text = "~ sign here in blood ~"
 label_settings = SubResource("contract_hint")
 horizontal_alignment = 1
@@ -1527,26 +1527,26 @@ horizontal_alignment = 1
 [node name="SignatureClip" type="Control" parent="WinContract/Screen/Paper" unique_id=578181418]
 clip_contents = true
 anchors_preset = 0
-offset_left = 110.0
-offset_top = 380.0
-offset_right = 110.0
-offset_bottom = 466.0
+offset_left = 145.0
+offset_top = 509.0
+offset_right = 145.0
+offset_bottom = 619.0
 mouse_filter = 2
 
 [node name="Signature" type="TextureRect" parent="WinContract/Screen/Paper/SignatureClip" unique_id=620031688]
 layout_mode = 0
-offset_right = 250.0
-offset_bottom = 86.0
+offset_right = 320.0
+offset_bottom = 110.0
 mouse_filter = 2
 texture = ExtResource("23")
-expand_mode = 1
+stretch_mode = 2
 
 [node name="SignButton" type="Button" parent="WinContract/Screen/Paper" unique_id=2079983322]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 375.0
-offset_right = 370.0
-offset_bottom = 490.0
+offset_left = 135.0
+offset_top = 504.0
+offset_right = 475.0
+offset_bottom = 644.0
 tooltip_text = "Sign the covenant"
 mouse_default_cursor_shape = 2
 disabled = true

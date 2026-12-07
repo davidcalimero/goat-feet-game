@@ -436,6 +436,7 @@ scale = Vector2(0.6441468, 0.48646343)
 texture = ExtResource("11_348yl")
 
 [node name="Image" type="TextureRect" parent="Phases" unique_id=1431487748]
+z_index = 2
 layout_mode = 0
 offset_left = 42.0
 offset_top = -8.0
@@ -445,6 +446,7 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="Phase" type="Label" parent="Phases" unique_id=989531921]
+z_index = 2
 layout_mode = 0
 offset_right = 408.0
 offset_bottom = 176.0
@@ -698,6 +700,7 @@ text = "Roll Dice"
 
 [node name="Restart" type="Panel" parent="." unique_id=1048847510]
 visible = false
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -754,6 +757,7 @@ volume_db = -12.0
 stream = ExtResource("17_collection")
 
 [node name="ToEnter" type="Panel" parent="." unique_id=1218145725]
+z_index = 3
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -763,6 +767,32 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_2rmtt")
 script = ExtResource("20_0dnje")
+
+[node name="Contract" type="TextureRect" parent="ToEnter" unique_id=919423011]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -340.0
+offset_right = 300.0
+offset_bottom = 340.0
+mouse_filter = 2
+texture = ExtResource("21_lab56")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="ToEnter/Contract" unique_id=814912612]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 139.0
+offset_right = 469.0
+offset_bottom = 387.0
+text = "To enter the cult
+Five stages you must complete
+either way
+with your soul you shall pay"
+label_settings = SubResource("LabelSettings_ncggm")
 
 [node name="AcceptContract" type="Button" parent="ToEnter" unique_id=1093715751]
 layout_mode = 1
@@ -776,25 +806,3 @@ offset_bottom = 675.0
 grow_horizontal = 2
 theme = ExtResource("30_button_theme")
 text = "Sign"
-
-[node name="Contract" type="TextureRect" parent="ToEnter" unique_id=919423011]
-layout_mode = 0
-offset_left = 422.0
-offset_top = 73.0
-offset_right = 855.0
-offset_bottom = 573.93335
-texture = ExtResource("21_lab56")
-expand_mode = 5
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="ToEnter/Contract" unique_id=814912612]
-layout_mode = 0
-offset_left = 51.0
-offset_top = 86.0
-offset_right = 388.0
-offset_bottom = 334.0
-text = "To enter the cult
-Five stages you must complete
-either way
-with your soul you shall pay"
-label_settings = SubResource("LabelSettings_ncggm")
