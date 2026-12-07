@@ -18,8 +18,9 @@
 [ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
+[ext_resource type="Texture2D" path="res://assets/table/candle_1.png" id="wax_tall"]
+[ext_resource type="Texture2D" path="res://assets/table/candle_2.png" id="wax_wide"]
 [ext_resource type="Texture2D" path="res://assets/table/book_stack.png" id="book_stack"]
-[ext_resource type="Texture2D" path="res://assets/table/ritual_book.png" id="ritual_book"]
 [ext_resource type="Texture2D" path="res://assets/table/goat_skull.png" id="goat_skull"]
 [ext_resource type="Texture2D" path="res://assets/table/small_skull.png" id="small_skull"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
@@ -1153,34 +1154,28 @@ position = Vector3(6.95, 0, 1.57)
 scale = Vector3(0.84, 0.84, 0.84)
 mood_strength = 0.8
 
+[node name="Wax" parent="Table/Decor/SmallCandle" index="0"]
+position = Vector3(0, 0.44, 0)
+texture = ExtResource("wax_tall")
+
+[node name="Flame" parent="Table/Decor/SmallCandle" index="1"]
+position = Vector3(-0.01, 0.76, 0.01)
+
 [node name="AnimationPlayer" parent="Table/Decor/SmallCandle" index="3"]
 speed_scale = 0.87
+
+[node name="Wax" parent="Table/Decor/RightCandle" index="0"]
+position = Vector3(0, 0.42, 0)
+texture = ExtResource("wax_wide")
+
+[node name="Flame" parent="Table/Decor/RightCandle" index="1"]
+position = Vector3(-0.11, 0.82, 0.01)
 
 [node name="AnimationPlayer" parent="Table/Decor/RightCandle" index="3"]
 speed_scale = 1.13
 
 [node name="AnimationPlayer" parent="Table/Decor/RimCandle" index="3"]
 speed_scale = 0.94
-
-[node name="BookStack" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(-7.2, 0.296, -1.7)
-rotation = Vector3(-0.872665, 0, 0)
-cast_shadow = 2
-pixel_size = 0.0243
-shaded = true
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("book_stack")
-
-[node name="RitualBook" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(7.15, 0.234, -1.52)
-rotation = Vector3(-0.872665, 0, 0)
-cast_shadow = 2
-pixel_size = 0.0243
-shaded = true
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("ritual_book")
 
 [node name="GoatSkull" type="Sprite3D" parent="Table/Decor"]
 position = Vector3(7.2, 0.521, 0.42)
@@ -1192,10 +1187,21 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("goat_skull")
 
+[node name="BookStack" type="Sprite3D" parent="Table/Decor"]
+position = Vector3(7.15, 0.296, -1.52)
+rotation = Vector3(-0.872665, 0, 0)
+cast_shadow = 2
+pixel_size = 0.0243
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("book_stack")
+
 [node name="SmallSkull" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(-7.35, 0.346, 0.8)
+position = Vector3(-7.2, 0.346, -1.7)
 rotation = Vector3(-0.715585, 0, 0)
 cast_shadow = 2
+flip_h = true
 pixel_size = 0.0257
 shaded = true
 alpha_cut = 1

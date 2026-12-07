@@ -455,12 +455,14 @@ offset_right = 626.0
 offset_bottom = 167.0
 
 [node name="Stats" type="Panel" parent="." unique_id=206670526]
+mouse_filter = 2
 visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="TextureRect" type="TextureRect" parent="Stats" unique_id=1444700577]
+mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 753.0
@@ -472,6 +474,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect" unique_id=1967257651]
+mouse_filter = 2
 self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
 layout_mode = 0
 offset_left = -24.537842
@@ -483,6 +486,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect/TextureRect" unique_id=1052980648]
+mouse_filter = 2
 self_modulate = Color(0, 0, 0, 0.78431374)
 layout_mode = 0
 offset_left = -21.799591
@@ -494,6 +498,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="PhaseImage" type="TextureRect" parent="Stats" unique_id=717176910]
+mouse_filter = 2
 layout_mode = 0
 offset_left = 998.0
 offset_top = 16.0
@@ -533,6 +538,7 @@ label_settings = SubResource("LabelSettings_s2npe")
 horizontal_alignment = 2
 
 [node name="Barra2" type="TextureRect" parent="Stats" unique_id=1359113114]
+mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 1237.9999
@@ -544,6 +550,7 @@ scale = Vector2(0.5335206, 0.100496836)
 texture = ExtResource("8_0c6bq")
 
 [node name="Barra" type="TextureRect" parent="Stats" unique_id=43014703]
+mouse_filter = 2
 layout_mode = 0
 offset_left = 1236.0
 offset_top = 241.59074
@@ -569,6 +576,7 @@ label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 
 [node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
+mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 1563.0
@@ -580,6 +588,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3" unique_id=308673439]
+mouse_filter = 2
 self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
 layout_mode = 0
 offset_left = -24.537842
@@ -591,6 +600,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3/TextureRect" unique_id=698725686]
+mouse_filter = 2
 self_modulate = Color(0, 0, 0, 0.78431374)
 layout_mode = 0
 offset_left = -21.799591
@@ -602,6 +612,7 @@ scale = Vector2(0.9898824, 1.5220588)
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect2" type="TextureRect" parent="Stats" unique_id=2134586550]
+mouse_filter = 2
 layout_mode = 0
 offset_left = 1125.0002
 offset_top = 503.00006
