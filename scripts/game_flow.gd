@@ -8,12 +8,13 @@ extends Node
 ## Active pacts change the phase until its first roll, and are applied to rolls and scoring.
 ## Lives: every life_loss_symbol that lands costs a life; the run is lost at 0 lives.
 
-enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, BEGIN_NEW_PHASE, WON, LOST }
+enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, WON, LOST }
 enum RomNumber { I, II, III, IV, V, VI}
 
 signal state_changed(state: State)
 signal phase_started(phase_index: int, phase: PhaseConfig)
 signal progress_changed(collected: int, required: int, rolls_left: int)
+signal roll_resolved(results: PackedStringArray)
 signal phase_completed(phase_index: int)
 signal game_won
 signal game_lost(phase_index: int)
@@ -166,6 +167,7 @@ func _on_roll_finished(results: PackedStringArray) -> void:
 		_lose()
 	else:
 		_score_roll(results)
+	roll_resolved.emit(results)
 
 
 func _apply_die_result(die_index: int, symbol: String) -> void:

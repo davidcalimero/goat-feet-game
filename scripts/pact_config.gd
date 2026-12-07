@@ -4,7 +4,6 @@ extends Resource
 ## A passive pact with the Lady. Positive numbers help the player, except required_change,
 ## where a negative number helps. Give every pact at least one blessing and one curse.
 
-const SYMBOLS: PackedStringArray = ["sun", "moon", "chalice", "dagger", "tree_with_rope", "eye"]
 const ICON_PATH: String = "res://assets/symbols/%s.png"
 const ICON_SIZE: int = 24
 

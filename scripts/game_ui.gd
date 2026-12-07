@@ -5,10 +5,9 @@ const EMPTY_HEART_TEXTURE: Texture2D = preload("res://assets/UI/heart_empty.png"
 const HEART_SIZE: int = 34
 
 @onready var roll_button = $RollButton
-@onready var dialogue_label: Label = $DialogueBox/Label
 
 @onready var displayResults = $DisplayResults
-@onready var displayMessage = $DisplayResults/Message
+@onready var displayMessage: Label = $DisplayResults/Message
 @onready var message_animation: AnimationPlayer = $MessageAnimation
 
 @onready var phases_panel = $Phases
@@ -32,7 +31,7 @@ const HEART_SIZE: int = 34
 @onready var collection_audio: AudioStreamPlayer = $CollectionSound
 
 @onready var message_end_panel = $MessageEnd
-@onready var message_end_text = $MessageEnd/message
+@onready var message_end_text: Label = $MessageEnd/Message
 
 @onready var restart_panel = $Restart
 @onready var restart_button = $Restart/Button
@@ -49,6 +48,7 @@ func _ready():
 	roll_button.pressed.connect(_button_pressed)
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
+	game_flow.roll_resolved.connect(_on_roll_resolved)
 	game_flow.life_lost.connect(_on_life_lost)
 	game_flow.collection_rolled.connect(_on_collection_rolled)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
@@ -69,7 +69,27 @@ func _button_pressed():
 		game_flow.roll()
 
 
-func _on_dice_table_roll_finished(_results: PackedStringArray) -> void:
+func _on_roll_resolved(results: PackedStringArray) -> void:
+	for die_index: int in results.size():
+		if results[die_index] == game_flow.life_loss_symbol:
+			game_flow.dice_table.dice[die_index].flash_life_loss()
+
+	if game_flow.state == GameFlow.State.LOST:
+		return
+
+	var phase: PhaseConfig = game_flow.current_phase()
+	if game_flow.collected >= game_flow.required_count:
+		displayMessage.text = "You collected all for this phase!!"
+		displayMessage.label_settings.font_color = phase.light_color
+	elif game_flow.life_loss_symbol == "tree_with_rope" and results.has(game_flow.life_loss_symbol):
+		displayMessage.text = "The bones show the tree.\nThe rope bites."
+		displayMessage.label_settings.font_color = Color.SALMON
+	elif game_flow.collected > 0:
+		displayMessage.text = "You need to collect more %ss!" % phase.symbol
+		displayMessage.label_settings.font_color = phase.light_color
+	else:
+		displayMessage.text = "Ohhh!! You've got nothing!!!"
+		displayMessage.label_settings.font_color = Color.SALMON
 	message_animation.play(&"message_in")
 
 
@@ -95,7 +115,6 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 	roll_button.visible = game_flow.can_roll()
 
 	if state == GameFlow.State.END_PHASE:
-		print("Message box, collected and do you want to enter pact shop?")
 		roll_button.visible = true
 		roll_button.text = "Next Phase"
 	elif state == GameFlow.State.AWAITING_ROLL:
@@ -107,15 +126,17 @@ func _on_game_flow_state_changed(state: GameFlow.State) -> void:
 		ui_stats.visible = false
 		ui_lives_container.visible = false
 	elif state == GameFlow.State.LOST:
+		message_animation.stop()
+		displayResults.hide()
 		message_end_panel.visible = true
 		if not life_loss_animation.is_playing():
 			ui_stats.hide()
 			ui_lives_container.hide()
 		if game_flow.lives <= 0:
-			message_end_text.text = "The rope tightens... \nYou remain here with me."
+			message_end_text.text = "The rope tightens...\nYou remain here with me."
 		else:
-			message_end_text.text = "Not enough %s... \nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
-		message_end_text.label_settings.font_color = Color.RED
+			message_end_text.text = "Not enough %s...\nYou remain here with me." % game_flow.current_phase().symbol.capitalize()
+		message_end_text.label_settings.font_color = Color.SALMON
 
 
 func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: int) -> void:
@@ -125,19 +146,9 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	for x : int in range(0, 6) :
 		if meaning_symbols[x] == game_flow.current_phase().symbol:
 			ui_image_phase.texture = image_symbols[x]
-	
-	if collected < required && collected > 0 : displayMessage.text = "You need to collected more %ss!" % [game_flow.current_phase().symbol.capitalize()] 
-	elif collected >= required :displayMessage.text = "You collected all for this phase!!"
-	else :  displayMessage.text = "Ohhh!! You've got nothing!!!" 
-	if collected == 0 : displayMessage.label_settings.font_color = Color.RED 
-	else: displayMessage.label_settings.font_color = game_flow.current_phase().light_color 
-	
-	
-	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
+
 	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
 	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
-	if collected == 0: ui_collected.text ="" 
-	else: ui_collected.text = "%d" % [collected]
 	ui_collected.label_settings.font_color = game_flow.current_phase().light_color
 	if collected > _shown_collected:
 		collected_animation.stop()
@@ -166,9 +177,7 @@ func _on_collection_rolled(die_index: int) -> void:
 		collection_audio.play()
 
 
-func _on_life_lost(die_index: int, lives_remaining: int) -> void:
-	var die: PhysicsDie = game_flow.dice_table.dice[die_index]
-	die.flash_life_loss()
+func _on_life_lost(_die_index: int, lives_remaining: int) -> void:
 	life_loss_animation.stop()
 	life_loss_animation.play(&"life_lost")
 	life_loss_audio.pitch_scale = randf_range(0.78, 0.92)
