@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PactConfig" format=3 uid="uid://bfi5nqyhb72av"]
+
+[ext_resource type="Script" uid="uid://bckulfc3hweja" path="res://scripts/pact_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Dark Communion"
+lore = "Drink from her cup and live a little longer."
+required_change = 1
+life_symbol = "chalice"
+life_symbol_value = 1

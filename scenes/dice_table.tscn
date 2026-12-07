@@ -17,60 +17,45 @@
 [ext_resource type="Texture2D" uid="uid://ch38bkjjxyby6" path="res://assets/table/table.png" id="17"]
 [ext_resource type="ArrayMesh" uid="uid://ci0xl008ppbe7" path="res://assets/table/table.obj" id="19"]
 [ext_resource type="Texture2D" uid="uid://lc5d3nlwhrxo" path="res://assets/table/pentagram.png" id="20"]
-[ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_1.png" id="wax_tall"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_2.png" id="wax_wide"]
-[ext_resource type="Texture2D" path="res://assets/table/book_stack.png" id="book_stack"]
-[ext_resource type="Texture2D" path="res://assets/table/goat_skull.png" id="goat_skull"]
-[ext_resource type="Texture2D" path="res://assets/table/small_skull.png" id="small_skull"]
 [ext_resource type="AudioStream" uid="uid://5p68f161s8lc" path="res://assets/audio/Theme.wav" id="21"]
-[ext_resource type="AudioStream" path="res://assets/audio/lady_giggle.wav" id="lady_giggle"]
 [ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="22"]
 [ext_resource type="Texture2D" uid="uid://di3m7icyqijs0" path="res://assets/contract/blood_signature.png" id="23"]
 [ext_resource type="AudioStream" uid="uid://cff18fcxy64a7" path="res://assets/audio/animations/contract_sign.wav" id="24"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="25"]
 [ext_resource type="AudioStream" uid="uid://dbiun760d08er" path="res://assets/audio/animations/loss_shriek.wav" id="26"]
-[ext_resource type="AudioStream" path="res://assets/audio/animations/dice_burn.wav" id="dice_burn"]
 [ext_resource type="Script" uid="uid://bcwdopqg5joxx" path="res://scripts/pact_book.gd" id="27"]
 [ext_resource type="Script" uid="uid://bckulfc3hweja" path="res://scripts/pact_config.gd" id="28"]
+[ext_resource type="Texture2D" uid="uid://bsbyl85b4qoox" path="res://assets/table/book_stack.png" id="book_stack"]
+[ext_resource type="AudioStream" uid="uid://1prkb5sjw0bu" path="res://assets/audio/ambience/candle_loop.wav" id="candle_loop"]
+[ext_resource type="AudioStream" uid="uid://mmbw0nd8psra" path="res://assets/audio/animations/dice_burn.wav" id="dice_burn"]
+[ext_resource type="Texture2D" uid="uid://dnadho6c27l4f" path="res://assets/table/goat_skull.png" id="goat_skull"]
+[ext_resource type="Texture2D" uid="uid://culuu7kqhb8sb" path="res://assets/lady_eyes_glow.png" id="lady_eyes_glow"]
+[ext_resource type="AudioStream" uid="uid://b60arwacmhgtl" path="res://assets/audio/lady_giggle.wav" id="lady_giggle"]
 [ext_resource type="Resource" path="res://data/pacts/blood_moon.tres" id="pact_blood_moon"]
 [ext_resource type="Resource" path="res://data/pacts/chalice_of_ash.tres" id="pact_chalice_of_ash"]
-[ext_resource type="Resource" path="res://data/pacts/communion.tres" id="pact_communion"]
+[ext_resource type="Resource" uid="uid://bfi5nqyhb72av" path="res://data/pacts/dark_communion.tres" id="pact_communion"]
 [ext_resource type="Resource" path="res://data/pacts/dagger_oath.tres" id="pact_dagger_oath"]
-[ext_resource type="Resource" path="res://data/pacts/empty_cradle.tres" id="pact_empty_cradle"]
+[ext_resource type="Resource" path="res://data/pacts/the_empty_cradle.tres" id="pact_empty_cradle"]
 [ext_resource type="Resource" path="res://data/pacts/gallows_tree.tres" id="pact_gallows_tree"]
-[ext_resource type="Resource" path="res://data/pacts/goats_hunger.tres" id="pact_goats_hunger"]
+[ext_resource type="Resource" uid="uid://b63frij6266fs" path="res://data/pacts/goats_hunger.tres" id="pact_goats_hunger"]
 [ext_resource type="Resource" path="res://data/pacts/hanged_mans_wager.tres" id="pact_hanged_mans_wager"]
 [ext_resource type="Resource" path="res://data/pacts/hoofprint_bargain.tres" id="pact_hoofprint_bargain"]
-[ext_resource type="Resource" path="res://data/pacts/ladys_kiss.tres" id="pact_ladys_kiss"]
-[ext_resource type="Resource" path="res://data/pacts/ladys_mercy.tres" id="pact_ladys_mercy"]
-[ext_resource type="Resource" path="res://data/pacts/pale_sun.tres" id="pact_pale_sun"]
+[ext_resource type="Resource" path="res://data/pacts/the_ladys_kiss.tres" id="pact_ladys_kiss"]
+[ext_resource type="Resource" path="res://data/pacts/the_ladys_mercy.tres" id="pact_ladys_mercy"]
+[ext_resource type="Resource" path="res://data/pacts/pale_suns_mercy.tres" id="pact_pale_sun"]
 [ext_resource type="Resource" path="res://data/pacts/rotten_bough.tres" id="pact_rotten_bough"]
 [ext_resource type="Resource" path="res://data/pacts/third_eye.tres" id="pact_third_eye"]
 [ext_resource type="Resource" path="res://data/pacts/vigil_of_suns.tres" id="pact_vigil_of_suns"]
 [ext_resource type="Resource" path="res://data/pacts/widows_veil.tres" id="pact_widows_veil"]
 [ext_resource type="Resource" path="res://data/pacts/witchs_tithe.tres" id="pact_witchs_tithe"]
-[ext_resource type="Texture2D" uid="uid://culuu7kqhb8sb" path="res://assets/lady_eyes_glow.png" id="lady_eyes_glow"]
-[ext_resource type="AudioStream" uid="uid://1prkb5sjw0bu" path="res://assets/audio/ambience/candle_loop.wav" id="candle_loop"]
+[ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
+[ext_resource type="Texture2D" uid="uid://c4qiogvgnrjux" path="res://assets/table/small_skull.png" id="small_skull"]
+[ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
 [ext_resource type="AudioStream" uid="uid://p8cuy7k65d8y" path="res://assets/audio/ambience/whisper_1.wav" id="whisper_1"]
 [ext_resource type="AudioStream" uid="uid://c74k7f8yhsbbf" path="res://assets/audio/ambience/whisper_2.wav" id="whisper_2"]
 [ext_resource type="AudioStream" uid="uid://ctksnwvwpcrds" path="res://assets/audio/ambience/whisper_3.wav" id="whisper_3"]
 [ext_resource type="AudioStream" uid="uid://c4iutmdjno8pd" path="res://assets/audio/ambience/whisper_4.wav" id="whisper_4"]
 [ext_resource type="AudioStream" uid="uid://boad2vpwa5gfw" path="res://assets/audio/ambience/whisper_5.wav" id="whisper_5"]
-[ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
-
-[sub_resource type="AudioStreamRandomizer" id="whispers"]
-random_pitch = 1.0
-random_volume_offset_db = 4.0
-streams_count = 5
-stream_0/stream = ExtResource("whisper_1")
-stream_1/stream = ExtResource("whisper_2")
-stream_2/stream = ExtResource("whisper_3")
-stream_3/stream = ExtResource("whisper_4")
-stream_4/stream = ExtResource("whisper_5")
-
-[sub_resource type="CanvasItemMaterial" id="eyes_glow_material"]
-blend_mode = 1
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 3
@@ -79,6 +64,9 @@ ambient_light_source = 2
 ambient_light_color = Color(0.82, 0.78, 0.73, 1)
 ambient_light_energy = 0.32
 reflected_light_source = 2
+
+[sub_resource type="CanvasItemMaterial" id="eyes_glow_material"]
+blend_mode = 1
 
 [sub_resource type="PhysicsMaterial" id="table_physics"]
 friction = 1.5
@@ -92,10 +80,10 @@ fractal_octaves = 4
 [sub_resource type="NoiseTexture2D" id="table_grain_normal"]
 width = 1024
 height = 128
+noise = SubResource("table_grain_noise")
 seamless = true
 as_normal_map = true
 bump_strength = 6.0
-noise = SubResource("table_grain_noise")
 
 [sub_resource type="StandardMaterial3D" id="table_material"]
 albedo_color = Color(1.3, 1.6, 1.8, 1)
@@ -206,6 +194,22 @@ tracks/2/keys = {
 "values": [0.0]
 }
 
+[sub_resource type="Animation" id="Animation_lady_giggle"]
+resource_name = "giggle"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundLayer/Lady:offset:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -3.0, 0.0, -3.0, 0.0, -2.0, 0.0, 0.0]
+}
+
 [sub_resource type="Animation" id="Animation_lady_react"]
 resource_name = "life_lost"
 length = 0.48
@@ -246,27 +250,21 @@ tracks/2/keys = {
 "values": [0.0, 5.0, -2.0, 0.0]
 }
 
-[sub_resource type="Animation" id="Animation_lady_giggle"]
-resource_name = "giggle"
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BackgroundLayer/Lady:offset:y")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, -3.0, 0.0, -3.0, 0.0, -2.0, 0.0, 0.0]
-}
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lady_react"]
 _data = {
 &"RESET": SubResource("Animation_lady_react_reset"),
 &"giggle": SubResource("Animation_lady_giggle"),
 &"life_lost": SubResource("Animation_lady_react")
 }
+
+[sub_resource type="AudioStreamRandomizer" id="whispers"]
+random_volume_offset_db = 4.0
+streams_count = 5
+stream_0/stream = ExtResource("whisper_1")
+stream_1/stream = ExtResource("whisper_2")
+stream_2/stream = ExtResource("whisper_3")
+stream_3/stream = ExtResource("whisper_4")
+stream_4/stream = ExtResource("whisper_5")
 
 [sub_resource type="Animation" id="loss_reset"]
 length = 0.001
@@ -425,86 +423,6 @@ tracks/12/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="loss_message"]
-resource_name = "loss_message"
-length = 5.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GameUI/RollButton:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 5.1, 5.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("GameUI/MessageEnd:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 2.4, 2.7, 3, 4.8, 5.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("GameUI/MessageEnd:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 5.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("GameUI/RollButton:disabled")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 5.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/4/type = "method"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("GameUI")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(5.1),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_message_new_phase"
-}]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("GameUI")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(2.7),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"show_restart_message"
-}]
 }
 
 [sub_resource type="Animation" id="loss_attack"]
@@ -721,6 +639,86 @@ tracks/16/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="loss_message"]
+resource_name = "loss_message"
+length = 5.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameUI/RollButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.1, 5.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameUI/MessageEnd:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 2.4, 2.7, 3, 4.8, 5.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameUI/MessageEnd:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GameUI/RollButton:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GameUI")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(5.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_message_new_phase"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GameUI")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_restart_message"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="loss_library"]
@@ -1139,7 +1137,7 @@ position = Vector2(640, 145)
 scale = Vector2(1.35, 1.35)
 texture = ExtResource("3")
 
-[node name="EyesGlow" type="Sprite2D" parent="BackgroundLayer/Lady"]
+[node name="EyesGlow" type="Sprite2D" parent="BackgroundLayer/Lady" unique_id=732407517]
 modulate = Color(1, 1, 1, 0)
 material = SubResource("eyes_glow_material")
 texture = ExtResource("lady_eyes_glow")
@@ -1160,58 +1158,30 @@ pixel_size = 0.0185
 shaded = true
 texture = ExtResource("20")
 
-[node name="Decor" type="Node3D" parent="Table"]
+[node name="Decor" type="Node3D" parent="Table" unique_id=1776262857]
 
-[node name="LeftCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
-position = Vector3(-4.65, 0, -3.48)
+[node name="LeftCandle" parent="Table/Decor" unique_id=2006055135 instance=ExtResource("table_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0, -3.48)
 
-[node name="SmallCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
-position = Vector3(-6.93, 0, 1.75)
-scale = Vector3(0.74, 0.74, 0.74)
+[node name="SmallCandle" parent="Table/Decor" unique_id=104878338 instance=ExtResource("table_candle")]
+transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, -6.93, 0, 1.75)
 mood_strength = 0.75
 
-[node name="RightCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
-position = Vector3(4.1, 0, -3.48)
+[node name="RightCandle" parent="Table/Decor" unique_id=1281981939 instance=ExtResource("table_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -3.48)
 
-[node name="RimCandle" parent="Table/Decor" instance=ExtResource("table_candle")]
-position = Vector3(6.95, 0, 1.57)
-scale = Vector3(0.84, 0.84, 0.84)
+[node name="RimCandle" parent="Table/Decor" unique_id=985151192 instance=ExtResource("table_candle")]
+transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 6.95, 0, 1.57)
 mood_strength = 0.8
 
-[node name="Wax" parent="Table/Decor/SmallCandle" index="0"]
-position = Vector3(0, 0.44, 0)
-texture = ExtResource("wax_tall")
-
-[node name="Flame" parent="Table/Decor/SmallCandle" index="1"]
-position = Vector3(-0.01, 0.76, 0.01)
-
-[node name="AnimationPlayer" parent="Table/Decor/SmallCandle" index="3"]
-speed_scale = 0.87
-
-[node name="Wax" parent="Table/Decor/RightCandle" index="0"]
-position = Vector3(0, 0.42, 0)
-texture = ExtResource("wax_wide")
-
-[node name="Flame" parent="Table/Decor/RightCandle" index="1"]
-position = Vector3(-0.11, 0.82, 0.01)
-
-[node name="AnimationPlayer" parent="Table/Decor/RightCandle" index="3"]
-speed_scale = 1.13
-
-[node name="AnimationPlayer" parent="Table/Decor/RimCandle" index="3"]
-speed_scale = 0.94
-
-[node name="GoatSkullContactShadow" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(7.05, 0.003, 0.75)
-rotation = Vector3(-1.570796, 0, 0)
-scale = Vector3(0.93, 0.5, 1)
+[node name="GoatSkullContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=284262688]
+transform = Transform3D(0.93, 0, 0, 0, 1.5695824e-07, 1, 0, -0.5, 3.1391647e-07, 7.05, 0.003, 0.75)
 cast_shadow = 0
 pixel_size = 0.015625
 texture = SubResource("prop_shadow_texture")
 
-[node name="GoatSkull" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(7.2, 0.477, 0.42)
-rotation = Vector3(-0.715585, 0, 0)
+[node name="GoatSkull" type="Sprite3D" parent="Table/Decor" unique_id=63454028]
+transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, 7.2, 0.477, 0.42)
 cast_shadow = 2
 pixel_size = 0.0243
 shaded = true
@@ -1219,17 +1189,14 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("goat_skull")
 
-[node name="BookStackContactShadow" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(7.19, 0.003, -1.34)
-rotation = Vector3(-1.570796, 0, 0)
-scale = Vector3(1.65, 0.72, 1)
+[node name="BookStackContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=1986799425]
+transform = Transform3D(1.65, 0, 0, 0, 2.2601986e-07, 1, 0, -0.72, 3.1391647e-07, 7.19, 0.003, -1.34)
 cast_shadow = 0
 pixel_size = 0.015625
 texture = SubResource("prop_shadow_texture")
 
-[node name="BookStack" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(7.15, 0.289, -1.52)
-rotation = Vector3(-0.872665, 0, 0)
+[node name="BookStack" type="Sprite3D" parent="Table/Decor" unique_id=1504897929]
+transform = Transform3D(1, 0, 0, 0, 0.64278734, 0.7660447, 0, -0.7660447, 0.64278734, 7.15, 0.289, -1.52)
 cast_shadow = 2
 pixel_size = 0.0243
 shaded = true
@@ -1237,17 +1204,14 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("book_stack")
 
-[node name="SmallSkullContactShadow" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(-7.16, 0.003, -1.52)
-rotation = Vector3(-1.570796, 0, 0)
-scale = Vector3(0.82, 0.48, 1)
+[node name="SmallSkullContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=1771594056]
+transform = Transform3D(0.82, 0, 0, 0, 1.5067991e-07, 1, 0, -0.48, 3.1391647e-07, -7.16, 0.003, -1.52)
 cast_shadow = 0
 pixel_size = 0.015625
 texture = SubResource("prop_shadow_texture")
 
-[node name="SmallSkull" type="Sprite3D" parent="Table/Decor"]
-position = Vector3(-7.2, 0.243, -1.7)
-rotation = Vector3(-0.715585, 0, 0)
+[node name="SmallSkull" type="Sprite3D" parent="Table/Decor" unique_id=795063686]
+transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, -7.2, 0.243, -1.7)
 cast_shadow = 2
 flip_h = true
 pixel_size = 0.0257
@@ -1350,7 +1314,7 @@ one_shot = true
 wait_time = 0.3
 one_shot = true
 
-[node name="DiceBurnSound" type="AudioStreamPlayer" parent="."]
+[node name="DiceBurnSound" type="AudioStreamPlayer" parent="." unique_id=1088394762]
 stream = ExtResource("dice_burn")
 volume_db = -5.0
 
@@ -1367,7 +1331,7 @@ starting_lives = 5
 
 [node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("candles", "world_environment", "background_tint")]
 script = ExtResource("8")
-candles = Array[NodePath]([NodePath("../Table/Decor/LeftCandle"), NodePath("../Table/Decor/SmallCandle"), NodePath("../Table/Decor/RightCandle"), NodePath("../Table/Decor/RimCandle")])
+candles = [NodePath("../Table/Decor/LeftCandle"), NodePath("../Table/Decor/SmallCandle"), NodePath("../Table/Decor/RightCandle"), NodePath("../Table/Decor/RimCandle")]
 world_environment = NodePath("../Environment")
 background_tint = NodePath("../BackgroundLayer/BackgroundTint")
 
@@ -1377,9 +1341,8 @@ libraries/ = SubResource("AnimationLibrary_phase_fade")
 [node name="LadyReaction" type="AnimationPlayer" parent="." unique_id=891684659]
 libraries/ = SubResource("AnimationLibrary_lady_react")
 
-[node name="LadyGiggleSound" type="AudioStreamPlayer" parent="."]
+[node name="LadyGiggleSound" type="AudioStreamPlayer" parent="." unique_id=1096527748]
 stream = ExtResource("lady_giggle")
-volume_db = 0.0
 
 [node name="GameUI" parent="." unique_id=793909179 node_paths=PackedStringArray("game_flow") instance=ExtResource("6")]
 game_flow = NodePath("../GameFlow")
@@ -1406,7 +1369,7 @@ anchor_bottom = 1.05
 mouse_filter = 2
 color = Color(0.015, 0.005, 0.012, 0)
 
-[node name="LadyEyes" type="Sprite2D" parent="LossAttack/Screen"]
+[node name="LadyEyes" type="Sprite2D" parent="LossAttack/Screen" unique_id=677001958]
 modulate = Color(1, 1, 1, 0)
 material = SubResource("eyes_glow_material")
 position = Vector2(640, 145)
@@ -1415,7 +1378,6 @@ texture = ExtResource("lady_eyes_glow")
 
 [node name="LeftHand" type="Control" parent="LossAttack/Screen" unique_id=2090295960]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = -0.8
 anchor_top = 1.0
 anchor_right = -0.8
@@ -1426,7 +1388,7 @@ offset_right = -20.0
 offset_bottom = 80.0
 mouse_filter = 2
 
-[node name="Image" type="TextureRect" parent="LossAttack/Screen/LeftHand"]
+[node name="Image" type="TextureRect" parent="LossAttack/Screen/LeftHand" unique_id=2003904949]
 layout_mode = 0
 grow_vertical = 0
 mouse_filter = 2
@@ -1434,7 +1396,6 @@ texture = ExtResource("16")
 
 [node name="RightHand" type="Control" parent="LossAttack/Screen" unique_id=2069615549]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 1.8
 anchor_top = 1.0
 anchor_right = 1.8
@@ -1445,7 +1406,7 @@ offset_right = 20.0
 offset_bottom = 80.0
 mouse_filter = 2
 
-[node name="Image" type="TextureRect" parent="LossAttack/Screen/RightHand"]
+[node name="Image" type="TextureRect" parent="LossAttack/Screen/RightHand" unique_id=2135628458]
 layout_mode = 0
 grow_horizontal = 0
 grow_vertical = 0
@@ -1464,12 +1425,12 @@ stream = ExtResource("21")
 volume_db = -6.0
 autoplay = true
 
-[node name="CandleAmbience" type="AudioStreamPlayer" parent="."]
+[node name="CandleAmbience" type="AudioStreamPlayer" parent="." unique_id=1621702093]
 stream = ExtResource("candle_loop")
 volume_db = -11.0
 autoplay = true
 
-[node name="Whispers" type="AudioStreamPlayer" parent="."]
+[node name="Whispers" type="AudioStreamPlayer" parent="." unique_id=1703943944]
 stream = SubResource("whispers")
 volume_db = -12.0
 script = ExtResource("random_interval_sound")
@@ -1614,8 +1575,8 @@ next/sign = &"fade_restart"
 [connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds= ["contract_reveal"]]
 [connection signal="life_lost" from="GameFlow" to="LadyReaction" method="play" unbinds=2 binds= ["life_lost"]]
 [connection signal="life_lost" from="GameFlow" to="LadyReaction" method="seek" unbinds=2 binds= [0.0, true]]
+[connection signal="phase_completed" from="GameFlow" to="LadyGiggleSound" method="play" unbinds=1]
 [connection signal="phase_completed" from="GameFlow" to="LadyReaction" method="play" unbinds=1 binds= ["giggle"]]
 [connection signal="phase_completed" from="GameFlow" to="LadyReaction" method="seek" unbinds=1 binds= [0.0, true]]
-[connection signal="phase_completed" from="GameFlow" to="LadyGiggleSound" method="play" unbinds=1]
 [connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds= ["sign"]]
