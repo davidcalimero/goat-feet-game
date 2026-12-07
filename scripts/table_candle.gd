@@ -18,7 +18,12 @@ func begin_mood(phase: PhaseConfig) -> void:
 	# Scale brightness in linear color so the flicker animation can keep driving light_energy.
 	_target_light_color = (phase.light_color.srgb_to_linear() * (phase.light_energy * mood_strength)).linear_to_srgb()
 	_target_light_color.a = 1.0
-	_target_flame_color = phase.light_color.lerp(Color.WHITE, 0.2)
+	_target_flame_color = Color.from_hsv(
+		phase.light_color.h,
+		maxf(phase.light_color.s, 0.55),
+		phase.light_color.v,
+		phase.light_color.a
+	)
 
 
 func blend_mood(weight: float) -> void:
