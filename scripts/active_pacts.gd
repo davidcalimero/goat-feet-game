@@ -78,6 +78,6 @@ func _on_roll_started() -> void:
 
 func _update_visibility() -> void:
 	var book_visible: bool = _grimoire.offers_page.is_visible_in_tree() or _grimoire.pacts_page.is_visible_in_tree()
-	var game_over: bool = _flow.state == GameFlow.State.WON or _flow.state == GameFlow.State.LOST
+	var game_over: bool = _flow.is_game_over()
 	var blocked: bool = _blocking_panels.any(func(panel: Control) -> bool: return panel.visible)
 	visible = not _cards.is_empty() and not book_visible and not game_over and not blocked
