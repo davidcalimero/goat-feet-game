@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="6_ygkmv"]
 [ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_2ie6c"]
 [ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="8_0c6bq"]
-[ext_resource type="PackedScene" path="res://scenes/speech_bubble.tscn" id="speech_bubble"]
 [ext_resource type="FontFile" uid="uid://eikn7iauuf4p" path="res://assets/Fonts/CSRiseHalfpixel-Top_demo-BF6ac21b9b63856.otf" id="10_5wda3"]
 [ext_resource type="Texture2D" uid="uid://tug2wrai4f6v" path="res://assets/UI/darkside.png" id="11_348yl"]
 [ext_resource type="PackedScene" path="res://scenes/grimoire.tscn" id="11_gft30"]
@@ -17,8 +16,11 @@
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="14_qctl6"]
 [ext_resource type="AudioStream" uid="uid://cayh1l8xu8426" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
 [ext_resource type="AudioStream" uid="uid://c034cor1ggmnc" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
-[ext_resource type="Theme" path="res://assets/UI/button_theme.tres" id="30_button_theme"]
+[ext_resource type="Script" uid="uid://brwexiefcnvsp" path="res://scenes/SignContract.gd" id="20_0dnje"]
+[ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="21_lab56"]
+[ext_resource type="Theme" uid="uid://qpp7mmcwc2ic" path="res://assets/UI/button_theme.tres" id="30_button_theme"]
 [ext_resource type="PackedScene" path="res://scenes/active_pacts.tscn" id="31_active_pacts"]
+[ext_resource type="PackedScene" path="res://scenes/speech_bubble.tscn" id="speech_bubble"]
 
 [sub_resource type="Animation" id="Animation_collected_reset"]
 length = 0.001
@@ -249,6 +251,13 @@ shadow_size = 11
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.15)
 
+[sub_resource type="LabelSettings" id="LabelSettings_s2npe"]
+font = ExtResource("12_5cav0")
+font_size = 39
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2.7, 2.7)
+
 [sub_resource type="LabelSettings" id="LabelSettings_3huio"]
 font = ExtResource("12_5cav0")
 font_size = 105
@@ -256,13 +265,6 @@ font_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.75)
-
-[sub_resource type="LabelSettings" id="LabelSettings_s2npe"]
-font = ExtResource("12_5cav0")
-font_size = 39
-shadow_size = 10
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(2.7, 2.7)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sjwyb"]
 font = ExtResource("12_5cav0")
@@ -339,6 +341,18 @@ _data = {
 &"RESET": SubResource("Animation_life_loss_reset"),
 &"life_lost": SubResource("Animation_life_loss")
 }
+
+[sub_resource type="Theme" id="Theme_2rmtt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
+line_spacing = 18.26
+font = ExtResource("10_5wda3")
+font_size = 25
+font_color = Color(0.45, 0.013499986, 0.013499986, 1)
+outline_size = 2
+outline_color = Color(0.66, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="GameUI" type="Control" unique_id=197614706]
 propagate_maximum_size = true
@@ -455,14 +469,13 @@ offset_right = 626.0
 offset_bottom = 167.0
 
 [node name="Stats" type="Panel" parent="." unique_id=206670526]
-mouse_filter = 2
 visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Stats" unique_id=1444700577]
-mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 753.0
@@ -471,10 +484,10 @@ offset_right = 1403.0
 offset_bottom = 339.0
 rotation = -0.36620474
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect" unique_id=1967257651]
-mouse_filter = 2
 self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
 layout_mode = 0
 offset_left = -24.537842
@@ -483,10 +496,10 @@ offset_right = 625.46216
 offset_bottom = 384.73236
 rotation = -0.36620474
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect/TextureRect" unique_id=1052980648]
-mouse_filter = 2
 self_modulate = Color(0, 0, 0, 0.78431374)
 layout_mode = 0
 offset_left = -21.799591
@@ -495,16 +508,17 @@ offset_right = 628.20044
 offset_bottom = 413.62064
 rotation = -0.4622406
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="PhaseImage" type="TextureRect" parent="Stats" unique_id=717176910]
-mouse_filter = 2
 layout_mode = 0
 offset_left = 998.0
 offset_top = 16.0
 offset_right = 1254.0
 offset_bottom = 272.0
 scale = Vector2(1.3867619, 1.4272176)
+mouse_filter = 2
 texture = ExtResource("6_ygkmv")
 stretch_mode = 4
 
@@ -538,7 +552,6 @@ label_settings = SubResource("LabelSettings_s2npe")
 horizontal_alignment = 2
 
 [node name="Barra2" type="TextureRect" parent="Stats" unique_id=1359113114]
-mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 1237.9999
@@ -547,10 +560,10 @@ offset_right = 1409.9999
 offset_bottom = 356.59067
 rotation = 2.108736
 scale = Vector2(0.5335206, 0.100496836)
+mouse_filter = 2
 texture = ExtResource("8_0c6bq")
 
 [node name="Barra" type="TextureRect" parent="Stats" unique_id=43014703]
-mouse_filter = 2
 layout_mode = 0
 offset_left = 1236.0
 offset_top = 241.59074
@@ -558,6 +571,7 @@ offset_right = 1408.0
 offset_bottom = 353.59076
 rotation = 2.108736
 scale = Vector2(0.5202466, 0.07999879)
+mouse_filter = 2
 texture = ExtResource("8_0c6bq")
 
 [node name="Collected" type="Label" parent="Stats" unique_id=2004486459]
@@ -576,7 +590,6 @@ label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 
 [node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
-mouse_filter = 2
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 1563.0
@@ -585,10 +598,10 @@ offset_right = 2213.0
 offset_bottom = 858.0
 rotation = 1.5331117
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3" unique_id=308673439]
-mouse_filter = 2
 self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
 layout_mode = 0
 offset_left = -24.537842
@@ -597,10 +610,10 @@ offset_right = 625.46216
 offset_bottom = 384.73236
 rotation = -0.36620474
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3/TextureRect" unique_id=698725686]
-mouse_filter = 2
 self_modulate = Color(0, 0, 0, 0.78431374)
 layout_mode = 0
 offset_left = -21.799591
@@ -609,10 +622,10 @@ offset_right = 628.20044
 offset_bottom = 413.62064
 rotation = -0.4622406
 scale = Vector2(0.9898824, 1.5220588)
+mouse_filter = 2
 texture = ExtResource("11_348yl")
 
 [node name="TextureRect2" type="TextureRect" parent="Stats" unique_id=2134586550]
-mouse_filter = 2
 layout_mode = 0
 offset_left = 1125.0002
 offset_top = 503.00006
@@ -620,6 +633,7 @@ offset_right = 1291.0002
 offset_bottom = 676.00006
 rotation = 0.23666346
 scale = Vector2(1.76, 1.4800012)
+mouse_filter = 2
 texture = ExtResource("13_1wmkm")
 
 [node name="Rolls" type="Label" parent="Stats" unique_id=1028114967]
@@ -666,7 +680,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="ActivePacts" parent="." instance=ExtResource("31_active_pacts")]
+[node name="ActivePacts" parent="." unique_id=1015930406 instance=ExtResource("31_active_pacts")]
 layout_mode = 1
 
 [node name="RollButton" type="Button" parent="." unique_id=824967392]
@@ -738,3 +752,49 @@ volume_db = -12.0
 
 [node name="CollectionSound" type="AudioStreamPlayer" parent="." unique_id=802885156]
 stream = ExtResource("17_collection")
+
+[node name="ToEnter" type="Panel" parent="." unique_id=1218145725]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_2rmtt")
+script = ExtResource("20_0dnje")
+
+[node name="AcceptContract" type="Button" parent="ToEnter" unique_id=1093715751]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 606.0
+offset_right = 104.0
+offset_bottom = 675.0
+grow_horizontal = 2
+theme = ExtResource("30_button_theme")
+text = "Sign"
+
+[node name="Contract" type="TextureRect" parent="ToEnter" unique_id=919423011]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 73.0
+offset_right = 855.0
+offset_bottom = 573.93335
+texture = ExtResource("21_lab56")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="ToEnter/Contract" unique_id=814912612]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 86.0
+offset_right = 388.0
+offset_bottom = 334.0
+text = "To enter the cult
+Five stages you must complete
+either way
+with your soul you shall pay"
+label_settings = SubResource("LabelSettings_ncggm")
