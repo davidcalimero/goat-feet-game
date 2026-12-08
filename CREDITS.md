@@ -16,9 +16,10 @@ This file ships with the game: it is inside the Web pack, and `build/web/CREDITS
 All third-party sound effects are released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Attribution is not required, but we give it anyway. Full list and CC0 legal code: [`assets/audio/LICENSE.txt`](assets/audio/LICENSE.txt).
 
 - **Dice and table impacts:** [Casino Audio (1.1)](https://kenney.nl/assets/casino-audio) by Kenney Vleugels.
+- **Button touch:** [Casino Audio (1.1)](https://kenney.nl/assets/casino-audio) (`card-place-1.ogg`) by Kenney Vleugels. Trimmed and softened to a single card tap.
 - **Lady's giggle:** [Maniacal Laughter Pack 1](https://opengameart.org/content/maniacal-laughter-pack-1) by AuraVoice (Nocturnal_Vanguard). Trimmed and faded.
 - **Contract signature:** [Pen sign writing 1 sec.mp3](https://freesound.org/people/aleKfx/sounds/562153/) by aleKfx. Filtered, leveled and faded.
-- **Loss whoosh:** [Horror Impact Whoosh - Dark Cinematic Transition](https://freesound.org/people/TommasoMotteran/sounds/850424/) by TommasoMotteran. Trimmed, leveled and faded.
+- **Loss whoosh:** [Dark Whoosh Transition Horror 01](https://freesound.org/people/TommasoMotteran/sounds/850424/) by TommasoMotteran. Trimmed, leveled and faded.
 - **Loss shriek:** [Horror shrieks woman](https://freesound.org/people/AderuMoro/sounds/320740/) by AderuMoro. Trimmed, filtered, pitched down and given a short echo.
 - **Collection drum:** [Frame drum_oneshot_RAW_14.wav](https://freesound.org/people/cabled_mess/sounds/345634/) by cabled_mess. Excerpted, filtered and leveled.
 - **Heartbeat:** [Heartbeat sounds](https://opengameart.org/content/heartbeat-sounds) (`heartbeat_fast_0.wav`) by bart. Converted to 16-bit PCM WAV.

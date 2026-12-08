@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/start_screen.tscn" id="start_screen"]
 [ext_resource type="PackedScene" path="res://scenes/ui_fade.tscn" id="ui_fade"]
 [ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="ui_font"]
+[ext_resource type="AudioStream" path="res://assets/audio/ui/button_click.wav" id="button_click"]
 
 [sub_resource type="Theme" id="ui_theme"]
 default_font = ExtResource("ui_font")
@@ -813,6 +814,10 @@ volume_db = -12.0
 [node name="CollectionSound" type="AudioStreamPlayer" parent="." unique_id=802885156]
 stream = ExtResource("17_collection")
 
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("button_click")
+volume_db = -8.0
+
 [node name="ToEnter" type="Panel" parent="." unique_id=1218145725]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
@@ -909,3 +914,6 @@ libraries/ = SubResource("contract_library")
 layout_mode = 1
 
 [connection signal="pressed" from="ToEnter/Paper/AcceptContract" to="ToEnter/Animation" method="play" binds= [&"slide_out"]]
+[connection signal="pressed" from="StartScreen/StartButton" to="ClickSound" method="play"]
+[connection signal="pressed" from="ToEnter/Paper/AcceptContract" to="ClickSound" method="play"]
+[connection signal="pressed" from="RollButton" to="ClickSound" method="play"]

@@ -2,7 +2,13 @@
 
 [ext_resource type="Theme" uid="uid://qpp7mmcwc2ic" path="res://assets/UI/button_theme.tres" id="button_theme"]
 [ext_resource type="Texture2D" uid="uid://be7aujr8f05ef" path="res://assets/Covers/Cover_Big.png" id="image"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="title_font"]
 [ext_resource type="PackedScene" uid="uid://d0cgw5ngbeuxy" path="res://scenes/ui_fade.tscn" id="ui_fade"]
+
+[sub_resource type="LabelSettings" id="title_style"]
+font = ExtResource("title_font")
+font_size = 128
+font_color = Color(0.69, 0.145, 0.192, 1)
 
 [node name="StartScreen" type="Control" unique_id=2106148284]
 z_index = 5
@@ -23,6 +29,21 @@ grow_vertical = 2
 texture = ExtResource("image")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="Title" type="Label" parent="." unique_id=1873402215]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "The
+Goat Feet
+Lady"
+label_settings = SubResource("title_style")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="StartButton" type="Button" parent="." unique_id=416602636]
 layout_mode = 1

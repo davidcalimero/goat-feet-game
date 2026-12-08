@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796735486|1450929';
+const CACHE_VERSION = '1796738704|1298033';
 /** @type {string} */
 const CACHE_PREFIX = 'The Goat Feet La-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

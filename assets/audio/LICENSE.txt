@@ -5,11 +5,13 @@ it is not third-party and is not covered by the CC0 notice below.
 
 Every third-party sound listed below was released under CC0 1.0 Universal
 (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
-CC0 does not require attribution; we credit the authors anyway. Sources and
-licenses were checked on their pages on 2026-12-08.
+CC0 does not require attribution; we credit the authors anyway.
 
 impacts/dice_hit_*.wav, impacts/table_hit_*.wav
   "Casino Audio" (1.1) by Kenney Vleugels - https://kenney.nl/assets/casino-audio
+ui/button_click.wav
+  "Casino Audio" (1.1) card-place-1.ogg by Kenney Vleugels
+  https://kenney.nl/assets/casino-audio - trimmed, filtered, and leveled
 lady_giggle.wav
   "Maniacal Laughter Pack 1" by AuraVoice (Nocturnal_Vanguard)
   https://opengameart.org/content/maniacal-laughter-pack-1 - trimmed and faded
@@ -17,7 +19,7 @@ animations/contract_sign.wav
   "Pen sign writing 1 sec.mp3" by aleKfx
   https://freesound.org/people/aleKfx/sounds/562153/ - filtered, leveled, faded
 animations/loss_whoosh.wav
-  "Horror Impact Whoosh - Dark Cinematic Transition" by TommasoMotteran
+  "Dark Whoosh Transition Horror 01" by TommasoMotteran
   https://freesound.org/people/TommasoMotteran/sounds/850424/ - trimmed, leveled, faded
 animations/loss_shriek.wav
   "Horror shrieks woman" by AderuMoro

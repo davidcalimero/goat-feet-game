@@ -1540,6 +1540,7 @@ next/sign = &"fade_restart"
 [connection signal="roll_started" from="." to="GameUI" method="_on_dice_table_roll_started"]
 [connection signal="timeout" from="RollTimeout" to="." method="_try_finish_roll"]
 [connection signal="timeout" from="SettleGuard" to="." method="_try_finish_roll"]
+[connection signal="pact_choice_made" from="PactBook" to="GameUI/ClickSound" method="play"]
 [connection signal="game_lost" from="GameFlow" to="LossAnimation" method="play" unbinds=1 binds= ["loss_attack"]]
 [connection signal="game_won" from="GameFlow" to="WinAnimation" method="play" binds= ["contract_reveal"]]
 [connection signal="life_lost" from="GameFlow" to="LadyReaction" method="play" unbinds=2 binds= ["life_lost"]]

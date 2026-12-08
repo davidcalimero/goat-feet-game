@@ -5,6 +5,7 @@ extends Node
 ## Owned pacts survive losses; they only reset when the game is restarted.
 
 signal changed
+signal pact_choice_made
 
 ## Every pact that can be offered. Add or tweak .tres files in data/pacts/.
 @export var pool: Array[PactConfig] = []
@@ -52,6 +53,7 @@ func acquire(pact: PactConfig) -> bool:
 	if active.size() < max_active:
 		active.append(pact)
 	changed.emit()
+	pact_choice_made.emit()
 	return true
 
 
@@ -66,6 +68,7 @@ func toggle_active(pact: PactConfig) -> void:
 	else:
 		return
 	changed.emit()
+	pact_choice_made.emit()
 
 
 func total(property: StringName) -> float:

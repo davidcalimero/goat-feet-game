@@ -26,6 +26,7 @@ var _burning: bool = false
 func _ready() -> void:
 	for die: PhysicsDie in dice:
 		die.sleeping_state_changed.connect(_try_finish_roll)
+	await RenderingServer.frame_post_draw
 	clear_dice()
 
 
