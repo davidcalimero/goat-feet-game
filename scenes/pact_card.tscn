@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3dt881nuwa3g"]
 
-[ext_resource type="Script" path="res://scripts/pact_card.gd" id="1"]
+[ext_resource type="Script" uid="uid://dfvpt0qmabxia" path="res://scripts/pact_card.gd" id="1"]
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 bg_color = Color(0.32, 0.12, 0.06, 0.12)
@@ -26,6 +26,8 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
 [sub_resource type="StyleBoxFlat" id="active"]
 bg_color = Color(0.6, 0.05, 0.03, 0.28)
 border_width_left = 3
@@ -38,23 +40,20 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxEmpty" id="focus"]
-
 [sub_resource type="LabelSettings" id="title"]
-font_size = 18
 font_color = Color(0.22, 0.06, 0.03, 1)
 
-[node name="PactCard" type="Button"]
+[node name="PactCard" type="Button" unique_id=965600939]
 custom_minimum_size = Vector2(0, 92)
 mouse_filter = 1
-theme_override_styles/focus = SubResource("focus")
 theme_override_styles/normal = SubResource("normal")
-theme_override_styles/hover = SubResource("hover")
 theme_override_styles/pressed = SubResource("hover")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/focus = SubResource("focus")
 script = ExtResource("1")
 active_style = SubResource("active")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=807759194]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,32 +66,32 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1642997432]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Margin/Content"]
+[node name="Title" type="Label" parent="Margin/Content" unique_id=1888245537]
 layout_mode = 2
 text = "Pact"
 label_settings = SubResource("title")
 
-[node name="Blessing" type="RichTextLabel" parent="Margin/Content"]
+[node name="Blessing" type="RichTextLabel" parent="Margin/Content" unique_id=107650503]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.1, 0.3, 0.07, 1)
-theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Blessing"
 fit_content = true
 scroll_active = false
 
-[node name="Curse" type="RichTextLabel" parent="Margin/Content"]
+[node name="Curse" type="RichTextLabel" parent="Margin/Content" unique_id=1857927155]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.55, 0.04, 0.02, 1)
-theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Curse"
 fit_content = true

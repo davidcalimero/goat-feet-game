@@ -34,19 +34,17 @@ const HEART_SIZE: int = 34
 @onready var message_end_panel = $MessageEnd
 @onready var message_end_text: Label = $MessageEnd/Message
 
-@onready var restart_panel = $Restart
-@onready var restart_button = $Restart/Button
+@onready var start_screen: Control = $StartScreen
+@onready var start_button: Button = $StartScreen/StartButton
+@onready var start_contract: Control = $ToEnter
 
 @export var game_flow: GameFlow
-@export var image_symbols : Array[Texture2D]
-@export var meaning_symbols : Array[String]
 
-var is_new_phase = true
 var _shown_collected: int = 0
 var _show_stats: bool = false
 
 func _ready():
-	restart_button.pressed.connect(_restarting)
+	start_button.pressed.connect(_on_start_pressed)
 	roll_button.pressed.connect(_button_pressed)
 	game_flow.state_changed.connect(_on_game_flow_state_changed)
 	game_flow.progress_changed.connect(_on_game_flow_progress_changed)
@@ -54,14 +52,26 @@ func _ready():
 	game_flow.life_lost.connect(_on_life_lost)
 	game_flow.collection_rolled.connect(_on_collection_rolled)
 	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
+	start_contract.visibility_changed.connect(_on_start_contract_visibility_changed)
 	life_loss_animation.animation_finished.connect(_on_life_loss_animation_finished)
 	grimoire.offers_page.visibility_changed.connect(_update_stats_visibility)
 	grimoire.pacts_page.visibility_changed.connect(_update_stats_visibility)
-	var pact_blockers: Array[Control] = [restart_panel, message_end_panel]
+	var pact_blockers: Array[Control] = [start_screen, message_end_panel]
 	$ActivePacts.bind_flow(game_flow, grimoire, pact_blockers)
 
-func _restarting():
-	restart_panel.visible = false
+func _set_phase_panel_shown(show_panel: bool) -> void:
+	$Phases/Fade.set_shown(show_panel and not start_contract.visible)
+
+
+## Start screen -> start contract; the run starts behind the contract.
+func _on_start_pressed() -> void:
+	if start_contract.visible:
+		return
+	$StartScreen/Fade.set_shown(false)
+	start_contract.show()
+	$ToEnter/Animation.play(&"slide_in")
+	$ToEnter/Animation.advance(0)
+	game_flow.start_game()
 
 func _button_pressed():
 	if game_flow.is_end_phase() :
@@ -69,7 +79,6 @@ func _button_pressed():
 		game_flow.ready_new_phase()
 		_message_new_phase()
 	else:
-		phases_panel.visible = false
 		game_flow.roll()
 
 
@@ -98,11 +107,12 @@ func _on_roll_resolved(results: PackedStringArray) -> void:
 
 
 func _on_dice_table_roll_started() -> void:
-	roll_button.visible = false
+	_set_phase_panel_shown(false)
+	$RollButton/Fade.set_shown(false)
 	_hide_results()
 	message_end_panel.visible = false
 	_set_stats_shown(true)
-	ui_lives_container.visible = true
+	_show_lives()
 
 
 func _set_stats_shown(show_stats: bool) -> void:
@@ -111,7 +121,7 @@ func _set_stats_shown(show_stats: bool) -> void:
 
 
 func _update_stats_visibility() -> void:
-	ui_stats.visible = _show_stats and not grimoire.has_visible_pages()
+	$Stats/Fade.set_shown(_show_stats and not grimoire.has_visible_pages())
 
 
 func _hide_results() -> void:
@@ -121,30 +131,42 @@ func _hide_results() -> void:
 
 func _on_phases_visibility_changed() -> void:
 	if phases_panel.visible:
-		ui_lives_container.visible = true
+		_show_lives()
+
+
+## Lives stay hidden while a contract covers the table.
+func _show_lives() -> void:
+	$Lives/Fade.set_shown(not start_contract.visible and not game_flow.is_game_over())
+
+
+func _on_start_contract_visibility_changed() -> void:
+	var in_play: bool = game_flow.state != GameFlow.State.IDLE and not game_flow.is_game_over()
+	$Lives/Fade.set_shown(in_play and not start_contract.visible)
+	$RollButton/Fade.set_shown(game_flow.can_roll() and not start_contract.visible)
+	if in_play and not start_contract.visible and not game_flow.phase_rolled:
+		_message_new_phase()
 
 
 func _on_game_flow_state_changed(state: GameFlow.State) -> void:
-	roll_button.visible = game_flow.can_roll()
+	$RollButton/Fade.set_shown(
+		(game_flow.can_roll() or state == GameFlow.State.END_PHASE)
+		and not start_contract.visible and not get_node("../LossAnimation").is_playing())
 
 	if state == GameFlow.State.END_PHASE:
-		roll_button.visible = true
 		roll_button.text = "Next Phase"
 	elif state == GameFlow.State.AWAITING_ROLL:
-		if is_new_phase:
-			_message_new_phase()
 		roll_button.text = "Roll Dice"
 	if state == GameFlow.State.WON:
 		message_end_panel.visible = false
 		_set_stats_shown(false)
-		ui_lives_container.visible = false
+		$Lives/Fade.set_shown(false)
 	elif state == GameFlow.State.LOST:
 		message_animation.stop()
 		displayResults.hide()
 		message_end_panel.visible = true
 		if not life_loss_animation.is_playing():
 			_set_stats_shown(false)
-			ui_lives_container.hide()
+			$Lives/Fade.set_shown(false)
 		if game_flow.lives <= 0:
 			message_end_text.text = "The rope tightens...\nYou remain here with me."
 		else:
@@ -161,9 +183,7 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	if collected == 0 and not game_flow.phase_rolled:
 		_hide_results()
 
-	for x : int in range(0, 6) :
-		if meaning_symbols[x] == game_flow.current_phase().symbol:
-			ui_image_phase.texture = image_symbols[x]
+	ui_image_phase.texture = load(PactConfig.ICON_PATH % game_flow.current_phase().symbol)
 
 	ui_phases.text = "Phase %d/%d" % [game_flow.phase_index + 1, game_flow.phases.size()]
 	ui_phases.label_settings.font_color = game_flow.current_phase().light_color
@@ -176,7 +196,7 @@ func _on_game_flow_progress_changed(collected: int, required: int, rolls_left: i
 	ui_total.label_settings.font_color = game_flow.current_phase().light_color
 	ui_total.text = "%d" % [required]
 	ui_barra.self_modulate = game_flow.current_phase().light_color
-	ui_rolls.text = "%d\nrolls left!"% [rolls_left]
+	ui_rolls.text = "%d\nrolls left"% [rolls_left]
 	
 	var heart_count: int = maxi(game_flow.starting_lives, game_flow.lives)
 	ui_lives.clear()
@@ -207,14 +227,11 @@ func _on_life_lost(_die_index: int, lives_remaining: int) -> void:
 func _on_life_loss_animation_finished(_animation: StringName) -> void:
 	if game_flow.state == GameFlow.State.LOST:
 		_set_stats_shown(false)
-		ui_lives_container.hide()
+		$Lives/Fade.set_shown(false)
 
 
 func _message_new_phase() -> void :
-	is_new_phase = false
-	phases_panel.visible = true
-	phases_title.text = "PHASE %s" % [GameFlow.RomNumber.keys()[game_flow.phase_index]]
+	_set_phase_panel_shown(true)
+	phases_title.text = "PHASE %d" % [game_flow.phase_index + 1]
 	phases_title.label_settings.font_color = game_flow.current_phase().light_color 
-	for x : int in range(0, 6) :
-		if meaning_symbols[x] == game_flow.current_phase().symbol:
-			phases_image.texture = image_symbols[x]
+	phases_image.texture = load(PactConfig.ICON_PATH % game_flow.current_phase().symbol)

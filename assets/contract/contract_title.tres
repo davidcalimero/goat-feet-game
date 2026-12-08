@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" uid="uid://8ku3xudkcj4j" path="res://assets/Fonts/alkhemikal/Alkhemikal.ttf" id="1"]
+
+[resource]
+font = ExtResource("1")
+font_size = 40
+font_color = Color(0.32,0.03,0.02, 1)

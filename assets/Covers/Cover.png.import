@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo7ymcmxpqnsl"
-path="res://.godot/imported/candle_flame 2.png-e0eae94b03c7999ac6b1c3d9a8ba632b.ctex"
+uid="uid://4njb5hv1v1do"
+path="res://.godot/imported/Cover.png-365dab4dc14b8c8b06c926fe89114c6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/table/candle_flame 2.png"
-dest_files=["res://.godot/imported/candle_flame 2.png-e0eae94b03c7999ac6b1c3d9a8ba632b.ctex"]
+source_file="res://assets/Covers/Cover.png"
+dest_files=["res://.godot/imported/Cover.png-365dab4dc14b8c8b06c926fe89114c6a.ctex"]
 
 [params]
 

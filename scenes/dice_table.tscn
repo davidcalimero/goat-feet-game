@@ -27,6 +27,11 @@
 [ext_resource type="Script" uid="uid://bckulfc3hweja" path="res://scripts/pact_config.gd" id="28"]
 [ext_resource type="Texture2D" uid="uid://bsbyl85b4qoox" path="res://assets/table/book_stack.png" id="book_stack"]
 [ext_resource type="AudioStream" uid="uid://1prkb5sjw0bu" path="res://assets/audio/ambience/candle_loop.wav" id="candle_loop"]
+[ext_resource type="Texture2D" uid="uid://8cd1fm32mvoe" path="res://assets/table/candle_2.png" id="candle_pair"]
+[ext_resource type="Texture2D" uid="uid://bqhur2xk7ro0f" path="res://assets/table/candle_1.png" id="candle_single"]
+[ext_resource type="LabelSettings" path="res://assets/contract/contract_body.tres" id="contract_body_ls"]
+[ext_resource type="LabelSettings" path="res://assets/contract/contract_hint.tres" id="contract_hint_ls"]
+[ext_resource type="LabelSettings" path="res://assets/contract/contract_title.tres" id="contract_title_ls"]
 [ext_resource type="AudioStream" uid="uid://mmbw0nd8psra" path="res://assets/audio/animations/dice_burn.wav" id="dice_burn"]
 [ext_resource type="Texture2D" uid="uid://dnadho6c27l4f" path="res://assets/table/goat_skull.png" id="goat_skull"]
 [ext_resource type="Texture2D" uid="uid://culuu7kqhb8sb" path="res://assets/lady_eyes_glow.png" id="lady_eyes_glow"]
@@ -51,8 +56,6 @@
 [ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
 [ext_resource type="Texture2D" uid="uid://c4qiogvgnrjux" path="res://assets/table/small_skull.png" id="small_skull"]
 [ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_1.png" id="candle_single"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_2.png" id="candle_pair"]
 [ext_resource type="AudioStream" uid="uid://p8cuy7k65d8y" path="res://assets/audio/ambience/whisper_1.wav" id="whisper_1"]
 [ext_resource type="AudioStream" uid="uid://c74k7f8yhsbbf" path="res://assets/audio/ambience/whisper_2.wav" id="whisper_2"]
 [ext_resource type="AudioStream" uid="uid://ctksnwvwpcrds" path="res://assets/audio/ambience/whisper_3.wav" id="whisper_3"]
@@ -64,7 +67,7 @@ background_mode = 3
 background_canvas_max_layer = -1
 ambient_light_source = 2
 ambient_light_color = Color(0.82, 0.78, 0.73, 1)
-ambient_light_energy = 0.32
+ambient_light_energy = 0.1
 reflected_light_source = 2
 
 [sub_resource type="CanvasItemMaterial" id="eyes_glow_material"]
@@ -95,16 +98,6 @@ roughness = 0.7
 normal_enabled = true
 normal_scale = 0.48
 normal_texture = SubResource("table_grain_normal")
-
-[sub_resource type="Gradient" id="prop_shadow_gradient"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0, 0, 0, 0.68, 0, 0, 0, 0.45, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="prop_shadow_texture"]
-gradient = SubResource("prop_shadow_gradient")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
 
 [sub_resource type="WorldBoundaryShape3D" id="table_shape"]
 
@@ -564,17 +557,19 @@ tracks/10/keys = {
 "method": &"finish_loss_attack"
 }]
 }
-tracks/11/type = "value"
+tracks/11/type = "method"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("GameUI/RollButton:modulate")
+tracks/11/path = NodePath("GameUI/RollButton/Fade")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 3.55),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_shown"
+}]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
@@ -646,17 +641,19 @@ tracks/16/keys = {
 [sub_resource type="Animation" id="loss_message"]
 resource_name = "loss_message"
 length = 5.4
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GameUI/RollButton:modulate")
+tracks/0/path = NodePath("GameUI/RollButton/Fade")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 5.1, 5.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"times": PackedFloat32Array(5.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_shown"
+}]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -730,19 +727,6 @@ _data = {
 &"loss_message": SubResource("loss_message")
 }
 
-[sub_resource type="LabelSettings" id="contract_title"]
-font_size = 26
-font_color = Color(0.32, 0.03, 0.02, 1)
-
-[sub_resource type="LabelSettings" id="contract_body"]
-line_spacing = 4.0
-font_size = 15
-font_color = Color(0.16, 0.07, 0.03, 1)
-
-[sub_resource type="LabelSettings" id="contract_hint"]
-font_size = 14
-font_color = Color(0.45, 0.02, 0.02, 1)
-
 [sub_resource type="Animation" id="win_reset"]
 length = 0.001
 tracks/0/type = "value"
@@ -779,7 +763,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(340, 760)]
+"values": [Vector2(340, 20)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -791,7 +775,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.08]
+"values": [-0.015]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -946,15 +930,15 @@ tracks/0/keys = {
 tracks/1/type = "method"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GameFlow")
+tracks/1/path = NodePath("GameUI/StartScreen/Fade")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(1.6),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [],
-"method": &"start_game"
+"args": [true],
+"method": &"set_shown"
 }]
 }
 tracks/2/type = "value"
@@ -1012,36 +996,10 @@ tracks/6/path = NodePath("WinContract/Screen/Dim:color")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 1.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("GameUI/Restart:visible")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(1.6),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/8/type = "method"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("GameUI")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(1.65),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_message_new_phase"
-}]
+"update": 0,
+"values": [Color(0.02, 0.005, 0.01, 0)]
 }
 
 [sub_resource type="Animation" id="sign"]
@@ -1097,6 +1055,18 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.1)
 }
 tracks/3/use_blend = false
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WinContract/Screen/Dim:color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.4, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="win_library"]
 _data = {
@@ -1166,38 +1136,38 @@ texture = ExtResource("20")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0, -3.48)
 
 [node name="SmallCandle" parent="Table/Decor" unique_id=104878338 instance=ExtResource("table_candle")]
-position = Vector3(-6.93, 0, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.93, 0, 1.75)
 mood_strength = 0.75
 
 [node name="Wax" parent="Table/Decor/SmallCandle" index="0"]
-position = Vector3(0, 0.44, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 texture = ExtResource("candle_single")
 
 [node name="Flame" parent="Table/Decor/SmallCandle" index="1"]
-position = Vector3(-0.01, 0.77, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.77, 0.01)
+
+[node name="Light" parent="Table/Decor/SmallCandle/Flame" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 
 [node name="RightCandle" parent="Table/Decor" unique_id=1281981939 instance=ExtResource("table_candle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -3.48)
 
 [node name="Wax" parent="Table/Decor/RightCandle" index="0"]
-position = Vector3(0, 0.42, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 texture = ExtResource("candle_pair")
 
 [node name="Flame" parent="Table/Decor/RightCandle" index="1"]
-position = Vector3(-0.11, 0.83, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.83, 0.01)
+
+[node name="Light" parent="Table/Decor/RightCandle/Flame" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 
 [node name="RimCandle" parent="Table/Decor" unique_id=985151192 instance=ExtResource("table_candle")]
-position = Vector3(6.95, 0, 2.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.95, 0, 2.15)
 mood_strength = 0.8
 
-[node name="GoatSkullContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=284262688]
-transform = Transform3D(0.93, 0, 0, 0, 1.5695824e-07, 1, 0, -0.5, 3.1391647e-07, 7.05, 0.003, 0.75)
-cast_shadow = 0
-pixel_size = 0.015625
-texture = SubResource("prop_shadow_texture")
-
 [node name="GoatSkull" type="Sprite3D" parent="Table/Decor" unique_id=63454028]
-transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, 7.2, 0.477, 0.42)
+transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, 7.2, 0.477, -1.4009781)
 cast_shadow = 2
 pixel_size = 0.0243
 shaded = true
@@ -1205,14 +1175,8 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("goat_skull")
 
-[node name="BookStackContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=1986799425]
-transform = Transform3D(1.65, 0, 0, 0, 2.2601986e-07, 1, 0, -0.72, 3.1391647e-07, 7.19, 0.003, -1.34)
-cast_shadow = 0
-pixel_size = 0.015625
-texture = SubResource("prop_shadow_texture")
-
 [node name="BookStack" type="Sprite3D" parent="Table/Decor" unique_id=1504897929]
-transform = Transform3D(1, 0, 0, 0, 0.64278734, 0.7660447, 0, -0.7660447, 0.64278734, 7.15, 0.289, -1.52)
+transform = Transform3D(1, 0, 0, 0, 0.64278734, 0.7660447, 0, -0.7660447, 0.64278734, 7.2, 0.24574074, 0.42)
 cast_shadow = 2
 pixel_size = 0.0243
 shaded = true
@@ -1220,14 +1184,8 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("book_stack")
 
-[node name="SmallSkullContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=1771594056]
-transform = Transform3D(0.82, 0, 0, 0, 1.5067991e-07, 1, 0, -0.48, 3.1391647e-07, -7.16, 0.003, -1.52)
-cast_shadow = 0
-pixel_size = 0.015625
-texture = SubResource("prop_shadow_texture")
-
 [node name="SmallSkull" type="Sprite3D" parent="Table/Decor" unique_id=795063686]
-transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, -7.2, 0.243, -1.7)
+transform = Transform3D(1, 0, 0, 0, 0.7547096, 0.656059, 0, -0.656059, 0.7547096, -7, 0.243, 0.1)
 cast_shadow = 2
 flip_h = true
 pixel_size = 0.0257
@@ -1343,6 +1301,7 @@ script = ExtResource("7")
 dice_table = NodePath("..")
 pact_book = NodePath("../PactBook")
 phases = Array[ExtResource("14")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
+start_on_ready = false
 starting_lives = 5
 
 [node name="PhaseLighting" type="Node" parent="." unique_id=1267970599 node_paths=PackedStringArray("candles", "world_environment", "background_tint")]
@@ -1483,10 +1442,10 @@ color = Color(0.02, 0.005, 0.01, 0)
 [node name="Paper" type="Control" parent="WinContract/Screen" unique_id=603083782]
 anchors_preset = 0
 offset_left = 340.0
-offset_top = 760.0
+offset_top = 20.0
 offset_right = 940.0
-offset_bottom = 1440.0
-rotation = 0.08
+offset_bottom = 700.0
+rotation = -0.015
 pivot_offset = Vector2(300, 340)
 mouse_filter = 2
 
@@ -1503,12 +1462,12 @@ stretch_mode = 2
 
 [node name="Title" type="Label" parent="WinContract/Screen/Paper" unique_id=461601948]
 layout_mode = 0
-offset_left = 115.0
-offset_top = 110.0
-offset_right = 485.0
-offset_bottom = 180.0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 540.0
+offset_bottom = 175.0
 text = "Covenant of the Cloven Hoof"
-label_settings = SubResource("contract_title")
+label_settings = ExtResource("contract_title_ls")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1516,28 +1475,28 @@ uppercase = true
 
 [node name="Body" type="Label" parent="WinContract/Screen/Paper" unique_id=570536980]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 190.0
-offset_right = 475.0
-offset_bottom = 430.0
+offset_left = 70.0
+offset_top = 185.0
+offset_right = 530.0
+offset_bottom = 500.0
 text = "I, who cast the bones before Her and was found worthy, surrender my name, my blood and my shadow to the Lady of the Goat's Feet.
 
 I shall walk where Her hooves have walked, kneel where She kneels, and never again cross myself before the altars of men.
 
 Let this pact be sealed in my own blood."
-label_settings = SubResource("contract_body")
+label_settings = ExtResource("contract_body_ls")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="SignHint" type="Label" parent="WinContract/Screen/Paper" unique_id=359606494]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 182.0
-offset_top = 619.0
-offset_right = 418.0
-offset_bottom = 642.0
+offset_left = 110.0
+offset_top = 617.0
+offset_right = 490.0
+offset_bottom = 647.0
 text = "~ sign here in blood ~"
-label_settings = SubResource("contract_hint")
+label_settings = ExtResource("contract_hint_ls")
 horizontal_alignment = 1
 
 [node name="SignatureClip" type="Control" parent="WinContract/Screen/Paper" unique_id=578181418]

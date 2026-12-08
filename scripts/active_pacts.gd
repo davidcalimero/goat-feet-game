@@ -10,7 +10,16 @@ var _blocking_panels: Array[Control] = []
 var _cards: Dictionary[PactConfig, ActivePactCard] = {}
 
 
-## blocking_panels hide the cards while shown (loss message, retry screen); pulses replay afterwards.
+func _ready() -> void:
+	$Fade.animation_finished.connect(_on_fade_finished)
+
+
+func _on_fade_finished(_animation: StringName) -> void:
+	if not visible:
+		_refresh()
+
+
+## blocking_panels hide the cards while shown (loss message, start screen); pulses replay afterwards.
 func bind_flow(flow: GameFlow, grimoire: Grimoire, blocking_panels: Array[Control]) -> void:
 	_flow = flow
 	_grimoire = grimoire
@@ -19,7 +28,7 @@ func bind_flow(flow: GameFlow, grimoire: Grimoire, blocking_panels: Array[Contro
 	_grimoire.pacts_page.visibility_changed.connect(_update_visibility)
 	for panel: Control in _blocking_panels:
 		panel.visibility_changed.connect(_update_visibility)
-	_flow.state_changed.connect(_on_state_changed)
+	_flow.state_changed.connect(_update_visibility.unbind(1))
 	_flow.phase_started.connect(_on_phase_started)
 	_flow.dice_table.roll_started.connect(_on_roll_started)
 	_flow.pact_triggered.connect(_on_pact_triggered)
@@ -30,9 +39,12 @@ func bind_flow(flow: GameFlow, grimoire: Grimoire, blocking_panels: Array[Contro
 
 func _refresh() -> void:
 	if not _flow.pact_book:
-		hide()
+		$Fade.set_shown(false)
 		return
 	var active: Array[PactConfig] = _flow.pact_book.active
+	if active.is_empty() and not _cards.is_empty() and visible:
+		$Fade.set_shown(false)
+		return
 	for pact: PactConfig in _cards.keys():
 		if not active.has(pact):
 			var card: ActivePactCard = _cards[pact]
@@ -61,10 +73,6 @@ func _on_phase_started(_index: int, _phase: PhaseConfig) -> void:
 	_refresh()
 
 
-func _on_state_changed(_state: GameFlow.State) -> void:
-	_update_visibility()
-
-
 func _reset_feedback() -> void:
 	for card: ActivePactCard in _cards.values():
 		card.reset_feedback()
@@ -80,4 +88,5 @@ func _update_visibility() -> void:
 	var book_visible: bool = _grimoire.has_visible_pages()
 	var game_over: bool = _flow.is_game_over()
 	var blocked: bool = _blocking_panels.any(func(panel: Control) -> bool: return panel.visible)
-	visible = not _cards.is_empty() and not book_visible and not game_over and not blocked
+	$Fade.set_shown(_flow.pact_book and not _flow.pact_book.active.is_empty()
+		and not book_visible and not game_over and not blocked)

@@ -1,8 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://u7nf64w83a1w"]
 
-[ext_resource type="Script" path="res://scripts/active_pact_card.gd" id="1"]
-[ext_resource type="Shader" path="res://assets/UI/pact_glow.gdshader" id="2"]
-[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="3"]
+[ext_resource type="Script" uid="uid://csguo31jk2425" path="res://scripts/active_pact_card.gd" id="1"]
+[ext_resource type="Shader" uid="uid://cqpmm2cpsnscv" path="res://assets/UI/pact_glow.gdshader" id="2"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="3"]
+
+[sub_resource type="Theme" id="theme"]
+default_font = ExtResource("3")
+default_font_size = 15
+Label/colors/font_color = Color(0.94, 0.8, 0.58, 1)
 
 [sub_resource type="StyleBoxFlat" id="card"]
 bg_color = Color(0.1, 0.065, 0.045, 0.97)
@@ -18,39 +23,61 @@ corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 0.65)
 shadow_size = 4
 
-[sub_resource type="Theme" id="theme"]
-default_font = ExtResource("3")
-default_font_size = 15
-Label/colors/font_color = Color(0.94, 0.8, 0.58, 1)
-
 [sub_resource type="ShaderMaterial" id="glow"]
 resource_local_to_scene = true
 shader = ExtResource("2")
+shader_parameter/blessing_color = Color(0.35, 1, 0.43, 1)
+shader_parameter/curse_color = Color(1, 0.15, 0.12, 1)
+shader_parameter/blessing = false
+shader_parameter/curse = false
+shader_parameter/card_width = 1.0
+shader_parameter/intensity = 0.0
 
 [sub_resource type="Animation" id="reset"]
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("BorderHighlight:material:shader_parameter/intensity")
-tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="trigger"]
 resource_name = "trigger"
 length = 2.8
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("BorderHighlight:material:shader_parameter/intensity")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.12, 0.4, 0.65, 1.8, 2.8), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 0, "values": [0.0, 1.0, 0.7, 1.0, 0.85, 0.0]}
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.4, 0.65, 1.8, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.7, 1.0, 0.85, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="feedback"]
-_data = {&"RESET": SubResource("reset"), &"trigger": SubResource("trigger")}
+_data = {
+&"RESET": SubResource("reset"),
+&"trigger": SubResource("trigger")
+}
 
-[node name="ActivePactCard" type="PanelContainer"]
+[node name="ActivePactCard" type="PanelContainer" unique_id=1304187358]
 custom_minimum_size = Vector2(200, 0)
 mouse_filter = 2
 theme = SubResource("theme")
 theme_override_styles/panel = SubResource("card")
 script = ExtResource("1")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1921729016]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 7
@@ -58,19 +85,18 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 4
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=2114125444]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="Title" type="Label" parent="Margin/Content"]
+[node name="Title" type="Label" parent="Margin/Content" unique_id=1587653480]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 13
 text = "Active Pact"
 autowrap_mode = 2
 
-[node name="Blessing" type="RichTextLabel" parent="Margin/Content"]
+[node name="Blessing" type="RichTextLabel" parent="Margin/Content" unique_id=1543320542]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.5, 0.88, 0.45, 1)
@@ -80,7 +106,7 @@ text = "Blessing"
 fit_content = true
 scroll_active = false
 
-[node name="Curse" type="RichTextLabel" parent="Margin/Content"]
+[node name="Curse" type="RichTextLabel" parent="Margin/Content" unique_id=1830050271]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 0.4, 0.32, 1)
@@ -90,10 +116,10 @@ text = "Curse"
 fit_content = true
 scroll_active = false
 
-[node name="BorderHighlight" type="Node2D" parent="."]
+[node name="BorderHighlight" type="Node2D" parent="." unique_id=1464694943]
 material = SubResource("glow")
 
-[node name="Feedback" type="AnimationPlayer" parent="."]
+[node name="Feedback" type="AnimationPlayer" parent="." unique_id=213992980]
 libraries/ = SubResource("feedback")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

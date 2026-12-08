@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bm65uk6gn1ibm"
-path="res://.godot/imported/PixelScriptRegular-0WnDG.otf-5f69f22bbab6092edb30f5122fcae5ae.fontdata"
+uid="uid://dxc4wykjr3t7g"
+path="res://.godot/imported/alagard.ttf-fe523d06f6af32bcd4c95685c2b74ccc.fontdata"
 
 [deps]
 
-source_file="res://assets/Fonts/pixel-script-font/PixelScriptRegular-0WnDG.otf"
-dest_files=["res://.godot/imported/PixelScriptRegular-0WnDG.otf-5f69f22bbab6092edb30f5122fcae5ae.fontdata"]
+source_file="res://assets/Fonts/alagard/alagard.ttf"
+dest_files=["res://.godot/imported/alagard.ttf-fe523d06f6af32bcd4c95685c2b74ccc.fontdata"]
 
 [params]
 

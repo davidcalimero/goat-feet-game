@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dy42p63va8pn7"]
+
+[ext_resource type="Theme" uid="uid://qpp7mmcwc2ic" path="res://assets/UI/button_theme.tres" id="button_theme"]
+[ext_resource type="Texture2D" uid="uid://be7aujr8f05ef" path="res://assets/Covers/Cover_Big.png" id="image"]
+[ext_resource type="PackedScene" uid="uid://d0cgw5ngbeuxy" path="res://scenes/ui_fade.tscn" id="ui_fade"]
+
+[node name="StartScreen" type="Control" unique_id=2106148284]
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Image" type="TextureRect" parent="." unique_id=16502264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("image")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartButton" type="Button" parent="." unique_id=416602636]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -140.0
+offset_right = 102.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("button_theme")
+text = "Start"
+
+[node name="Fade" parent="." unique_id=1006266738 instance=ExtResource("ui_fade")]

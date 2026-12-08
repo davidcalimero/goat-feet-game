@@ -1,0 +1,8 @@
+Alagard
+Copyright (c) Hewett Tsoi
+Source: https://www.dafont.com/alagard.font
+
+DaFont lists Alagard as "100% Free". The author's licensing note reads:
+"Give credit if used. That's it."
+
+Included unmodified in "goat-feet-game", with credit to Hewett Tsoi.

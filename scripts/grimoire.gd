@@ -5,7 +5,7 @@ extends Control
 
 @export var game_ui: Control
 @export var phases_panel: Control
-## While this panel is visible (e.g. the retry screen) the grimoire stays closed.
+## While this panel is visible (e.g. the start screen) the grimoire stays closed.
 @export var blocking_panel: Control
 @export var card_scene: PackedScene
 
@@ -24,11 +24,13 @@ var pact_book: PactBook
 var _game_flow: GameFlow
 var _open: bool = false
 var _offers_open: bool = false
+## Closes the pages as soon as the phase panel starts fading out.
+@onready var _phases_fade: Node = phases_panel.get_node(^"Fade")
 
 
 func _ready() -> void:
 	var scrollbar: VScrollBar = pacts_scroll.get_v_scroll_bar()
-	scrollbar.value_changed.connect(_on_scroll_value_changed)
+	scrollbar.value_changed.connect(_update_scroll_cues.unbind(1))
 	scrollbar.changed.connect(_update_scroll_cues)
 	_bind.call_deferred()
 
@@ -41,20 +43,16 @@ func _bind() -> void:
 	_game_flow = game_ui.get("game_flow")
 	pact_book = _game_flow.pact_book
 	pact_book.changed.connect(_refresh, CONNECT_DEFERRED)
-	phases_panel.visibility_changed.connect(_on_phases_visibility_changed)
-	_game_flow.phase_started.connect(_on_phase_started)
+	_phases_fade.shown_changed.connect(_on_phases_visibility_changed.unbind(1))
+	_game_flow.phase_started.connect(_on_phases_visibility_changed.unbind(2))
 	if blocking_panel:
 		blocking_panel.visibility_changed.connect(_on_phases_visibility_changed)
 	_refresh()
 	_on_phases_visibility_changed()
 
 
-func _on_phase_started(_index: int, _phase: PhaseConfig) -> void:
-	_on_phases_visibility_changed()
-
-
 func _on_phases_visibility_changed() -> void:
-	var want: bool = phases_panel.visible and _game_flow.pacts_available and not (blocking_panel and blocking_panel.visible)
+	var want: bool = _phases_fade.is_shown() and _game_flow.pacts_available and not (blocking_panel and blocking_panel.visible)
 	if _open == want:
 		return
 	_open = want
@@ -99,10 +97,6 @@ func _refresh() -> void:
 		pacts_hint.text = "Active %d/%d - tap a pact to switch" % [pact_book.active.size(), pact_book.max_active]
 	_update_offers()
 	_update_scroll_cues.call_deferred()
-
-
-func _on_scroll_value_changed(_value: float) -> void:
-	_update_scroll_cues()
 
 
 func _update_scroll_cues() -> void:

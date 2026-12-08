@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpugnk7t7jo7q"]
 
 [ext_resource type="Texture2D" uid="uid://curufmnu8kxmi" path="res://assets/UI/speech.png" id="1"]
-[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="2"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="2"]
 
 [sub_resource type="LabelSettings" id="speech_text"]
 resource_local_to_scene = true
@@ -9,7 +9,7 @@ font = ExtResource("2")
 font_size = 24
 font_color = Color(0.94, 0.8, 0.58, 1)
 
-[node name="SpeechBubble" type="TextureRect"]
+[node name="SpeechBubble" type="TextureRect" unique_id=928946941]
 visible = false
 self_modulate = Color(0.1, 0.055, 0.035, 1)
 offset_right = 320.0
@@ -19,7 +19,7 @@ mouse_filter = 2
 texture = ExtResource("1")
 expand_mode = 1
 
-[node name="Message" type="Label" parent="."]
+[node name="Message" type="Label" parent="." unique_id=1810706435]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +30,6 @@ offset_right = -76.0
 offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 text = "Welcome to my little cult!
 Lets see if you are going to enter or remain here?"
 label_settings = SubResource("speech_text")

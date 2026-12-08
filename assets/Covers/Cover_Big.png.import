@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3dl7ft7lk6e1"
-path="res://.godot/imported/dice_base.png-58768b217dc1d067f2cbf5d1586ad679.ctex"
+uid="uid://be7aujr8f05ef"
+path="res://.godot/imported/Cover_Big.png-ceb89e7e26de02c95a2b0558b34f1cd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/symbols/dice_base.png"
-dest_files=["res://.godot/imported/dice_base.png-58768b217dc1d067f2cbf5d1586ad679.ctex"]
+source_file="res://assets/Covers/Cover_Big.png"
+dest_files=["res://.godot/imported/Cover_Big.png-ceb89e7e26de02c95a2b0558b34f1cd4.ctex"]
 
 [params]
 

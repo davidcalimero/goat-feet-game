@@ -1,26 +1,26 @@
 [gd_scene format=3 uid="uid://cdfg40dabqgnu"]
 
 [ext_resource type="Script" uid="uid://dy55bik775hkr" path="res://scripts/game_ui.gd" id="1_1g5qs"]
-[ext_resource type="Texture2D" uid="uid://bmj5vqxnwpc4j" path="res://assets/symbols/chalice.png" id="2_qctl6"]
-[ext_resource type="Texture2D" uid="uid://b672wha08dma3" path="res://assets/symbols/dagger.png" id="3_gft30"]
-[ext_resource type="Texture2D" uid="uid://b1re2r5o2byif" path="res://assets/symbols/eye.png" id="4_03qfs"]
-[ext_resource type="Texture2D" uid="uid://c04plqsxkyo3w" path="res://assets/symbols/moon.png" id="5_xb7ys"]
 [ext_resource type="Texture2D" uid="uid://dbr3i8fwtebi" path="res://assets/symbols/sun.png" id="6_ygkmv"]
-[ext_resource type="Texture2D" uid="uid://brw6vo44h3x2x" path="res://assets/symbols/tree_with_rope.png" id="7_2ie6c"]
 [ext_resource type="Texture2D" uid="uid://b4i8ijldb37si" path="res://assets/box.png" id="8_0c6bq"]
-[ext_resource type="FontFile" uid="uid://eikn7iauuf4p" path="res://assets/Fonts/CSRiseHalfpixel-Top_demo-BF6ac21b9b63856.otf" id="10_5wda3"]
 [ext_resource type="Texture2D" uid="uid://tug2wrai4f6v" path="res://assets/UI/darkside.png" id="11_348yl"]
 [ext_resource type="PackedScene" path="res://scenes/grimoire.tscn" id="11_gft30"]
-[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="12_5cav0"]
 [ext_resource type="Texture2D" uid="uid://dnxodyfgryu27" path="res://assets/UI/dice.png" id="13_1wmkm"]
 [ext_resource type="AudioStream" uid="uid://cgpje6hwsegc7" path="res://assets/audio/animations/loss_whoosh.wav" id="14_qctl6"]
 [ext_resource type="AudioStream" uid="uid://cayh1l8xu8426" path="res://assets/audio/animations/heartbeat.wav" id="16_heartbeat"]
 [ext_resource type="AudioStream" uid="uid://c034cor1ggmnc" path="res://assets/audio/animations/collection_ritual_drum.wav" id="17_collection"]
-[ext_resource type="Script" uid="uid://brwexiefcnvsp" path="res://scenes/SignContract.gd" id="20_0dnje"]
 [ext_resource type="Texture2D" uid="uid://dd0apv1j672au" path="res://assets/contract/parchment.png" id="21_lab56"]
 [ext_resource type="Theme" uid="uid://qpp7mmcwc2ic" path="res://assets/UI/button_theme.tres" id="30_button_theme"]
-[ext_resource type="PackedScene" path="res://scenes/active_pacts.tscn" id="31_active_pacts"]
+[ext_resource type="PackedScene" uid="uid://cyps8dkkqy8lv" path="res://scenes/active_pacts.tscn" id="31_active_pacts"]
+[ext_resource type="LabelSettings" path="res://assets/contract/contract_body.tres" id="contract_body_ls"]
+[ext_resource type="LabelSettings" path="res://assets/contract/contract_title.tres" id="contract_title_ls"]
 [ext_resource type="PackedScene" path="res://scenes/speech_bubble.tscn" id="speech_bubble"]
+[ext_resource type="PackedScene" path="res://scenes/start_screen.tscn" id="start_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui_fade.tscn" id="ui_fade"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="ui_font"]
+
+[sub_resource type="Theme" id="ui_theme"]
+default_font = ExtResource("ui_font")
 
 [sub_resource type="Animation" id="Animation_collected_reset"]
 length = 0.001
@@ -236,7 +236,6 @@ _data = {
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_phase"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_d8nfx"]
-font = ExtResource("10_5wda3")
 font_size = 60
 font_color = Color(0.8495599, 3.2969565e-06, 1.540184e-06, 1)
 outline_color = Color(0.7875421, 4.1633098e-06, 5.7756904e-07, 1)
@@ -245,21 +244,18 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
 [sub_resource type="LabelSettings" id="LabelSettings_o3bws"]
-font = ExtResource("12_5cav0")
 font_size = 60
 shadow_size = 11
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.15)
 
 [sub_resource type="LabelSettings" id="LabelSettings_s2npe"]
-font = ExtResource("12_5cav0")
 font_size = 39
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.7, 2.7)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3huio"]
-font = ExtResource("12_5cav0")
 font_size = 105
 font_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
 shadow_size = 20
@@ -267,19 +263,11 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.75)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sjwyb"]
-font = ExtResource("12_5cav0")
 font_size = 77
 font_color = Color(0.7, 0.3388, 0.09799999, 1)
 shadow_size = 11
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.75, 2.75)
-
-[sub_resource type="Theme" id="Theme_o3bws"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_t128b"]
-font = ExtResource("10_5wda3")
-font_size = 40
-font_color = Color(1, 0.14999998, 0.14999998, 1)
 
 [sub_resource type="Animation" id="Animation_life_loss_reset"]
 length = 0.001
@@ -344,15 +332,153 @@ _data = {
 
 [sub_resource type="Theme" id="Theme_2rmtt"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_ncggm"]
-line_spacing = 18.26
-font = ExtResource("10_5wda3")
-font_size = 25
-font_color = Color(0.45, 0.013499986, 0.013499986, 1)
-outline_size = 2
-outline_color = Color(0.66, 0, 0, 1)
-shadow_size = 4
-shadow_color = Color(0, 0, 0, 1)
+[sub_resource type="Animation" id="contract_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Paper/AcceptContract:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="contract_slide_in"]
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Paper:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.1),
+"transitions": PackedFloat32Array(1, 0.33, 1),
+"update": 0,
+"values": [Vector2(0, 760), Vector2(0, 760), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Paper/AcceptContract:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="contract_slide_out"]
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paper/AcceptContract:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Paper:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.55),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 760)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.55),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="contract_library"]
+_data = {
+&"RESET": SubResource("contract_reset"),
+&"slide_in": SubResource("contract_slide_in"),
+&"slide_out": SubResource("contract_slide_out")
+}
 
 [node name="GameUI" type="Control" unique_id=197614706]
 propagate_maximum_size = true
@@ -362,9 +488,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("ui_theme")
 script = ExtResource("1_1g5qs")
-image_symbols = Array[Texture2D]([ExtResource("2_qctl6"), ExtResource("3_gft30"), ExtResource("4_03qfs"), ExtResource("5_xb7ys"), ExtResource("6_ygkmv"), ExtResource("7_2ie6c")])
-meaning_symbols = Array[String](["chalice", "dagger", "eye", "moon", "sun", "tree_with_rope"])
 
 [node name="DisplayResults" parent="." unique_id=1372435733 instance=ExtResource("speech_bubble")]
 layout_mode = 0
@@ -451,17 +576,19 @@ layout_mode = 0
 offset_right = 408.0
 offset_bottom = 176.0
 text = "The Sun 
-Phase I"
+Phase 1"
 label_settings = SubResource("LabelSettings_d8nfx")
 horizontal_alignment = 1
 uppercase = true
 metadata/_edit_lock_ = true
 
+[node name="Fade" parent="Phases" unique_id=1860227587 instance=ExtResource("ui_fade")]
+
 [node name="Grimoire" parent="." unique_id=1961137238 node_paths=PackedStringArray("game_ui", "phases_panel", "blocking_panel") instance=ExtResource("11_gft30")]
 layout_mode = 1
 game_ui = NodePath("..")
 phases_panel = NodePath("../Phases")
-blocking_panel = NodePath("../Restart")
+blocking_panel = NodePath("../StartScreen")
 
 [node name="MessageEnd" parent="." unique_id=935918648 instance=ExtResource("speech_bubble")]
 layout_mode = 0
@@ -475,6 +602,8 @@ visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+scale = Vector2(0.85, 0.85)
+pivot_offset = Vector2(1280, 0)
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Stats" unique_id=1444700577]
@@ -591,48 +720,12 @@ text = "5"
 label_settings = SubResource("LabelSettings_3huio")
 horizontal_alignment = 2
 
-[node name="TextureRect3" type="TextureRect" parent="Stats" unique_id=1842307387]
-self_modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_left = 1563.0
-offset_top = 457.99997
-offset_right = 2213.0
-offset_bottom = 858.0
-rotation = 1.5331117
-scale = Vector2(0.9898824, 1.5220588)
-mouse_filter = 2
-texture = ExtResource("11_348yl")
-
-[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3" unique_id=308673439]
-self_modulate = Color(0.44, 0.035199992, 0.035199992, 1)
-layout_mode = 0
-offset_left = -24.537842
-offset_top = -15.267624
-offset_right = 625.46216
-offset_bottom = 384.73236
-rotation = -0.36620474
-scale = Vector2(0.9898824, 1.5220588)
-mouse_filter = 2
-texture = ExtResource("11_348yl")
-
-[node name="TextureRect" type="TextureRect" parent="Stats/TextureRect3/TextureRect" unique_id=698725686]
-self_modulate = Color(0, 0, 0, 0.78431374)
-layout_mode = 0
-offset_left = -21.799591
-offset_top = 13.620636
-offset_right = 628.20044
-offset_bottom = 413.62064
-rotation = -0.4622406
-scale = Vector2(0.9898824, 1.5220588)
-mouse_filter = 2
-texture = ExtResource("11_348yl")
-
 [node name="TextureRect2" type="TextureRect" parent="Stats" unique_id=2134586550]
 layout_mode = 0
 offset_left = 1125.0002
-offset_top = 503.00006
+offset_top = 630.0001
 offset_right = 1291.0002
-offset_bottom = 676.00006
+offset_bottom = 803.0001
 rotation = 0.23666346
 scale = Vector2(1.76, 1.4800012)
 mouse_filter = 2
@@ -646,17 +739,19 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 939.0
-offset_top = 481.0
+offset_top = 608.0
 offset_right = 1216.0
-offset_bottom = 652.0
+offset_bottom = 779.0
 grow_horizontal = 0
 grow_vertical = 0
 rotation = 0.03655784
 text = "10
-rolls"
+rolls left"
 label_settings = SubResource("LabelSettings_sjwyb")
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Fade" parent="Stats" unique_id=1370851160 instance=ExtResource("ui_fade")]
 
 [node name="Lives" type="Control" parent="." unique_id=2137893521]
 visible = false
@@ -682,10 +777,13 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
+[node name="Fade" parent="Lives" unique_id=1227155998 instance=ExtResource("ui_fade")]
+
 [node name="ActivePacts" parent="." unique_id=1015930406 instance=ExtResource("31_active_pacts")]
 layout_mode = 1
 
 [node name="RollButton" type="Button" parent="." unique_id=824967392]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -698,48 +796,7 @@ grow_horizontal = 2
 theme = ExtResource("30_button_theme")
 text = "Roll Dice"
 
-[node name="Restart" type="Panel" parent="." unique_id=1048847510]
-visible = false
-z_index = 3
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_o3bws")
-
-[node name="TextureRect" type="TextureRect" parent="Restart" unique_id=102622745]
-self_modulate = Color(0.15167356, 1.0979828e-07, 6.016344e-09, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("8_0c6bq")
-
-[node name="Label" type="Label" parent="Restart" unique_id=324556056]
-layout_mode = 0
-offset_left = 367.0
-offset_top = 173.0
-offset_right = 889.0
-offset_bottom = 366.0
-text = "Want to try again?"
-label_settings = SubResource("LabelSettings_t128b")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Button" type="Button" parent="Restart" unique_id=2059949025]
-layout_mode = 1
-offset_left = 470.0
-offset_top = 373.0
-offset_right = 781.0
-offset_bottom = 442.0
-theme = ExtResource("30_button_theme")
-text = "YES!!!!"
-icon_alignment = 1
-expand_icon = true
+[node name="Fade" parent="RollButton" unique_id=486849547 instance=ExtResource("ui_fade")]
 
 [node name="LifeLossAnimation" type="AnimationPlayer" parent="." unique_id=1851335711]
 libraries/ = SubResource("AnimationLibrary_2ie6c")
@@ -757,8 +814,9 @@ volume_db = -12.0
 stream = ExtResource("17_collection")
 
 [node name="ToEnter" type="Panel" parent="." unique_id=1218145725]
-z_index = 3
+visible = false
 self_modulate = Color(1, 1, 1, 0)
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -766,10 +824,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_2rmtt")
-script = ExtResource("20_0dnje")
 
-[node name="Contract" type="TextureRect" parent="ToEnter" unique_id=919423011]
+[node name="Dim" type="ColorRect" parent="ToEnter" unique_id=1748203392]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.005, 0.01, 0.7)
+
+[node name="Paper" type="Control" parent="ToEnter" unique_id=351506887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Contract" type="TextureRect" parent="ToEnter/Paper" unique_id=919423011]
+layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -778,31 +855,57 @@ offset_left = -300.0
 offset_top = -340.0
 offset_right = 300.0
 offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("21_lab56")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="ToEnter/Contract" unique_id=814912612]
+[node name="Title" type="Label" parent="ToEnter/Paper/Contract" unique_id=1748203391]
 layout_mode = 0
-offset_left = 131.0
-offset_top = 139.0
-offset_right = 469.0
-offset_bottom = 387.0
-text = "To enter the cult
-Five stages you must complete
-either way
-with your soul you shall pay"
-label_settings = SubResource("LabelSettings_ncggm")
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 540.0
+offset_bottom = 175.0
+text = "Terms & Conditions"
+label_settings = ExtResource("contract_title_ls")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+uppercase = true
 
-[node name="AcceptContract" type="Button" parent="ToEnter" unique_id=1093715751]
+[node name="Label" type="Label" parent="ToEnter/Paper/Contract" unique_id=814912612]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 185.0
+offset_right = 530.0
+offset_bottom = 500.0
+text = "To enter the cult of the goat feet
+Five stages you must complete
+Win or lose, come what may
+With your soul you shall pay"
+label_settings = ExtResource("contract_body_ls")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AcceptContract" type="Button" parent="ToEnter/Paper" unique_id=1093715751]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -100.0
-offset_top = 606.0
+offset_top = 576.0
 offset_right = 104.0
-offset_bottom = 675.0
+offset_bottom = 645.0
 grow_horizontal = 2
 theme = ExtResource("30_button_theme")
-text = "Sign"
+text = "Accept"
+
+[node name="Animation" type="AnimationPlayer" parent="ToEnter" unique_id=1676871267]
+libraries/ = SubResource("contract_library")
+
+[node name="StartScreen" parent="." unique_id=1645973650 instance=ExtResource("start_screen")]
+layout_mode = 1
+
+[connection signal="pressed" from="ToEnter/Paper/AcceptContract" to="ToEnter/Animation" method="play" binds= [&"slide_out"]]

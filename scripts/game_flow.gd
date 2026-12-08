@@ -11,7 +11,6 @@ extends Node
 ## costs a life, and the run is lost at 0 lives.
 
 enum State { IDLE, AWAITING_ROLL, ROLLING, END_PHASE, WON, LOST }
-enum RomNumber { I, II, III, IV, V, VI}
 
 signal state_changed(state: State)
 signal phase_started(phase_index: int, phase: PhaseConfig)
@@ -196,15 +195,11 @@ func _score_roll(results: PackedStringArray) -> void:
 		for pact: PactConfig in pact_book.active:
 			collected_bonus += pact.collected_bonus(results, phase.symbol)
 			doomed = doomed or pact.dooms(results)
-	if pact_book:
-		for pact: PactConfig in pact_book.active:
 			lives += pact.lives_bonus(results)
+			_report_pact(pact, pact.roll_effects(results, phase.symbol))
 	if doomed:
 		lives = 0
 	collected = maxi(0, collected + phase_symbol_count + collected_bonus)
-	if pact_book:
-		for pact: PactConfig in pact_book.active:
-			_report_pact(pact, pact.roll_effects(results, phase.symbol))
 	progress_changed.emit(collected, required_count, rolls_left)
 	if lives <= 0:
 		_lose()

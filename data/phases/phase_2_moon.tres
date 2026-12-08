@@ -10,5 +10,5 @@ max_rolls = 5
 light_color = Color(0.68, 0.79, 1, 1)
 light_energy = 2.58
 ambient_color = Color(0.5, 0.6, 0.8, 1)
-ambient_energy = 0.5
+ambient_energy = 0.1
 background_tint = Color(0.6, 0.7, 0.95, 1)

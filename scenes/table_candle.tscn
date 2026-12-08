@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bm7wif1qouixa"]
 
-[ext_resource type="Script" path="res://scripts/table_candle.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/table/candle.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_flame.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/table/candle_flame 2.png" id="4"]
+[ext_resource type="Script" uid="uid://cvy7r3g2orj7b" path="res://scripts/table_candle.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://x3katnm3ob4h" path="res://assets/table/candle.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cvbe5eikr8pxj" path="res://assets/table/candle_flame.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bo7ymcmxpqnsl" path="res://assets/table/candle_flame_2.png" id="4"]
 
 [sub_resource type="Animation" id="flicker"]
 resource_name = "flicker"
@@ -43,7 +43,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.28, 0.53, 0.94, 1.21, 1.63, 1.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.23, 0), Vector3(0.033, 0.24, 0.014), Vector3(-0.027, 0.22, -0.014), Vector3(0.025, 0.24, -0.004), Vector3(-0.032, 0.22, 0.011), Vector3(0.019, 0.239, -0.011), Vector3(0, 0.23, 0)]
+"values": [Vector3(0, 0.58, 0), Vector3(0.033, 0.59, 0.014), Vector3(-0.027, 0.57, -0.014), Vector3(0.025, 0.59, -0.004), Vector3(-0.032, 0.57, 0.011), Vector3(0.019, 0.589, -0.011), Vector3(0, 0.58, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="candle_animations"]
@@ -51,11 +51,11 @@ _data = {
 &"flicker": SubResource("flicker")
 }
 
-[node name="TableCandle" type="Node3D"]
+[node name="TableCandle" type="Node3D" unique_id=1692227907]
 script = ExtResource("1")
 
-[node name="Wax" type="Sprite3D" parent="."]
-position = Vector3(0, 0.46, 0)
+[node name="Wax" type="Sprite3D" parent="." unique_id=2031841208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 cast_shadow = 0
 pixel_size = 0.02
 billboard = 2
@@ -63,26 +63,27 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("2")
 
-[node name="Flame" type="Node3D" parent="."]
-position = Vector3(-0.05, 0.85, 0.01)
+[node name="Flame" type="Node3D" parent="." unique_id=173794267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.85, 0.01)
 
-[node name="Sprite" type="Sprite3D" parent="Flame"]
+[node name="Sprite" type="Sprite3D" parent="Flame" unique_id=390819036]
 cast_shadow = 0
 offset = Vector2(1, 13)
+modulate = Color(1, 0.88, 0.72, 1)
 pixel_size = 0.019
 billboard = 2
-modulate = Color(1, 0.88, 0.72, 1)
 texture = ExtResource("3")
 
-[node name="Light" type="OmniLight3D" parent="Flame"]
-position = Vector3(0, 0.23, 0)
+[node name="Light" type="OmniLight3D" parent="Flame" unique_id=1130560826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 light_color = Color(1, 0.85, 0.65, 1)
 shadow_enabled = true
-shadow_bias = 0.1
-shadow_normal_bias = 0.8
+shadow_bias = 0.005
+shadow_normal_bias = 0.2
+shadow_reverse_cull_face = true
 omni_range = 16.0
-omni_attenuation = 1.25
+omni_attenuation = 0.7
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=54720190]
 libraries/ = SubResource("candle_animations")
 autoplay = &"flicker"

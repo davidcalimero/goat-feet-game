@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://qpp7mmcwc2ic"]
 
 [ext_resource type="Texture2D" uid="uid://blaciglaefnpb" path="res://assets/UI/button.png" id="1_button"]
-[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard.ttf" id="2_font"]
+[ext_resource type="FontFile" uid="uid://dxc4wykjr3t7g" path="res://assets/Fonts/alagard/alagard.ttf" id="2_font"]
 
 [sub_resource type="StyleBoxTexture" id="disabled"]
 texture = ExtResource("1_button")
