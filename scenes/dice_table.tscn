@@ -55,7 +55,7 @@
 [ext_resource type="Resource" path="res://data/pacts/witchs_tithe.tres" id="pact_witchs_tithe"]
 [ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
 [ext_resource type="Texture2D" uid="uid://c4qiogvgnrjux" path="res://assets/table/small_skull.png" id="small_skull"]
-[ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
+[ext_resource type="PackedScene" uid="uid://bm7wif1qouixa" path="res://scenes/table_candle.tscn" id="table_candle"]
 [ext_resource type="AudioStream" uid="uid://p8cuy7k65d8y" path="res://assets/audio/ambience/whisper_1.wav" id="whisper_1"]
 [ext_resource type="AudioStream" uid="uid://c74k7f8yhsbbf" path="res://assets/audio/ambience/whisper_2.wav" id="whisper_2"]
 [ext_resource type="AudioStream" uid="uid://ctksnwvwpcrds" path="res://assets/audio/ambience/whisper_3.wav" id="whisper_3"]
@@ -1139,28 +1139,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0, -3.48)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.93, 0, 1.75)
 mood_strength = 0.75
 
-[node name="Wax" parent="Table/Decor/SmallCandle" index="0"]
+[node name="Wax" parent="Table/Decor/SmallCandle" index="0" unique_id=2031841208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 texture = ExtResource("candle_single")
 
-[node name="Flame" parent="Table/Decor/SmallCandle" index="1"]
+[node name="Flame" parent="Table/Decor/SmallCandle" index="1" unique_id=173794267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.77, 0.01)
-
-[node name="Light" parent="Table/Decor/SmallCandle/Flame" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 
 [node name="RightCandle" parent="Table/Decor" unique_id=1281981939 instance=ExtResource("table_candle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -3.48)
 
-[node name="Wax" parent="Table/Decor/RightCandle" index="0"]
+[node name="Wax" parent="Table/Decor/RightCandle" index="0" unique_id=2031841208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 texture = ExtResource("candle_pair")
 
-[node name="Flame" parent="Table/Decor/RightCandle" index="1"]
+[node name="Flame" parent="Table/Decor/RightCandle" index="1" unique_id=173794267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.83, 0.01)
-
-[node name="Light" parent="Table/Decor/RightCandle/Flame" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 
 [node name="RimCandle" parent="Table/Decor" unique_id=985151192 instance=ExtResource("table_candle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.95, 0, 2.15)
