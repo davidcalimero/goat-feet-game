@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 title = "Rotten Bough"
-lore = "Two more dice from the dead tree; its rope bites twice."
+lore = "The bough gives two. Its ropes drink blood."
 extra_dice = 2
 life_symbol = "tree_with_rope"
 life_symbol_value = -1

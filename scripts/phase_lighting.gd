@@ -38,3 +38,8 @@ func apply_phase(_phase_index: int, phase: PhaseConfig) -> void:
 	animation_player.stop()
 	animation_player.play(&"phase_fade")
 	animation_player.advance(0)
+
+
+func snap_to_phase(phase: PhaseConfig) -> void:
+	apply_phase(0, phase)
+	animation_player.advance(animation_player.current_animation_length)

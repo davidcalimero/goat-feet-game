@@ -43,6 +43,10 @@ corner_radius_bottom_left = 6
 [sub_resource type="LabelSettings" id="title"]
 font_color = Color(0.22, 0.06, 0.03, 1)
 
+[sub_resource type="LabelSettings" id="lore"]
+font_size = 14
+font_color = Color(0.3, 0.17, 0.1, 0.85)
+
 [node name="PactCard" type="Button" unique_id=965600939]
 custom_minimum_size = Vector2(0, 92)
 mouse_filter = 1
@@ -76,6 +80,12 @@ alignment = 1
 layout_mode = 2
 text = "Pact"
 label_settings = SubResource("title")
+
+[node name="Lore" type="Label" parent="Margin/Content" unique_id=1406671253]
+layout_mode = 2
+text = "Lore"
+label_settings = SubResource("lore")
+autowrap_mode = 3
 
 [node name="Blessing" type="RichTextLabel" parent="Margin/Content" unique_id=107650503]
 layout_mode = 2

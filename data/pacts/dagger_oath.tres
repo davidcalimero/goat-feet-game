@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 title = "Dagger Oath"
-lore = "Two blades crossed seal the oath."
+lore = "Crossed blades bind your oath in blood."
 sequence = Array[String](["dagger", "dagger"])
 sequence_value = 3
 upkeep_lives = 1

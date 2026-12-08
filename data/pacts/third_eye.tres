@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 title = "Third Eye"
-lore = "Fate grants you one more throw."
+lore = "One more throw. Two eyes wake her wrath."
 extra_rolls = 1
 sequence = Array[String](["eye", "eye"])
 sequence_value = -2

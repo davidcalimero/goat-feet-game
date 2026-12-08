@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 title = "Hoofprint Bargain"
-lore = "She lends you a cloven step."
+lore = "A cloven die for you, a throw for her."
 extra_dice = 1
 extra_rolls = -1

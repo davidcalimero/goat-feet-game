@@ -94,6 +94,7 @@ func roll() -> bool:
 	rolls_left -= 1
 	phase_rolled = true
 	_set_state(State.ROLLING)
+	progress_changed.emit(collected, required_count, rolls_left)
 	return true
 
 

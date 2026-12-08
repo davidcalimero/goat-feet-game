@@ -996,10 +996,24 @@ tracks/6/path = NodePath("WinContract/Screen/Dim:color")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(1.6),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Color(0.02, 0.005, 0.01, 0)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PhaseLighting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("9")],
+"method": &"snap_to_phase"
+}]
 }
 
 [sub_resource type="Animation" id="sign"]
@@ -1062,10 +1076,10 @@ tracks/4/path = NodePath("WinContract/Screen/Dim:color")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.4, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0.7), Color(0.02, 0.005, 0.01, 0)]
+"values": [Color(0.02, 0.005, 0.01, 0.7)]
 }
 
 [sub_resource type="AnimationLibrary" id="win_library"]
@@ -1460,7 +1474,7 @@ offset_left = 60.0
 offset_top = 80.0
 offset_right = 540.0
 offset_bottom = 175.0
-text = "Covenant of the Cloven Hoof"
+text = "The Last Oath"
 label_settings = ExtResource("contract_title_ls")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1469,17 +1483,18 @@ uppercase = true
 
 [node name="Body" type="Label" parent="WinContract/Screen/Paper" unique_id=570536980]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 185.0
-offset_right = 530.0
-offset_bottom = 500.0
-text = "I, who cast the bones before Her and was found worthy, surrender my name, my blood and my shadow to the Lady of the Goat's Feet.
+offset_left = 65.5
+offset_top = 183.0
+offset_right = 525.5
+offset_bottom = 498.0
+text = "I cast the bones before Her and was found worthy. I surrender my name, my blood, and my shadow to the Lady of the Goat Feet.
 
 I shall walk where Her hooves have walked, kneel where She kneels, and never again cross myself before the altars of the old faith.
 
-Let this pact be sealed in my own blood."
+In my own blood, I seal this oath."
 label_settings = ExtResource("contract_body_ls")
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="SignHint" type="Label" parent="WinContract/Screen/Paper" unique_id=359606494]
@@ -1516,7 +1531,6 @@ offset_left = 135.0
 offset_top = 504.0
 offset_right = 475.0
 offset_bottom = 644.0
-tooltip_text = "Sign the covenant"
 mouse_default_cursor_shape = 2
 disabled = true
 flat = true

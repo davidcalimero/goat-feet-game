@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 title = "The Empty Cradle"
-lore = "She pities those who come back with nothing."
+lore = "Empty hands win two, but cost a throw."
 empty_roll = 2
 extra_rolls = -1

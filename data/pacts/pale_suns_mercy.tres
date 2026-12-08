@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 title = "Pale Sun's Mercy"
-lore = "A little light every dawn, but a weaker sun."
+lore = "The Pale Sun grants light, steals a dawn."
 per_roll = 1
 extra_rolls = -1

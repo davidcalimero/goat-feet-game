@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 title = "Witch's Tithe"
-lore = "One more die; she takes her tithe from every roll."
+lore = "One more die, but every roll pays a tithe."
 extra_dice = 1
 per_roll = -1

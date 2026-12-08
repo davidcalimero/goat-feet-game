@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 title = "The Lady's Kiss"
-lore = "Her favour is sweet; her price is a finger."
+lore = "Her sweet favour costs a finger."
 required_change = -2
 extra_dice = -1
