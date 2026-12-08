@@ -51,6 +51,8 @@
 [ext_resource type="Script" uid="uid://d0snqahbxs67x" path="res://scripts/random_interval_sound.gd" id="random_interval_sound"]
 [ext_resource type="Texture2D" uid="uid://c4qiogvgnrjux" path="res://assets/table/small_skull.png" id="small_skull"]
 [ext_resource type="PackedScene" path="res://scenes/table_candle.tscn" id="table_candle"]
+[ext_resource type="Texture2D" path="res://assets/table/candle_1.png" id="candle_single"]
+[ext_resource type="Texture2D" path="res://assets/table/candle_2.png" id="candle_pair"]
 [ext_resource type="AudioStream" uid="uid://p8cuy7k65d8y" path="res://assets/audio/ambience/whisper_1.wav" id="whisper_1"]
 [ext_resource type="AudioStream" uid="uid://c74k7f8yhsbbf" path="res://assets/audio/ambience/whisper_2.wav" id="whisper_2"]
 [ext_resource type="AudioStream" uid="uid://ctksnwvwpcrds" path="res://assets/audio/ambience/whisper_3.wav" id="whisper_3"]
@@ -1164,14 +1166,28 @@ texture = ExtResource("20")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0, -3.48)
 
 [node name="SmallCandle" parent="Table/Decor" unique_id=104878338 instance=ExtResource("table_candle")]
-transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, -6.93, 0, 1.75)
+position = Vector3(-6.93, 0, 1.75)
 mood_strength = 0.75
+
+[node name="Wax" parent="Table/Decor/SmallCandle" index="0"]
+position = Vector3(0, 0.44, 0)
+texture = ExtResource("candle_single")
+
+[node name="Flame" parent="Table/Decor/SmallCandle" index="1"]
+position = Vector3(-0.01, 0.77, 0.01)
 
 [node name="RightCandle" parent="Table/Decor" unique_id=1281981939 instance=ExtResource("table_candle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -3.48)
 
+[node name="Wax" parent="Table/Decor/RightCandle" index="0"]
+position = Vector3(0, 0.42, 0)
+texture = ExtResource("candle_pair")
+
+[node name="Flame" parent="Table/Decor/RightCandle" index="1"]
+position = Vector3(-0.11, 0.83, 0.01)
+
 [node name="RimCandle" parent="Table/Decor" unique_id=985151192 instance=ExtResource("table_candle")]
-transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 6.95, 0, 1.57)
+position = Vector3(6.95, 0, 2.15)
 mood_strength = 0.8
 
 [node name="GoatSkullContactShadow" type="Sprite3D" parent="Table/Decor" unique_id=284262688]
@@ -1580,3 +1596,6 @@ next/sign = &"fade_restart"
 [connection signal="phase_completed" from="GameFlow" to="LadyReaction" method="seek" unbinds=1 binds= [0.0, true]]
 [connection signal="phase_started" from="GameFlow" to="PhaseLighting" method="apply_phase"]
 [connection signal="pressed" from="WinContract/Screen/Paper/SignButton" to="WinAnimation" method="play" binds= ["sign"]]
+
+[editable path="Table/Decor/SmallCandle"]
+[editable path="Table/Decor/RightCandle"]
